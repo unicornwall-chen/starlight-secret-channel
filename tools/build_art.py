@@ -16,7 +16,7 @@ def fit(im,h):
 CH={'kanade_stage':(None,1200),'rion_idle':(None,1150),'lilith_idle':(None,1200),'mieru_idle':(None,1150),'nagi_idle':(None,1150),'moe_idle':(None,1100),'mei_idle':(None,1100),'suzu_idle':(None,1150),'yu_idle':(None,1100),'sara_idle':(None,1200)}
 C={}
 for k,(_,h) in CH.items(): C[k]=fit(Image.open(f'{CUT}/{k}.png'),h);save(C[k],'chars/'+k)
-for k,h in dict(kanade_day='aa24d1bd2a7dd2861',rion_day='e748ed8f01f0bbf3').items(): C[k]=fit(P(h),1100);save(C[k],'chars/'+k)
+for k,h in dict(kanade_day='aa24d1bd2a7dd2861',rion_day='e748ed8f01f0bbf3',mieru_sing='7268183616ab0415b',mieru_jump='aa24d1bd2a7dd286c',nagi_sing='e748ed8f01f0bbf3d').items(): C[k]=fit(P(h),1100);save(C[k],'chars/'+k)
 def grid(h,names,cx,cy,pre):
     im=P(h);w,H=im.size
     for i,n in enumerate(names):
@@ -51,14 +51,16 @@ def logo(t,sz,grad,name,sub=None):
     y=np.linspace(0,1,H)[:,None];ks=np.array(grad,float);p=np.clip((y-.22)/.56,0,1)*(len(ks)-1);i=np.minimum(p.astype(int),len(ks)-2);c=ks[i[:,0]]*(1-(p-i))+ks[i[:,0]+1]*(p-i);G=np.repeat(c[:,None,:],W,1);g=Image.fromarray(np.dstack([G,np.asarray(m)]).astype(np.uint8),'RGBA');o.alpha_composite(g);save(o.crop(o.getbbox()),'ui/'+name,94)
 logo('星光秘密頻道',150,[(255,140,196),(190,130,255),(90,170,255)],'logo')
 # 卡片
-def card(cid,stars,ch,bgk,crop=.62,dx=0,scale=1.0):
-    W,H=480,640;b=Image.open(f'{OUT}/bg/{bgk}.webp').convert('RGB');s=H/b.height;b=b.resize((int(b.width*s),H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.6));x=(b.width-W)//2;o=b.crop((x,0,x+W,H)).convert('RGBA')
+def card(cid,stars,ch,bgk,crop=.62,dx=0,scale=1.0,dy=0,extra=(),cg=None):
+    W,H=480,640;b=Image.open(f'{OUT}/{cg or "bg/"+bgk}.webp').convert('RGB');s=H/b.height;b=b.resize((int(b.width*s),H),Image.LANCZOS);b=b if cg else b.filter(ImageFilter.GaussianBlur(1.6));x=(b.width-W)//2+(dx if cg else 0);o=b.crop((x,0,x+W,H)).convert('RGBA')
     lt=Image.new('RGBA',(W,H),(255,255,255,0));d=ImageDraw.Draw(lt)
     for i in range(14):
         import math;a=math.radians(-90+(i-6.5)*13);d.polygon([(W/2,H*.5),(W/2+900*math.cos(a-.045),H*.5+900*math.sin(a-.045)),(W/2+900*math.cos(a+.045),H*.5+900*math.sin(a+.045))],fill=(255,255,255,34))
-    o.alpha_composite(lt.filter(ImageFilter.GaussianBlur(3)));c=C[ch];c=c.crop((0,0,c.width,int(c.height*crop)));k=min((H-96)/c.height,W*1.02/c.width)*scale;c=c.resize((int(c.width*k),int(c.height*k)),Image.LANCZOS)
-    sh=Image.new('RGBA',c.size,(60,20,90,255));sh.putalpha(c.getchannel('A').point(lambda v:v*3//5));px=(W-c.width)//2+dx;py=H-24-c.height
-    L=Image.new('RGBA',(W,H));L.paste(sh,(px+6,py+8),sh);o.alpha_composite(L.filter(ImageFilter.GaussianBlur(9)));L=Image.new('RGBA',(W,H));L.paste(c,(px,py),c);o.alpha_composite(L)
+    if not cg:o.alpha_composite(lt.filter(ImageFilter.GaussianBlur(3)))
+    for ch,crop,dx,scale,dy in [*extra,(ch,crop,dx,scale,dy)] if ch else []:
+     c=C[ch];c=c.crop((0,0,c.width,int(c.height*crop)));k=min((H-96)/c.height,W*1.02/c.width)*scale;c=c.resize((int(c.width*k),int(c.height*k)),Image.LANCZOS)
+     sh=Image.new('RGBA',c.size,(60,20,90,255));sh.putalpha(c.getchannel('A').point(lambda v:v*3//5));px=(W-c.width)//2+dx;py=H-24-c.height+dy
+     L=Image.new('RGBA',(W,H));L.paste(sh,(px+6,py+8),sh);o.alpha_composite(L.filter(ImageFilter.GaussianBlur(9)));L=Image.new('RGBA',(W,H));L.paste(c,(px,py),c);o.alpha_composite(L)
     y=np.linspace(0,1,H)[:,None];al=np.clip((y-.72)/.28,0,1)*205;o.alpha_composite(Image.fromarray(np.dstack([np.full((H,W),70),np.full((H,W),30),np.full((H,W),110),np.repeat(al,W,1)]).astype(np.uint8),'RGBA'))
     cols={2:[(214,226,240),(150,170,200)],3:[(255,236,170),(222,160,70)],4:[(255,190,225),(205,110,220)],5:[(255,160,190),(255,230,140),(140,230,220),(170,160,255)]}[stars]
     t=np.linspace(0,1,W+H);cc=np.array(cols,float);p=(np.sin(t*9)*.5+.5)*(len(cc)-1);i=np.minimum(p.astype(int),len(cc)-2);r=cc[i]*(1-(p-i))[:,None]+cc[i+1]*(p-i)[:,None];gx,gy=np.meshgrid(np.arange(W),np.arange(H));fr=r[gx+gy]
@@ -72,6 +74,10 @@ def card(cid,stars,ch,bgk,crop=.62,dx=0,scale=1.0):
 card('card_kanade_00',2,'kanade_day','hallway',.60);card('card_kanade_01',3,'kanade_stage','stage_studio',.62)
 card('card_rion_01',3,'rion_idle','stage_studio',.56);card('card_lilith_01',3,'lilith_idle','stage_rose',.60);card('card_mieru_01',3,'mieru_idle','stage_rose',.58);card('card_nagi_01',3,'nagi_idle','stage_rose',.58)
 card('card_moe_01',3,'moe_idle','stage_candy',.60);card('card_mei_01',3,'mei_idle','stage_candy',.58);card('card_suzu_01',3,'suzu_idle','stage_shrine',.62);card('card_yu_01',3,'yu_idle','stage_forest',.60);card('card_sara_01',4,'sara_idle','stage_forest',.58)
+# 第 1 集卡池
+card('g01_pipo_busy',2,'pipo_panic','stage_studio',1,0,.86,-120);card('g01_pipo_daifuku',2,'pipo_daifuku','rehearsal_room',1,0,.86,-120);card('g01_rion_monitor',2,'rion_day','classroom',.58)
+card('g01_spade',3,'spade_smug','stage_rose',1,0,.95,-110);card('g01_magic_tv',3,None,'',cg='cg/cg_e01_magic_tv',dx=20)
+card('g01_crown',4,'lilith_idle','stage_rose',.60,0,.94,0,extra=[('mieru_idle',.62,-128,.80,-10),('nagi_idle',.62,136,.80,-10)])
 # 圖示
 def icon(n):
     im=Image.new('RGBA',(n,n));y=np.linspace(0,1,n)[:,None,None];a=np.array([[255,178,222]])*(1-y)+np.array([[134,120,255]])*y;im=Image.fromarray(np.repeat(a,n,1).astype(np.uint8)).convert('RGBA')

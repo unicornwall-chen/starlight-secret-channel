@@ -5,12 +5,12 @@ var args: Dictionary
 
 func _ready() -> void:
 	Au.play("theme", 0.7)
-	add_child(UI.full(UI.pic("ui/menu_blur", true)))
+	UI.soft(self)
 	var h := UI.label("第一季節目表", 46, Color.WHITE, 16, Color("7a4bd0"))
 	h.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
 	h.offset_top = 14; h.offset_bottom = 84
 	add_child(h)
-	add_child(UI.at(UI.button("返回", func() -> void: main.go("menu"), Color("9a8fd8"), 26), 22, 18, 130, 62))
+	UI.back(self, func() -> void: main.go("menu"))
 	var sc := ScrollContainer.new()
 	sc.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	sc.offset_top = 96

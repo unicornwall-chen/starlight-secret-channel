@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffe6ef">
 <title>星光秘密頻道</title>
 <meta name="description" content="放學後，撿到一張發光的卡片……變身秘密偶像，跟著節拍一起閃閃發光！">
@@ -22,6 +22,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#ffe6ef;color:#4a2a6b;
 <canvas id="canvas" tabindex="0">這個瀏覽器不支援遊戲畫面。</canvas>
 <div id="ld"><img src="icon-192.png" alt="" width="112" height="112"><h1>星光秘密頻道</h1><div id="bar" role="progressbar" aria-label="載入進度"><i></i></div><p id="tx">載入中</p><p id="er"></p></div>
 <div id="rot"><i></i><b>請把手機轉成橫的</b><p>轉橫才能看到完整的舞台喔</p></div>
+<div id="sa" style="position:fixed;top:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right);height:0;pointer-events:none"></div>
 <script src="$GODOT_URL"></script>
 <script>
 const C=$GODOT_CONFIG,M=$GODOT_THREADS_ENABLED,$=i=>document.getElementById(i),bar=$('bar').firstElementChild;
@@ -32,6 +33,12 @@ const AC=window.AudioContext||window.webkitAudioContext,acs=[];
 if(AC){const W=class extends AC{constructor(o){super(o);acs.push(this)}};window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W}
 document.addEventListener('visibilitychange',()=>acs.forEach(a=>document.hidden?a.suspend():a.resume()));
 for(const e of['pointerup','touchend','keydown'])addEventListener(e,()=>{if(!document.hidden)acs.forEach(a=>a.state!=='running'&&a.resume())},true);
+// 全螢幕：手機第一次點畫面就進入；之後可在「設定」開關。iPhone 的 Safari 不支援，要加入主畫面
+window.SAFE=()=>{const r=$('sa').getBoundingClientRect();return Math.max(0,r.left,innerWidth-r.right)/innerWidth};
+window.FS=(()=>{const d=document,e=d.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen,x=d.exitFullscreen||d.webkitExitFullscreen,on=()=>d.fullscreenElement||d.webkitFullscreenElement,app=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone;
+const go=async()=>{if(!f||on())return;try{await f.call(e,{navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(_){}};
+if(f&&!app&&matchMedia('(pointer:coarse)').matches)addEventListener('pointerup',go,{once:true});
+return{iphone:/iPhone|iPod/.test(navigator.userAgent)&&!app&&!f,toggle(){on()?x.call(d):go()},get on(){return!!on()}}})();
 // 音樂由瀏覽器播放：a 起點、b 循環終點（0＝播一次）、on 第一個聲音的位置（用來校正各瀏覽器的解碼位移）
 window.BGM=(()=>{let c,want=null,now=null;const bufs=new Map(),wait=new Map();
 const ctx=()=>c||(c=new window.AudioContext({latencyHint:'interactive'}));

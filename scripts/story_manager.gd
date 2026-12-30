@@ -10,6 +10,8 @@ var points := 600
 var stardust := 0
 var owned: Dictionary = {}            # {卡片: 張數}
 var fresh: Dictionary = {}            # 還沒看過的新卡
+var dry: Dictionary = {}              # {集數: 連續幾次沒抽到新卡}
+var notice := ""                       # 主選單要告訴玩家的事
 var best: Dictionary = {}             # {歌曲_難度: {rating, combo}}
 var ep_id := "e01"
 var node_id := ""
@@ -52,17 +54,85 @@ func add_card(id: String) -> bool:
 	if is_new:
 		fresh[id] = true
 	else:
-		stardust += 25
+		stardust += DUST[int(card(id).get("stars", 2))]
 	return is_new
 
+# ---------- 卡片：一集一個卡池，看完那一集才開放，不會先抽到還沒登場的角色 ----------
+const DUST := {2: 10, 3: 20, 4: 50, 5: 120}          # 重複時換成星塵
+const PRICE := {2: 40, 3: 80, 4: 160, 5: 400}        # 用星塵換指定卡片
+const RATE := {2: 62.0, 3: 30.0, 4: 8.0}
+const GUARD := 5                                      # 每 5 次一定有 1 張新卡
+
+var _cards: Array = []
+
+func cards() -> Array:
+	if _cards.is_empty():
+		_cards = json("res://data/cards_db.json").cards
+	return _cards
+
+func card(id: String) -> Dictionary:
+	for c in cards():
+		if c.id == id:
+			return c
+	return {}
+
+func opened(ep: String) -> bool:
+	return cleared.has(ep)
+
+func of(ep: String, src := "") -> Array:
+	return cards().filter(func(c: Dictionary) -> bool: return c.ep == ep and (src == "" or c.src == src))
+
+func missing(ep: String) -> Array:
+	return of(ep, "gacha").filter(func(c: Dictionary) -> bool: return not owned.has(c.id))
+
+func draw(ep: String) -> Dictionary:
+	var left := missing(ep)
+	var c: Dictionary
+	if left.size() > 0 and int(dry.get(ep, 0)) >= GUARD - 1:
+		c = left[randi() % left.size()]
+	else:
+		var pool := of(ep, "gacha")
+		var stars := {}
+		var sum := 0.0
+		for x in pool:
+			if not stars.has(int(x.stars)):
+				stars[int(x.stars)] = true
+				sum += RATE[int(x.stars)]
+		var r := randf() * sum
+		var hit := 2
+		for s in stars:
+			hit = s
+			r -= RATE[s]
+			if r <= 0.0:
+				break
+		pool = pool.filter(func(x: Dictionary) -> bool: return int(x.stars) == hit)
+		c = pool[randi() % pool.size()]
+	dry[ep] = int(dry.get(ep, 0)) + 1 if owned.has(c.id) else 0
+	return c
+
+## 舊版會先抽到還沒登場的角色：收回並退還星光
+func _refund() -> void:
+	var n := 0
+	for id in owned.keys():
+		var c := card(id)
+		if c.is_empty() or not opened(c.ep) and c.src == "story" and c.ep != "e01":
+			n += int(owned[id])
+			owned.erase(id)
+			fresh.erase(id)
+	if n > 0:
+		points += n * 300
+		notice = "抽卡機改成分集卡池了！\n之前先抽到的 %d 張還沒登場的卡片\n已退還 %d 星光" % [n, n * 300]
+
 func clear_episode(ep: String, rating: float, secret: bool) -> void:
+	if not cleared.has(ep):
+		points += 600        # 第一次看完一集的獎勵
 	var c: Dictionary = cleared.get(ep, {})
 	cleared[ep] = {"rating": maxf(rating, c.get("rating", 0.0)), "secret": secret or c.get("secret", false)}
 
 func save_game() -> void:
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"v": 1, "choices": choices, "flags": flags, "cleared": cleared, "points": points, "stardust": stardust, "owned": owned, "fresh": fresh,
+		f.store_string(JSON.stringify({"v": 2, "dry": dry, "choices": choices, "flags": flags, "cleared": cleared, "points": points, "stardust": stardust, "owned": owned, "fresh": fresh,
 			"best": best, "ep_id": ep_id, "node_id": node_id, "volume": volume, "offset_ms": offset_ms, "tutorial_done": tutorial_done, "last_live": last_live}))
 
 func load_game() -> bool:
@@ -71,7 +141,7 @@ func load_game() -> bool:
 	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if typeof(d) != TYPE_DICTIONARY:
 		return false
-	for k in ["choices", "flags", "cleared", "owned", "fresh", "best", "last_live"]:
+	for k in ["choices", "flags", "cleared", "owned", "fresh", "best", "last_live", "dry"]:
 		if typeof(d.get(k)) == TYPE_DICTIONARY:
 			set(k, d[k])
 	if typeof(d.get("volume")) == TYPE_DICTIONARY:
@@ -82,10 +152,12 @@ func load_game() -> bool:
 	ep_id = str(d.get("ep_id", "e01"))
 	node_id = str(d.get("node_id", ""))
 	tutorial_done = bool(d.get("tutorial_done", false))
+	if int(d.get("v", 1)) < 2:
+		_refund()
 	return true
 
 func reset_all() -> void:
-	for k in ["choices", "flags", "cleared", "owned", "fresh", "best", "last_live"]:
+	for k in ["choices", "flags", "cleared", "owned", "fresh", "best", "last_live", "dry"]:
 		set(k, {})
 	points = 600
 	stardust = 0

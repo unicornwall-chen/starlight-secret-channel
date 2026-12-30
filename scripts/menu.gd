@@ -1,42 +1,55 @@
 extends Control
 const UI := preload("res://scripts/ui.gd")
+const Dancer := preload("res://scripts/dancer.gd")
+const Frame := preload("res://scripts/frame.gd")
 const LINES := ["今天也要閃閃發光喔！", "放學後的星光，全部送給你！", "嘿嘿……剛剛沒有結巴吧？", "回家吃布丁，然後開始直播！", "一、二、三，轉個圈圈拍拍手～"]
 var main: Control
 var args: Dictionary
-var k: TextureRect
+var k: Node2D
 var say: Label
 var t := 0.0
 var hop := -1.0
 
 func _ready() -> void:
 	Au.play("theme", 0.7)
-	var s := UI.stage(self, "menu")
-	var lg := UI.pic("ui/logo")
-	s.add_child(UI.at(lg, 14, 0, 520, 128))
-	k = UI.pic("chars/kanade_stage")
-	s.add_child(UI.at(k, 450, 96, 380, 500))
+	add_child(UI.full(UI.pic("ui/menu_bg", true)))
+	var f := Frame.new()
+	add_child(f)
+	f.tl.add_child(UI.at(UI.pic("ui/logo"), 14, 4, 500, 122))
+	k = Dancer.new()
+	k.setup(["kanade_stage"])
+	k.tall = 500.0
+	k.energy = 0.75
+	f.c.add_child(k)
 	var first: bool = not StoryManager.cleared.has("e01")
-	for e in [[128, 252, "節目表"], [306, 340, "抽卡"], [128, 424, "偶像衣櫃"], [306, 512, "卡片收藏"]]:
-		_tag(s, e[2], e[0], e[1], 25)
-	_tag(s, ("繼續第 1 集" if StoryManager.node_id != "" else "開始第 1 集") if first else "自由舞台", 1082, 536, 38)
-	s.add_child(UI.at(UI.label(str(StoryManager.points), 28), 656, 30, 100, 44))
-	s.add_child(UI.at(UI.label(str(StoryManager.stardust), 28), 856, 30, 96, 44))
-	s.add_child(UI.at(UI.label("%d／11" % StoryManager.owned.size(), 26), 1056, 30, 98, 44))
-	say = UI.label(LINES[0], 27)
-	say.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
-	s.add_child(UI.at(say, 72, 574, 286, 108))
-	s.add_child(UI.hot(40, 144, 184, 116, func() -> void: main.go("episodes")))
-	s.add_child(UI.hot(226, 214, 168, 140, func() -> void: main.go("gacha")))
-	s.add_child(UI.hot(40, 314, 184, 116, func() -> void: main.go("wardrobe")))
-	s.add_child(UI.hot(226, 386, 168, 140, func() -> void: main.go("album")))
-	s.add_child(UI.hot(1186, 14, 78, 76, func() -> void: main.go("settings")))
-	s.add_child(UI.hot(930, 236, 306, 330, func() -> void:
+	for e in [["menu_tv", "節目表", "episodes", 128, 246], ["menu_capsule", "抽卡", "gacha", 306, 346], ["menu_hanger", "偶像衣櫃", "wardrobe", 128, 414], ["menu_book", "卡片收藏", "album", 306, 516]]:
+		var p := f.put(f.l, e[0])
+		f.l.add_child(UI.hot(p.position.x, p.position.y, p.size.x, p.size.y + 26, func() -> void: main.go(e[2])))
+		_tag(f.l, e[1], e[3], e[4], 27)
+	var st := f.put(f.r, "menu_star")
+	_tag(f.r, ("繼續第 1 集" if StoryManager.node_id != "" else "開始第 1 集") if first else "自由舞台", 1082, 506, 40)
+	f.r.add_child(UI.hot(st.position.x, st.position.y, st.size.x, 320, func() -> void:
 		if first: start_episode("e01")
 		else: main.go("free"), "confirm"))
-	s.add_child(UI.hot(500, 130, 280, 440, _poke, "pop"))
+	for e in [["menu_coin", str(StoryManager.points), 656], ["menu_dust", str(StoryManager.stardust), 856], ["menu_ticket", "%d 張" % StoryManager.owned.size(), 1056]]:
+		f.put(f.tr_, e[0])
+		f.tr_.add_child(UI.at(UI.label(e[1], 28), e[2], 30, 100, 44))
+	f.put(f.tr_, "menu_gear")
+	f.tr_.add_child(UI.hot(1184, 12, 82, 80, func() -> void: main.go("settings")))
+	var bub := UI.panel(Color(1, 1, 1, 0.92), 34)
+	f.l.add_child(UI.at(bub, 34, 578, 350, 108))
+	say = UI.label(LINES[0], 27)
+	say.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	bub.add_child(UI.at(say, 20, 8, 310, 92))
+	f.c.add_child(UI.hot(500, 90, 280, 480, _poke, "pop"))
+	if StoryManager.notice != "":
+		var w := UI.dialog(self, 720, 380)
+		w[1].add_child(UI.at(UI.label(StoryManager.notice, 32), 30, 40, 660, 190))
+		StoryManager.notice = ""
+		StoryManager.save_game()
+		w[1].add_child(UI.at(UI.button("知道了", w[0].queue_free), 245, 262, 230, 80))
 	if StoryManager.fresh.size() > 0:
-		var n := UI.label("NEW", 22, Color.WHITE, 8, Color("e8306f"))
-		s.add_child(UI.at(n, 350, 384, 70, 34))
+		f.l.add_child(UI.at(UI.label("NEW", 24, Color.WHITE, 10, Color("e8306f")), 346, 384, 70, 34))
 
 func start_episode(ep: String) -> void:
 	main.go("story", {"ep": ep, "node": StoryManager.node_id if StoryManager.ep_id == ep else ""})
@@ -57,4 +70,5 @@ func _process(d: float) -> void:
 		y = -absf(sin(hop * 7.0)) * 46.0
 		if hop > 0.9:
 			hop = -1.0
-	k.position.y = 96 + sin(t * 2.0) * 4.0 + y
+	k.position = Vector2(640, 566 + y)
+	k.dance(Au.beat(), d)

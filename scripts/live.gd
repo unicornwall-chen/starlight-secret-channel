@@ -2,6 +2,7 @@ extends Control
 ## LIVE：按住卡片左右滑，在節拍上接住星光；長軌跟著波浪滑；連點兩下＝星光翻面
 
 const UI := preload("res://scripts/ui.gd")
+const Dancer := preload("res://scripts/dancer.gd")
 const FAR := 0.26                  # 遠端縮放
 const FLIP_SEC := 10.0
 const LANE_COL := [Color("ff7fb8"), Color("c79bff"), Color("6cc3ff")]
@@ -40,7 +41,12 @@ var said: Dictionary = {}
 var tex: Dictionary = {}
 
 var beams: Control
-var idol: TextureRect
+var idol: Node2D
+var cue: Control                    # 右上方的翻面提示
+var cue_card: TextureRect
+var big: TextureRect                # 翻面時舞台中央的大卡片
+var strip: Panel
+var strip_l: Label
 var track: Control
 var top: Control
 var gfill: Panel
@@ -98,7 +104,8 @@ func _build() -> void:
 	beams.material = add
 	beams.draw.connect(_draw_beams)
 	add_child(beams)
-	idol = UI.pic("chars/kanade_stage")
+	idol = Dancer.new()
+	idol.setup(["kanade_stage"])
 	add_child(idol)
 	track = UI.full(Control.new())
 	track.mouse_filter = MOUSE_FILTER_IGNORE
@@ -107,6 +114,8 @@ func _build() -> void:
 	top = UI.full(Control.new())
 	top.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(top)
+	top.offset_left = UI.inset(self)
+	top.offset_right = -top.offset_left
 	var g := UI.pic("ui/gauge")
 	g.stretch_mode = TextureRect.STRETCH_SCALE
 	top.add_child(UI.at(g, 18, 10, 380, 85))
@@ -119,7 +128,7 @@ func _build() -> void:
 	top.add_child(UI.at(rate, 204, 92, 150, 60))
 	combo_l = UI.label("", 40, Color.WHITE, 14, Color("7a4bd0"))
 	combo_l.set_anchors_preset(PRESET_CENTER_TOP)
-	combo_l.offset_left = 230; combo_l.offset_right = 520; combo_l.offset_top = 236; combo_l.offset_bottom = 330
+	combo_l.offset_left = -500; combo_l.offset_right = -190; combo_l.offset_top = 196; combo_l.offset_bottom = 280
 	top.add_child(combo_l)
 	var pb := UI.button("暫停", _pause, Color("9a8fd8"), 24)
 	pb.set_anchors_preset(PRESET_TOP_RIGHT)
@@ -151,10 +160,39 @@ func _build() -> void:
 	flip_btn.offset_left = -172; flip_btn.offset_right = -22; flip_btn.offset_top = -176; flip_btn.offset_bottom = -26
 	flip_btn.pressed.connect(flip)
 	top.add_child(flip_btn)
+	_build_cue()
 	var fl := UI.label("翻面", 26, Color.WHITE, 10, Color("d0307a"))
 	fl.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
 	fl.offset_top = -40; fl.offset_bottom = -4
 	flip_btn.add_child(fl)
+
+## 翻面提示放在畫面右上方，手指再怎麼擋都看得到
+func _build_cue() -> void:
+	strip = Panel.new()          # 手指滑動區：在卡片下面，手不會蓋住軌道
+	strip.mouse_filter = MOUSE_FILTER_IGNORE
+	strip.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.26), 40, 3, Color(1, 1, 1, 0.6)))
+	strip.set_anchors_preset(PRESET_CENTER_BOTTOM)
+	strip.offset_left = -330; strip.offset_right = 330; strip.offset_top = -96; strip.offset_bottom = -14
+	top.add_child(strip)
+	strip_l = UI.label("←　手指在這裡滑　→", 27, Color.WHITE, 9, Color("7a4bd0"))
+	strip.add_child(UI.full(strip_l))
+	cue = Control.new()
+	cue.mouse_filter = MOUSE_FILTER_IGNORE
+	cue.set_anchors_preset(PRESET_CENTER_TOP)
+	cue.offset_left = 210; cue.offset_right = 490; cue.offset_top = 92; cue.offset_bottom = 380
+	cue.modulate.a = 0.0
+	top.add_child(cue)
+	var glow := UI.pic("ui/burst")
+	cue.add_child(UI.at(glow, -10, -26, 300, 300))
+	cue_card = UI.pic("cards/card_kanade_01")
+	cue.add_child(UI.at(cue_card, 62, 14, 156, 208))
+	cue.add_child(UI.at(UI.label("快速點兩下！", 40, Color.WHITE, 16, Color("ff3d8f")), -40, 218, 360, 64))
+	big = UI.pic("cards/card_kanade_01")
+	big.set_anchors_preset(PRESET_CENTER_TOP)
+	big.offset_left = -126; big.offset_right = 126; big.offset_top = 22; big.offset_bottom = 358
+	big.pivot_offset = Vector2(126, 168)
+	big.visible = false
+	top.add_child(big)
 
 # ---------- 開始前 ----------
 func _show_tips() -> void:
@@ -235,6 +273,18 @@ func _process(d: float) -> void:
 	flip_btn.pivot_offset = flip_btn.size / 2
 	flip_btn.scale = Vector2.ONE * (1.0 + (0.09 * sin(clock * 9.0) if full else 0.0))
 	flip_btn.modulate = Color.WHITE if full else Color(0.86, 0.84, 0.94, 0.6)
+	# 提示：卡片自己翻給你看，上面有兩個點點示範「點兩下」
+	cue.modulate.a = move_toward(cue.modulate.a, 1.0 if full and state == "play" else 0.0, d * 5.0)
+	cue_card.pivot_offset = cue_card.size / 2
+	var q := fposmod(clock, 1.5)
+	cue_card.scale = Vector2(cos(clampf((q - 0.62) / 0.55, 0.0, 1.0) * TAU), 1.0) * (1.0 - 0.09 * (exp(-pow((q - 0.12) / 0.05, 2.0)) + exp(-pow((q - 0.38) / 0.05, 2.0))))
+	big.visible = spin >= 0.0
+	if big.visible:
+		var u := clampf(spin / 0.9, 0.0, 1.0)
+		big.scale = Vector2(cos(u * TAU * 1.5), 1.0) * lerpf(0.75, 1.1, u)
+		big.self_modulate = Color(1.25, 1.2, 1.05) if big.scale.x < 0.0 else Color.WHITE
+		big.modulate.a = 1.0 - smoothstep(0.65, 1.0, u)
+	strip.modulate.a = move_toward(strip.modulate.a, 1.0 if now < 14.0 else 0.35, d)
 	pet.position.y = size.y - 190 + sin(clock * 3.0) * 7.0
 	bubble.modulate.a = move_toward(bubble.modulate.a, 1.0 if clock < bubble_until else 0.0, d * 6.0)
 	for i in range(fx.size() - 1, -1, -1):
@@ -331,6 +381,7 @@ func flip() -> void:
 	spin = 0.0
 	hop = 0.0
 	Au.sfx("flip")
+	Input.vibrate_handheld(60)
 	_spark(card, 26)
 	fx.append({"k": "flash", "t": 0.0, "d": 0.4})
 	said["flip_ask"] = true
@@ -371,7 +422,7 @@ func say(t: String, d := 3.6, who := "pipo") -> void:
 
 func _talk() -> void:
 	var story: bool = args.mode == "story"
-	for e in [["a", 0.4, "星星掉下來囉！按住小奏的卡片，左右滑到發光的軌道上！", 5.0], ["b", holds[0].p[0][0] - 3.6, "接下來是長長的「舞步長軌」，跟著波浪滑過去！", 4.6], ["c", holds[0].p[-1][0] + 1.4, "小奏：欸？原來跟大家一起打節拍，一點都不會怕耶！", 4.0], ["flip_ask", song.flip_at - 2.2, "最閃亮的副歌來了！快速點兩下，發動「星光翻面」！", 6.0], ["z", song.end - 1.5, "太棒了！最後擺個帥氣的姿勢！", 3.0]]:
+	for e in [["a", 0.4, "星星掉下來囉！按住小奏的卡片，左右滑到發光的軌道上！", 5.0], ["b", holds[0].p[0][0] - 3.6, "接下來是長長的「舞步長軌」，跟著波浪滑過去！", 4.6], ["c", holds[0].p[-1][0] + 1.4, "小奏：欸？原來跟大家一起打節拍，一點都不會怕耶！", 4.0], ["flip_ask", song.flip_at - 2.2, "最閃亮的副歌來了！快速點兩下，看右上方的提示！", 6.0], ["z", song.end - 1.5, "太棒了！最後擺個帥氣的姿勢！", 3.0]]:
 		if not said.has(e[0]) and now >= e[1]:
 			said[e[0]] = true
 			if story or e[0] == "flip_ask":
@@ -384,11 +435,7 @@ func _talk() -> void:
 # ---------- 小奏 ----------
 func _idol(d: float) -> void:
 	var b := beat() if state == "play" and now > 0.0 else clock * 2.0
-	var f := fposmod(b, 1.0)
-	var sq := exp(-f * 5.0) * 0.022
-	var h := 400.0
-	var w := h * 0.66
-	var y := 34.0
+	var y := 0.0
 	if hop >= 0.0:
 		hop += d
 		y -= sin(clampf(hop / 0.5, 0.0, 1.0) * PI) * 46.0
@@ -397,15 +444,17 @@ func _idol(d: float) -> void:
 	if spin >= 0.0:
 		spin += d
 		sx = cos(clampf(spin / 0.7, 0.0, 1.0) * TAU)
-		if spin > 0.7: spin = -1.0
+		if spin > 0.9: spin = -1.0
 	if state == "end":
 		y -= absf(sin(clock * 5.0)) * 16.0
-	idol.size = Vector2(w, h)
-	idol.pivot_offset = Vector2(w / 2, h)
-	idol.position = Vector2(size.x / 2 - w / 2 + sway * 70.0, y)
-	idol.scale = Vector2(sx * (1.0 + sq), 1.0 - sq)
-	idol.rotation = sway * 0.05 + sin(b * PI) * 0.028
-	idol.self_modulate = Color(1.12, 1.1, 1.06) if flipping() else Color.WHITE
+	idol.tall = 408.0
+	idol.position = Vector2(size.x / 2 + sway * 70.0, 432.0 + (size.y - 720.0) * 0.4 + y)
+	idol.scale = Vector2(sx, 1.0)
+	idol.rotation = sway * 0.05
+	idol.busy = flipping()
+	idol.energy = 0.35 if state in ["tips", "count", "pause"] else (1.35 if flipping() else 1.0)
+	idol.tint = Color(1.12, 1.1, 1.06) if flipping() else Color.WHITE
+	idol.dance(b, d)
 
 func _draw_beams() -> void:
 	var W := size.x
@@ -424,10 +473,10 @@ func lane_w() -> float:
 	return 176.0
 
 func jy() -> float:
-	return size.y - 128.0
+	return size.y - 214.0      # 判定圈往上移，下面留給手指
 
 func hy() -> float:
-	return size.y * 0.40
+	return size.y * 0.35
 
 ## 深度 z（1＝剛出現，0＝判定圈）→ [畫面 y, 縮放]
 func proj(z: float) -> Vector2:
@@ -519,6 +568,10 @@ func _draw_card() -> void:
 	var k := 1.0
 	if spin >= 0.0:
 		k = cos(clampf(spin / 0.7, 0.0, 1.0) * TAU)
+	if gauge >= 1.0 or hot:      # 能量滿了，畫面邊緣也發光，視線在哪都看得到
+		var g := (0.55 + 0.45 * sin(clock * 9.0)) if not hot else 0.9 * clampf((FLIP_SEC - now + flipped) / 1.5, 0.0, 1.0)
+		for i in 3:
+			track.draw_rect(Rect2(Vector2.ONE * (5.0 + i * 9.0), size - Vector2.ONE * (10.0 + i * 18.0)), Color(Color.from_hsv(fposmod(clock * 0.4 + i * 0.12, 1.0), 0.45, 1.0), g * (0.9 - i * 0.27)), false, 10.0)
 	if hot or gauge >= 1.0:
 		var r := 116.0 + sin(clock * 8.0) * 6.0
 		track.draw_set_transform(p, clock * 0.9)
@@ -584,6 +637,9 @@ func _finish() -> void:
 	var record: bool = r > b.rating
 	StoryManager.best[key] = {"rating": maxf(r, b.rating), "combo": maxi(best_combo, int(b.combo))}
 	var gain := int(r * 2.0) + (cnt.perfect as int)
+	var first: bool = b.rating <= 0.0
+	if first:
+		gain += 600        # 每個難度第一次過關
 	StoryManager.points += gain
 	StoryManager.save_game()
 	Au.stop(0.8)
@@ -609,7 +665,7 @@ func _finish() -> void:
 		y += 46
 	p.add_child(UI.at(UI.label("最高連擊", 28), 470, y + 4, 200, 44))
 	p.add_child(UI.at(UI.label(str(best_combo), 32), 680, y + 4, 120, 44))
-	p.add_child(UI.at(UI.label("獲得星光 ＋%d" % gain, 28, Color("d07a10")), 470, y + 44, 330, 40))
+	p.add_child(UI.at(UI.label(("獲得星光 ＋%d（首次）" if first else "獲得星光 ＋%d") % gain, 28, Color("d07a10")), 470, y + 44, 330, 40))
 	if args.mode == "story":
 		p.add_child(UI.at(UI.label("達到 85%，隱藏花絮解鎖！" if r >= 85.0 else "85% 可以解鎖隱藏花絮，要再挑戰嗎？", 26, Color("8d7aa8")), 40, 382, 780, 40))
 	p.add_child(UI.at(UI.button("再玩一次", func() -> void: main.go("live", args), Color("5b8def"), 32), 90, 424, 310, 92))

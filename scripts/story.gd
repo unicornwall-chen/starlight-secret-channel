@@ -135,6 +135,7 @@ func _build_box() -> void:
 	bar.offset_top = 16
 	bar.offset_right = -18
 	add_child(bar)
+	bar.offset_right = -18 - UI.inset(self)
 	auto_btn = UI.button("自動", _toggle_auto, Color("9a8fd8"), 22)
 	bar.add_child(auto_btn)
 	bar.add_child(UI.button("跳過", _skip, Color("9a8fd8"), 22))
@@ -378,10 +379,11 @@ func _place(t: String) -> void:
 	place_label.text = t
 	place.reset_size()
 	place.modulate.a = 0.0
-	place.position.x = -60
+	var px := 22.0 + UI.inset(self)
+	place.position.x = px - 82
 	var k := create_tween().set_parallel()
 	k.tween_property(place, "modulate:a", 1.0, 0.4)
-	k.tween_property(place, "position:x", 22.0, 0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	k.tween_property(place, "position:x", px, 0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 
 func _hide_all() -> void:
 	for s in slots.values():
@@ -598,10 +600,7 @@ func _cards(ids: Array) -> void:
 	hold = true
 	for id in ids:
 		var is_new := StoryManager.add_card(id)
-		var c: Dictionary = {}
-		for x in StoryManager.json("res://data/cards_db.json").cards:
-			if x.id == id: c = x
-		await show_card(self, c, is_new)
+		await show_card(self, StoryManager.card(id), is_new)
 	StoryManager.save_game()
 	hold = false
 
@@ -627,6 +626,6 @@ func show_card(parent: Control, c: Dictionary, is_new: bool) -> void:
 	t.tween_property(k, "scale", Vector2.ONE, 0.12)
 	Au.sfx("get")
 	dim.add_child(UI.at(UI.label("%s《%s》" % [c.kind, c.name], 40, Color.WHITE, 12, Color("7a4bd0")), W / 2 - 500, 524, 1000, 56))
-	dim.add_child(UI.at(UI.label("%s　%s" % [c.who, "新卡片！" if is_new else "已擁有，換成星塵 ＋25"], 28, Color("ffe9a8"), 8, Color("5b2f8f")), W / 2 - 500, 584, 1000, 44))
+	dim.add_child(UI.at(UI.label("%s　%s" % [c.who, "新卡片！" if is_new else "已擁有，換成星塵 ＋%d" % StoryManager.DUST[int(c.stars)]], 28, Color("ffe9a8"), 8, Color("5b2f8f")), W / 2 - 500, 584, 1000, 44))
 	await _tap_wait(dim, 0.7)
 	dim.queue_free()

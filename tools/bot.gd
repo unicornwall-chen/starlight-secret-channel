@@ -46,7 +46,11 @@ func run() -> void:
 	for s in ["title", "menu", "episodes", "free", "gacha", "album", "wardrobe", "settings"]:
 		await go(s)
 		await shot("s_" + s)
-	StoryManager.points = 3000
+	StoryManager.points = 3300
+	await go("gacha")
+	main.cur.pull(1, 300)
+	await need(StoryManager.owned.is_empty() and StoryManager.points == 3300, "第 1 集還沒看完卻能抽卡")
+	StoryManager.cleared = {"e01": {"rating": 88.0, "secret": false}}
 	await go("gacha")
 	main.cur.pull(1, 300)
 	await w(1.2)
@@ -60,6 +64,17 @@ func run() -> void:
 	StoryManager.owned = {}
 	StoryManager.load_game()
 	await need(StoryManager.owned.size() == n0 and n0 > 0, "讀檔後卡片不見")
+	for id in StoryManager.owned:
+		await need(StoryManager.card(id).ep == "e01", "抽到還沒播出的卡片 " + id)
+	await go("album")
+	await shot("s_album1")
+	await go("wardrobe")
+	main.cur.show_who(4)
+	main.cur._dance()
+	for i in 6:
+		await w(0.52)
+		await shot("d_mieru%d" % i)
+	StoryManager.cleared = {}
 	await go("menu")
 	main.cur.start_episode("e01")
 	var last := ""
@@ -127,7 +142,7 @@ func play_live(c: Control) -> void:
 		c.tips.queue_free()
 		c.tips = null
 		c._count()
-	var marks := [2.0, 13.4, 19.5, 22.6, 35.4, 37.6, 41.0, 55.0]
+	var marks := [2.0, 13.4, 14.0, 14.5, 15.1, 19.5, 22.6, 35.6, 36.3, 36.9, 37.1, 41.0, 55.0]
 	while c.state != "end":
 		await get_tree().process_frame
 		var best := 99.0
@@ -148,4 +163,4 @@ func play_live(c: Control) -> void:
 		if c.gauge >= 1.0 and c.now > 36.6 and skill > 0.3:
 			c.flip()
 		if marks.size() > 0 and c.now >= marks[0]:
-			await shot("l_%02d_%s" % [int(marks.pop_front()), c.args.diff])
+			await shot("l_%04d_%s" % [int(marks.pop_front() * 100), c.args.diff])

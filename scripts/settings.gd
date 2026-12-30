@@ -5,10 +5,10 @@ var args: Dictionary
 
 func _ready() -> void:
 	Au.play("theme", 0.7)
-	add_child(UI.full(UI.pic("ui/menu_blur", true)))
-	add_child(UI.at(UI.button("返回", func() -> void:
+	UI.soft(self)
+	UI.back(self, func() -> void:
 		StoryManager.save_game()
-		main.go("menu"), Color("9a8fd8"), 26), 22, 18, 130, 62))
+		main.go("menu"))
 	var p := UI.panel()
 	p.set_anchors_preset(PRESET_CENTER)
 	p.offset_left = -400; p.offset_right = 400; p.offset_top = -270; p.offset_bottom = 310
@@ -26,8 +26,9 @@ func _ready() -> void:
 		StoryManager.offset_ms = int(v)
 		return "%+d" % int(v))
 	p.add_child(UI.at(UI.label("音符比音樂早到就往左調，晚到就往右調（用藍牙耳機時常需要）", 22, Color("8d7aa8")), 40, 356, 720, 40))
-	p.add_child(UI.at(UI.button("清除全部進度", _reset, Color("b9a0c8"), 25), 270, 420, 260, 66))
-	p.add_child(UI.at(UI.label("WALLDY STUDIO　v0.1", 21, Color("a594bd")), 0, 516, 800, 40))
+	p.add_child(UI.at(UI.button("清除全部進度", _reset, Color("b9a0c8"), 25), 420, 420, 260, 66))
+	p.add_child(UI.at(UI.button("全螢幕開／關", _full, Color("5b8def"), 25), 120, 420, 260, 66))
+	p.add_child(UI.at(UI.label("WALLDY STUDIO　v0.2", 21, Color("a594bd")), 0, 516, 800, 40))
 
 func _row(p: Control, y: float, t: String, a: float, b: float, v: float, cb: Callable) -> void:
 	p.add_child(UI.at(UI.label(t, 30), 40, y, 170, 60))
@@ -51,6 +52,13 @@ func _row(p: Control, y: float, t: String, a: float, b: float, v: float, cb: Cal
 	p.add_child(UI.at(n, 660, y, 110, 60))
 	n.text = "%d" % int(v * 100) if b <= 1 else "%+d" % int(v)
 	s.value_changed.connect(func(x: float) -> void: n.text = cb.call(x))
+
+func _full() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("FS.toggle()")
+	else:
+		var w := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if w else DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 func _reset() -> void:
 	var d := UI.dialog(self, 640, 320)

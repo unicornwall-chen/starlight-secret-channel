@@ -93,6 +93,11 @@ func pos() -> float:
 		return -1.0
 	return _p.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency() - meta[cur].a
 
+## 現在是第幾拍（主題曲、主打歌都是 120 拍）
+func beat() -> float:
+	var p := pos()
+	return (p - (0.141 if cur == "theme" else 0.0416)) / 0.4999 if p >= 0.0 else Time.get_ticks_msec() / 500.0
+
 func sfx(n: String, vol := 1.0, pitch := 1.0) -> void:
 	if fake or n == "":
 		return

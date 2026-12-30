@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccwinf0qejsqv"
-path="res://.godot/imported/free_blur.webp-7ef66f8c0a40e7705dd04e79720cd506.ctex"
+uid="uid://dmlgh4q4noto1"
+path="res://.godot/imported/nagi_sing.webp-5d0e999c52879d79b17c8f06339284cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/free_blur.webp"
-dest_files=["res://.godot/imported/free_blur.webp-7ef66f8c0a40e7705dd04e79720cd506.ctex"]
+source_file="res://assets/chars/nagi_sing.webp"
+dest_files=["res://.godot/imported/nagi_sing.webp-5d0e999c52879d79b17c8f06339284cf.ctex"]
 
 [params]
 

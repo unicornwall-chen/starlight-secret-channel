@@ -1,6 +1,8 @@
 extends Control
 ## 偶像衣櫃：看過的角色與造型
 const UI := preload("res://scripts/ui.gd")
+const Dancer := preload("res://scripts/dancer.gd")
+const DANCE := {"星野奏": ["kanade_stage"], "紅蓮莉莉絲": ["lilith_idle"], "琥珀蜜兒": ["mieru_idle", "mieru_sing", "mieru_jump"], "冰室凪": ["nagi_idle", "nagi_sing"]}
 const L := [["星野奏", "元氣流行 Pop", "五年二班的迷糊女孩。唸課文會結巴，唱歌卻清澈又響亮。最愛焦糖布丁。", [["日常服", "kanade_day"], ["星光打歌服", "kanade_stage"]], ""],
 	["白鳥璃音", "五年二班班長", "眼睛比雷達還準的認真班長。放學後總說要去上鋼琴課……", [["制服", "rion_day"]], ""],
 	["嗶啵", "王牌導播", "從電視裡彈出來的導播。堅持自己是流線型身材，不是草莓大福。", [["開心", "pipo_idle"], ["生氣", "pipo_angry"], ["慌張", "pipo_panic"], ["吃大福", "pipo_daifuku"]], ""],
@@ -14,6 +16,8 @@ var who := 0
 var look := 0
 var art: TextureRect
 var info: Control
+var star: Node2D
+var dancing := false
 var t := 0.0
 
 func _ready() -> void:
@@ -23,11 +27,14 @@ func _ready() -> void:
 	art.set_anchors_preset(PRESET_CENTER)
 	art.offset_left = -330; art.offset_right = 130; art.offset_top = -300; art.offset_bottom = 350
 	add_child(art)
+	star = Dancer.new()
+	star.tall = 640.0
+	add_child(star)
 	var h := UI.label("偶像衣櫃", 46, Color.WHITE, 16, Color("7a4bd0"))
 	h.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
 	h.offset_top = 14; h.offset_bottom = 84
 	add_child(h)
-	add_child(UI.at(UI.button("返回", func() -> void: main.go("menu"), Color("9a8fd8"), 26), 22, 18, 130, 62))
+	UI.back(self, func() -> void: main.go("menu"))
 	info = Control.new()
 	info.set_anchors_preset(PRESET_CENTER)
 	add_child(info)
@@ -53,13 +60,24 @@ func show_who(i: int) -> void:
 	p.add_child(UI.at(d, 34, 130, 372, 140))
 	for j in e[3].size():
 		p.add_child(UI.at(UI.button(e[3][j][0], func() -> void: _look(j), Color("5b8def"), 24), 34 + (j % 2) * 192, 286 + (j / 2) * 78, 180, 64))
+	if DANCE.has(e[0]):
+		p.add_child(UI.at(UI.button("跳舞", _dance, UI.PINK, 28), 34, 374, 372, 66))
 	_look(0)
+
+func _dance() -> void:
+	star.setup(DANCE[L[who][0]])
+	dancing = true
+	art.visible = false
+	star.visible = true
 
 func unlocked(j: int) -> bool:
 	return L[j][4] == "" or StoryManager.cleared.has(L[j][4])
 
 func _look(j: int) -> void:
 	look = j
+	dancing = false
+	art.visible = true
+	star.visible = false
 	art.texture = UI.tex("chars/" + L[who][3][j][1])
 	UI.pop(art, 0.3)
 	Au.sfx("pop")
@@ -67,3 +85,7 @@ func _look(j: int) -> void:
 func _process(d: float) -> void:
 	t += d
 	art.rotation = sin(t * 1.6) * 0.008
+	if dancing:
+		star.position = Vector2(size.x / 2 - 100, size.y / 2 + 340)
+		star.busy = fposmod(Au.beat(), 32.0) >= 16.0
+		star.dance(Au.beat(), d)

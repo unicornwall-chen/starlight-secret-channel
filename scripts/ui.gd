@@ -96,19 +96,22 @@ static func hot(x: float, y: float, w: float, h: float, cb: Callable, snd := "se
 		cb.call())
 	return b
 
-## 16:9 畫框：手機比較寬時，兩側用模糊底圖補滿，中間內容永遠不會被切掉
-static func stage(parent: Control, art: String) -> Control:
-	parent.add_child(full(pic("ui/%s_blur" % art, true)))
-	var s := Control.new()
-	s.size = Vector2(1280, 720)
-	s.set_anchors_preset(Control.PRESET_CENTER)
-	s.position = Vector2(-640, -360)
-	s.offset_left = -640; s.offset_top = -360; s.offset_right = 640; s.offset_bottom = 360
-	parent.add_child(s)
-	var p := pic("ui/" + art)
-	p.stretch_mode = TextureRect.STRETCH_SCALE
-	s.add_child(at(p, 0, 0, 1280, 720))
-	return s
+## 手機瀏海、圓角要讓開的寬度（左右取大的，畫面才會置中）
+static func inset(c: Control) -> float:
+	if not OS.has_feature("web") or not c.is_inside_tree():
+		return 0.0
+	return float(JavaScriptBridge.eval("window.SAFE?SAFE():0")) * c.get_viewport_rect().size.x
+
+## 選單共用的柔和背景
+static func soft(parent: Control, veil := 0.4) -> void:
+	parent.add_child(full(pic("ui/menu_bg", true)))
+	var v := ColorRect.new()
+	v.color = Color(1.0, 0.95, 1.0, veil)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(full(v))
+
+static func back(parent: Control, cb: Callable) -> void:
+	parent.add_child(at(button("返回", cb, Color("9a8fd8"), 26), 22 + inset(parent), 18, 130, 62))
 
 static func pop(c: Control, d := 0.3) -> void:
 	c.pivot_offset = c.size / 2.0

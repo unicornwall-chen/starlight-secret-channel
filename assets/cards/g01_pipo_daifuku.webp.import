@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1ekjieypxbxh"
-path="res://.godot/imported/gacha_blur.webp-ad50544dea76771e7f931a899d5a5013.ctex"
+uid="uid://8ot6hdrx75k8"
+path="res://.godot/imported/g01_pipo_daifuku.webp-1d4edd612986654f06e7b90d182860b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/gacha_blur.webp"
-dest_files=["res://.godot/imported/gacha_blur.webp-ad50544dea76771e7f931a899d5a5013.ctex"]
+source_file="res://assets/cards/g01_pipo_daifuku.webp"
+dest_files=["res://.godot/imported/g01_pipo_daifuku.webp-1d4edd612986654f06e7b90d182860b4.ctex"]
 
 [params]
 
