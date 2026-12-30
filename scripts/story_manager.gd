@@ -53,9 +53,21 @@ func add_card(id: String) -> bool:
 	owned[id] = int(owned.get(id, 0)) + 1
 	if is_new:
 		fresh[id] = true
+		_complete()
 	else:
 		stardust += DUST[int(card(id).get("stars", 2))]
 	return is_new
+
+## 全季其他卡片都收齊，就送紀念卡
+func _complete() -> void:
+	for c in cards():
+		if c.src == "complete" and not owned.has(c.id) and count() == cards().size() - 1:
+			owned[c.id] = 1
+			fresh[c.id] = true
+			notice = "恭喜！第一季的卡片全部收齊了！\n得到 5 星紀念卡「%s」" % c.name
+
+func count() -> int:
+	return cards().filter(func(c: Dictionary) -> bool: return owned.has(c.id)).size()
 
 # ---------- 卡片：一集一個卡池，看完那一集才開放，不會先抽到還沒登場的角色 ----------
 const DUST := {2: 10, 3: 20, 4: 50, 5: 120}          # 重複時換成星塵

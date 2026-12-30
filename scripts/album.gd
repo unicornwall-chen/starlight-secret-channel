@@ -8,7 +8,7 @@ var dust: Label
 func _ready() -> void:
 	Au.play("theme", 0.7)
 	UI.soft(self)
-	var h := UI.label("卡片收藏", 46, Color.WHITE, 16, Color("7a4bd0"))
+	var h := UI.label("卡片收藏　%d／%d" % [StoryManager.count(), StoryManager.cards().size()], 46, Color.WHITE, 16, Color("7a4bd0"))
 	h.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
 	h.offset_top = 14; h.offset_bottom = 84
 	add_child(h)
@@ -36,6 +36,7 @@ func _ready() -> void:
 	for e in StoryManager.json("res://data/episodes_index.json").episodes:
 		i += 1
 		v.add_child(_section(i, e))
+	v.add_child(_season())
 	var pad := Control.new()
 	pad.custom_minimum_size.y = 30
 	v.add_child(pad)
@@ -63,6 +64,22 @@ func _section(no: int, e: Dictionary) -> Control:
 			g.add_child(_card(c))
 	return p
 
+## 集滿全季的紀念卡
+func _season() -> Control:
+	var c: Dictionary = StoryManager.of("all")[0]
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.82), 26, 4, UI.GOLD))
+	p.mouse_filter = MOUSE_FILTER_PASS
+	p.custom_minimum_size.x = 1140
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 40)
+	p.add_child(h)
+	h.add_child(_card(c))
+	var t := UI.label("第一季紀念卡\n其他 %d 張全部收齊，就會得到" % (StoryManager.cards().size() - 1), 30, UI.INK)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	h.add_child(t)
+	return p
+
 func _card(c: Dictionary) -> Control:
 	var have: bool = StoryManager.owned.has(c.id)
 	var it := Control.new()
@@ -73,7 +90,7 @@ func _card(c: Dictionary) -> Control:
 	it.add_child(UI.at(p, 0, 4, 170, 227))
 	it.add_child(UI.at(UI.label(c.name if have else "？？？", 20, Color.WHITE, 8, Color("7a4bd0")), -8, 234, 186, 34))
 	if not have:
-		it.add_child(UI.at(UI.label("過關獲得" if c.src == "story" else "抽卡　%d 星" % c.stars, 22, Color.WHITE), 0, 98, 170, 40))
+		it.add_child(UI.at(UI.label({"story": "過關獲得", "complete": "集滿獲得"}.get(c.src, "抽卡　%d 星" % c.stars), 22, Color.WHITE), 0, 98, 170, 40))
 	elif StoryManager.fresh.has(c.id):
 		it.add_child(UI.at(UI.label("NEW", 24, Color.WHITE, 10, Color("e8306f")), 94, 8, 76, 34))
 	if have or c.src == "gacha":

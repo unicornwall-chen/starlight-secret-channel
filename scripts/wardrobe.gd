@@ -2,7 +2,7 @@ extends Control
 ## 偶像衣櫃：看過的角色與造型
 const UI := preload("res://scripts/ui.gd")
 const Dancer := preload("res://scripts/dancer.gd")
-const DANCE := {"星野奏": ["kanade_stage"], "紅蓮莉莉絲": ["lilith_idle"], "琥珀蜜兒": ["mieru_idle", "mieru_sing", "mieru_jump"], "冰室凪": ["nagi_idle", "nagi_sing"]}
+const DANCE := {"星野奏": ["kanade_stage"], "紅蓮莉莉絲": ["lilith_idle"], "琥珀蜜兒": ["mieru_idle", "mieru_sing", "mieru_jump"], "冰室凪": ["nagi_idle", "nagi_sing", "nagi_jump"]}
 const L := [["星野奏", "元氣流行 Pop", "五年二班的迷糊女孩。唸課文會結巴，唱歌卻清澈又響亮。最愛焦糖布丁。", [["日常服", "kanade_day"], ["星光打歌服", "kanade_stage"]], ""],
 	["白鳥璃音", "五年二班班長", "眼睛比雷達還準的認真班長。放學後總說要去上鋼琴課……", [["制服", "rion_day"]], ""],
 	["嗶啵", "王牌導播", "從電視裡彈出來的導播。堅持自己是流線型身材，不是草莓大福。", [["開心", "pipo_idle"], ["生氣", "pipo_angry"], ["慌張", "pipo_panic"], ["吃大福", "pipo_daifuku"]], ""],
