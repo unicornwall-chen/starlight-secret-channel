@@ -1,6 +1,6 @@
 extends Node
 ## 自動試玩：-- --bot [--pick=0|1] [--skill=1.0] [--shots=資料夾]
-## 從主選單一路玩完第 1 集，走不完就以錯誤結束（GitHub 發佈前會先跑一次）
+## 從主選單一路玩完所有做好的集數，走不完就以錯誤結束（GitHub 發佈前會先跑一次）
 
 var main: Control
 var shots := ""
@@ -8,13 +8,15 @@ var skill := 1.0
 var pick := 0
 var got := {}
 var said := 0
-var speed := 1.0
+var goal := 85.0
+var only := ""                   # --ep=e02：只玩這一集
 
 func _ready() -> void:
 	main = get_parent()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="): shots = a.substr(8)
 		if a.begins_with("--skill="): skill = float(a.substr(8))
+		if a.begins_with("--ep="): only = a.substr(5)
 		if a.begins_with("--pick="): pick = int(a.substr(7))
 	StoryManager.reset_all()
 	seed(5)
@@ -26,9 +28,11 @@ func w(s: float) -> void:
 func shot(n: String) -> void:
 	if shots == "":
 		return
-	await get_tree().process_frame
+	RenderingServer.render_loop_enabled = true      # 只在截圖時才畫，搭配 --fixed-fps 60
+	for i in 2: await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [shots, n])
+	RenderingServer.render_loop_enabled = false
 
 func go(n: String, a := {}) -> void:
 	while main.busy: await get_tree().process_frame
@@ -69,16 +73,67 @@ func run() -> void:
 	await go("album")
 	await shot("s_album1")
 	await go("wardrobe")
-	main.cur.show_who(4)
-	main.cur._dance()
-	for i in 6:
-		await w(0.52)
-		await shot("d_mieru%d" % i)
+	if shots != "":
+		StoryManager.cleared = {"e01": {"rating": 88.0, "secret": false}, "e02": {"rating": 88.0, "secret": false}, "e03": {"rating": 88.0, "secret": false}}
+		await go("wardrobe")
+		await shot("s_wardrobe3")
+		for j in [0, 7, 9]:
+			main.cur.show_who(j)
+			main.cur._dance()
+			for i in 5:
+				await w(0.99)
+				await shot("d_%d_%d" % [j, i])
+		for i in 3:
+			await go("free", {"song": "song_0%d" % (i + 1)})
+			await w(0.6)
+			await shot("s_free%d" % (i + 1))
+		await go("episodes")
+		await shot("s_episodes3")
+		await go("gacha")
+		await shot("s_gacha3")
 	StoryManager.cleared = {}
-	await go("menu")
-	main.cur.start_episode("e01")
+	StoryManager.owned = {}
+	var eps := StoryManager.ready_eps()
+	await need(not StoryManager.playable("e02"), "還沒看第 1 集就能播第 2 集")
+	for e in eps:
+		if only != "" and e.id != only:
+			StoryManager.clear_episode(e.id, 90.0, true)
+			continue
+		await go("menu")
+		await shot("s_menu_" + e.id)
+		await need(StoryManager.next_ep().id == e.id, "主選單的下一集不對")
+		await episode(e.id)
+		await w(0.8)
+		await shot("s_done_" + e.id)
+		var L := StoryManager.last_live
+		var c: Dictionary = StoryManager.cleared[e.id]
+		print("BOT 完成 %s 收視率 %.1f 累計台詞 %d 花絮 %s 傾向 %s 卡片 %d" % [e.id, L.rating, said, c.secret, StoryManager.stats(), StoryManager.owned.size()])
+		await need(c.secret == (L.rating >= goal), "花絮條件不對 " + e.id)
+		for x in StoryManager.of(e.id, "story"):
+			await need(StoryManager.owned.has(x.id), "沒有拿到過關卡片 " + x.id)
+		if e.id == "e02":
+			await need(StoryManager.flags.candy == ["bubble", "bounce"][pick], "舞台機關沒有記住")
+	for e in eps:
+		if only != "" and e.id != only:
+			continue
+		for s0 in StoryManager.json("res://data/songs_db.json").songs:
+			if s0.episode != e.id or not s0.has("stage"):
+				continue
+			for d in ["EASY", "NORMAL", "HARD"]:
+				await go("live", {"song": s0.id, "stage": s0.stage, "diff": d, "mode": "free"})
+				await play_live(main.cur)
+				await w(2.6)
+				await shot("l_result_%s_%s" % [s0.id, d])
+				print("BOT ", s0.id, " ", d, " 收視率 %.1f %s 最高連擊 %d" % [StoryManager.last_live.rating, main.cur.cnt, main.cur.best_combo])
+				await need(skill < 1.0 or StoryManager.last_live.rating > 97.0, "完美玩法拿不到高分 " + d)
+	await go("album")
+	await shot("s_album2")
+	print("BOT OK 結局 ", StoryManager.evaluate_season1_ending())
+	get_tree().quit(0)
+
+func episode(ep: String) -> void:
+	main.cur.start_episode(ep)
 	var last := ""
-	var t0 := Time.get_ticks_msec()
 	while true:
 		await get_tree().process_frame
 		if main.busy:
@@ -94,46 +149,30 @@ func run() -> void:
 					if shots != "":
 						await w(0.55)
 						c.text.visible_ratio = 1.0
-						await shot("e_%03d" % said)
+						await shot("%s_%03d" % [ep, said])
 				elif ty == "choice":
 					await w(0.6)
-					await shot("e_choice%d" % got[ty])
+					await shot("%s_choice%d" % [ep, got[ty]])
 			if c.in_choice:
 				c._pick(c.nodes[c.cur].options[pick])
-			elif c.hold and shots != "" and not got.has("h" + c.cur):
-				got["h" + c.cur] = 1
+			elif c.hold and shots != "" and not got.has("h" + ep + c.cur):
+				got["h" + ep + c.cur] = 1
 				await w(1.0)
-				await shot("h_%s_%s" % [c.nodes[c.cur].type, c.cur])
+				await shot("h_%s_%s_%s" % [ep, c.nodes[c.cur].type, c.cur])
 			elif not c.hold:
 				if c.text.get_visible_line_count() > 3 or c.text.get_content_height() > 142:
 					await need(false, "台詞超出對話框 " + c.cur)
 				c.tap()
 		elif main.cur_name == "live":
+			goal = float(c.args.get("goal", 85.0))
 			await play_live(c)
 			await need(StoryManager.last_live.has("rating"), "LIVE 沒有結算")
 			await w(2.6)
-			await shot("l_result")
+			await shot("l_result_" + ep)
 			c.go_on()
 			while main.cur_name == "live": await get_tree().process_frame
 		elif main.cur_name == "episodes":
 			break
-	await w(0.8)
-	await shot("s_done")
-	var L := StoryManager.last_live
-	print("BOT 完成 收視率 %.1f 台詞 %d 花絮 %s 傾向 %s 卡片 %d 結局 %s" % [L.rating, said, StoryManager.cleared.e01.secret, StoryManager.stats(), StoryManager.owned.size(), StoryManager.evaluate_season1_ending()])
-	await need(StoryManager.cleared.e01.secret == (L.rating >= 85.0), "花絮條件不對")
-	await need(StoryManager.owned.has("card_kanade_00") and StoryManager.owned.has("card_kanade_01"), "沒有拿到過關卡片")
-	for d in ["NORMAL", "HARD"]:
-		await go("live", {"song": "song_01", "stage": "stage_studio", "diff": d, "mode": "free"})
-		await play_live(main.cur)
-		await w(2.6)
-		await shot("l_result_" + d)
-		print("BOT ", d, " 收視率 %.1f %s 最高連擊 %d" % [StoryManager.last_live.rating, main.cur.cnt, main.cur.best_combo])
-		await need(skill < 1.0 or StoryManager.last_live.rating > 97.0, "完美玩法拿不到高分 " + d)
-	await go("album")
-	await shot("s_album2")
-	print("BOT OK")
-	get_tree().quit(0)
 
 func play_live(c: Control) -> void:
 	await w(0.7)
@@ -142,7 +181,8 @@ func play_live(c: Control) -> void:
 		c.tips.queue_free()
 		c.tips = null
 		c._count()
-	var marks := [2.0, 13.4, 14.0, 14.5, 15.1, 19.5, 22.6, 35.6, 36.3, 36.9, 37.1, 41.0, 55.0]
+	var fl: float = c.song.flip_at
+	var marks := [2.0, 14.0, 15.0, 19.5, 22.6, fl - 1.2, fl + 0.3, fl + 0.6, fl + 1.4, fl + 2.6, fl + 4.0, fl + 6.0, fl + 14.0]
 	while c.state != "end":
 		await get_tree().process_frame
 		var best := 99.0
@@ -160,7 +200,7 @@ func play_live(c: Control) -> void:
 					else:
 						lane = 2.0 if n.l < 1.0 else 0.0
 		c.target = lane
-		if c.gauge >= 1.0 and c.now > 36.6 and skill > 0.3:
+		if c.gauge >= 1.0 and c.now > c.song.flip_at and skill > 0.3:
 			c.flip()
 		if marks.size() > 0 and c.now >= marks[0]:
-			await shot("l_%04d_%s" % [int(marks.pop_front() * 100), c.args.diff])
+			await shot("l_%s_%s_%04d" % [c.args.song, c.args.diff, int(marks.pop_front() * 100)])

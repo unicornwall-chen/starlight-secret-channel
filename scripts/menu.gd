@@ -17,19 +17,22 @@ func _ready() -> void:
 	add_child(f)
 	f.tl.add_child(UI.at(UI.pic("ui/logo"), 14, 4, 500, 122))
 	k = Dancer.new()
-	k.setup(["kanade_stage"])
+	k.setup(Dancer.SETS.kanade)
 	k.tall = 500.0
 	k.energy = 0.75
 	f.c.add_child(k)
-	var first: bool = not StoryManager.cleared.has("e01")
+	var nx: Dictionary = StoryManager.next_ep()
+	var first := not nx.is_empty()
 	for e in [["menu_tv", "節目表", "episodes", 128, 246], ["menu_capsule", "抽卡", "gacha", 306, 346], ["menu_hanger", "偶像衣櫃", "wardrobe", 128, 414], ["menu_book", "卡片收藏", "album", 306, 516]]:
 		var p := f.put(f.l, e[0])
 		f.l.add_child(UI.hot(p.position.x, p.position.y, p.size.x, p.size.y + 26, func() -> void: main.go(e[2])))
 		_tag(f.l, e[1], e[3], e[4], 27)
 	var st := f.put(f.r, "menu_star")
-	_tag(f.r, ("繼續第 1 集" if StoryManager.node_id != "" else "開始第 1 集") if first else "自由舞台", 1082, 506, 40)
+	_tag(f.r, ("繼續第 %d 集" if StoryManager.node_id != "" and StoryManager.ep_id == nx.id else "開始第 %d 集") % nx.no if first else "自由舞台", 1082, 506, 40)
+	if first and StoryManager.cleared.has("e01"):      # 有新的一集時，自由舞台放在旁邊
+		f.r.add_child(UI.at(UI.button("自由舞台", func() -> void: main.go("free"), Color("5b8def"), 27), 982, 590, 200, 74))
 	f.r.add_child(UI.hot(st.position.x, st.position.y, st.size.x, 320, func() -> void:
-		if first: start_episode("e01")
+		if first: start_episode(nx.id)
 		else: main.go("free"), "confirm"))
 	for e in [["menu_coin", str(StoryManager.points), 656], ["menu_dust", str(StoryManager.stardust), 856], ["menu_ticket", "%d 張" % StoryManager.owned.size(), 1056]]:
 		f.put(f.tr_, e[0])

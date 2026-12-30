@@ -1,0 +1,227 @@
+# 第 3 集　酷炫對手「里歐」登場！
+@id e03
+@name 酷炫對手「里歐」登場！
+@bgm theme 0.8
+@title 3
+@bgm school
+
+# ── 場景一：五年二班教室 ──
+@bg classroom
+@place 五年二班・放學前
+@char left kanade_day
+@char right rion_day_smile bounce
+璃音：星野奏，妳今天總算把作業交齊了呢。
+@char left kanade_day_brave bounce
+小奏：嘿嘿，那是當然的！我昨天晚上回到家就一口氣寫完了！
+璃音：很好，保持這個步調。對了，我等一下一打鐘就要先趕去上課，今天的黑板就麻煩妳擦乾淨囉。
+@char left kanade_day
+小奏：沒問題，包在我身上！對了班長，妳每天放學都要上鋼琴課，不會累嗎？
+@char right rion_day
+> 璃音整理書包的手頓了一秒，嘴角露出一抹淡淡的笑。
+@char right rion_day_smile
+璃音：……不會。因為在無人打擾的地方，盡情彈奏自己喜歡的音樂，其實是最放鬆的事。
+@sfx school_bell
+@hide right
+> 放學鐘聲一響，璃音背上書包，帥氣地揮了揮手就走出教室。
+小奏：班長雖然平常很嚴格，但講到音樂的時候，眼神其實很溫柔耶……
+@char left kanade_day_brave bounce
+小奏：好！我也趕快擦完黑板回家，今天要見到大前輩「里歐」啦！
+
+# ── 場景二：主舞台 ──
+@hideall
+@sfx transport
+@flash long
+@bgm neon
+@bg stage_studio
+@place 雲端星光攝影棚・傍晚 5:40
+@char right rion_idle
+> 舞台切換成深藍與銀白色的霓虹燈光，中央站著一個修長的身影。
+@char right rion_d4 spin
+> 對方穿著電光藍的打歌服，戴著會隨節拍閃爍的星光墨鏡，正對著大鏡子獨自練習高速轉身。
+@char left kanade_d4 bounce
+小奏：哇啊……好帥喔！！那個就是超人氣偶像「里歐」嗎？！
+@sfx bump
+@shake
+@char left kanade_d3 shiver
+> 小奏看得太入迷，腳下不小心踢到地上的電線，「哎呀！」一聲往前撲了出去——
+@char right rion_d2 bounce
+> 一隻手穩穩拉住了她的手腕。
+里歐：……走路看前面。舞台上到處都是燈光線，跌倒了怎麼辦？
+@char left kanade_stage
+小奏：謝、謝謝你！嗚哇，對不起！
+> 小奏抬起頭，隔著星光墨鏡對上里歐的視線，突然愣了一下。
+@char left kanade_d3
+小奏：……咦？奇怪……
+@char right rion_idle shiver
+里歐：……怎麼了？我臉上有東西？
+@char left kanade_d2
+小奏：沒、沒有啦！只是你剛剛提醒我「走路看前面」的那個語氣，跟我班上超嚴格的白鳥班長好像喔！
+小奏：哈哈，不過班長每天都在寫功課，才不可能這麼酷呢！
+@char right rion_idle shiver
+> 里歐連忙壓低嗓音，輕咳兩聲。
+里歐：咳、咳哼！……當然不可能。我是「里歐」，僅此而已。
+@char center pipo_idle fly
+嗶啵：小奏！里歐可是我們頻道的電音天才喔！原本今天是你們兩位輪流登台，可是——
+@bgm
+@sfx curtain
+@shake
+@flash
+> 轟隆——！攝影棚的雙開大門，突然被一陣華麗的玫瑰花瓣風暴推開！
+@bgm crown 0.8
+@hideall
+@char left spade_smug fly
+黑桃：喵哼！吵死人的笨蛋大福，還不快把紅地毯鋪好！最強組合「皇冠薔薇」大駕光臨了喵！
+@char right pipo_angry fly
+嗶啵：誰准你叫我大福！你這隻只會黏在別人肩膀上的傲嬌黑貓！
+@char left spade_angry shiver
+黑桃：什麼？！你說誰是傲嬌！信不信我用貓爪把你拍成麻糬喵！
+@hideall
+@char center lilith_idle bounce
+莉莉絲：好了，黑桃，別跟低階吉祥物浪費力氣。
+@char right rion_idle
+莉莉絲：里歐，好久不見。聽說你這陣子去閉關寫新歌了，我還以為回來會有什麼像樣的對手呢……
+莉莉絲：沒想到，頻道竟然塞了這麼一個連走路都會絆倒的業餘新人？
+@char left kanade_d3 shiver
+小奏：欸？！我、我剛才是不小心踩到電線啦！而且我昨天跟糖果雙子前輩一起唱，觀眾都說好可愛喔！
+莉莉絲：靠前輩拉抬跟可愛泡泡討好觀眾，那叫「辦家家酒」，不叫「頂級舞台」。
+莉莉絲：星光秘密頻道是靠實力說話的地方。連基本節拍都抓不穩的人佔著黃金時段，只會讓觀眾失望。
+@char right rion_d4 bounce
+> 里歐走上前一步，擋在小奏身前半步。
+里歐：莉莉絲，妳講話還是一樣不留情面。新人有新人的光芒，不該由妳一個人來否定。
+@char center lilith_idle bounce
+莉莉絲：哦？你竟然會幫人說話，真是稀奇。既然如此——今晚六點的黃金檔，就由我「紅蓮莉莉絲」親自出場，正面對決！
+莉莉絲：如果你們連我都追不上，新人就乖乖回後台多練半年再出來吧！
+? 面對莉莉絲的踢館，還有站出來維護自己的里歐，小奏決定——
+- genki+2 | 「我接下挑戰！我才不是辦家家酒！」
+  @char left kanade_d8 bounce
+  小奏：昨晚看到大家給我的愛心，是真的超開心的！我絕對不會退縮，我會拚盡全力唱給妳看的！
+  莉莉絲：……哼，眼神倒是不差。那我就拭目以待，看妳的實力配不配得上妳的口氣。
+  @char right rion_idle
+  里歐：（……真有幹勁，跟平常寫作業的樣子完全不一樣呢。不，沒事。）
+- sync+2 | 「謝謝里歐前輩幫我說話！其實我一直超崇拜你的！」
+  @char left kanade_d4 bounce
+  小奏：里歐前輩你剛才超帥的！我今天會努力不拖你後腿的，請多指教！
+  @char right rion_d1 shiver
+  > 里歐的耳根突然紅了一小塊，慌張地扶了一下星光墨鏡。
+  里歐：什、什麼崇拜……別突然說那種讓人害羞的話！總之，等一下上台，眼睛盯緊我的節拍就對了！
+  莉莉絲：哼，真是黏糊糊的氣氛。看你們在舞台上還笑不笑得出來！
+?end
+
+# ── 皇冠薔薇的氣場 ──
+@hideall
+@bg stage_rose
+@place 大螢幕轉播・莉莉絲的獨唱
+@char center lilith_idle bounce
+@sfx applause
+@danmaku 女王登場！！|太強了吧！|整個舞台都在發光！|莉莉絲大人——！|起雞皮疙瘩了……
+> 紅色聚光燈下，莉莉絲的歌聲讓全場屏住呼吸。收視率瞬間狂飆至 94%！
+@hideall
+@bgm neon
+@bg backstage
+@place 後台・上場前
+@char left kanade_d3
+@char right rion_idle
+小奏：哇……好、好厲害……好像真的女王一樣，整個舞台都在發光耶……
+里歐：別被她的氣勢嚇傻了。莉莉絲的強，在於完美無缺；但我們的武器，是讓觀眾跟著心跳加速的「節奏感」。
+@char right rion_d2 bounce
+里歐：等一下我帶頭衝主歌，妳在副歌把妳最亮眼的元氣全部放出來——做得到嗎？
+? 上場前最後五秒，小奏要怎麼回應里歐？
+- genki+1 | 「交給我吧！我們一起把場子炒熱！」
+  @char left kanade_d1 jump
+  @char right rion_d3 jump
+  里歐：好氣勢。走吧，讓大家的音量全部轉到最大！
+- sync+1 | 「嗯！只要跟著里歐的節拍，我一定不會輸！」
+  @char left kanade_d8 bounce
+  @char right rion_d4 bounce
+  里歐：……那就別眨眼，我可不會放慢速度喔。
+?end
+@sfx count_go
+@live song_03 stage_studio NORMAL
+
+# ── 場景三：對決結果 ──
+@hideall
+@bg stage_studio
+@place 主舞台・對決結果揭曉
+@bgm overture 0.6
+@char left kanade_stage
+@char right rion_idle
+@char center pipo_idle fly
+嗶啵：現場收視率 {rating}%！接下來公布觀眾投票的分數——
+@sfx count
+@sfx applause
+@char center pipo_panic bounce
+嗶啵：哇啊啊啊！93 分對 94 分！只差 1 分就追平皇冠薔薇的隊長了！！簡直是奇蹟啊！
+@char left kanade_d3 shiver
+小奏：嗚……就差一點點！
+@char left kanade_d5 jump
+小奏：不過剛剛唱得好過癮喔！
+@char center
+@bgm crown 0.8
+@char center lilith_idle bounce
+莉莉絲：哼……勝者依然是我「紅蓮莉莉絲」。不過，念在妳勉強跟上節拍的份上，我就先不趕妳下台了。
+莉莉絲：新人，記住今天只差 1 分的不甘心。下次再對上，我可不會只拿出七成實力。
+黑桃：喵哼！下次可沒這麼好運了喵！等我們皇冠薔薇三人全員合體，絕對把你們打得落花流水！
+@char center
+@bgm backstage
+> 目送皇冠薔薇離開後，小奏轉頭看向身旁的里歐。
+@char left kanade_d4 bounce
+小奏：里歐前輩，謝謝你！要是沒有你，我剛剛一定早就慌張了！
+@char right rion_d1
+里歐：……我只是不想輸給莉莉絲而已。不過，妳在副歌那一跳，確實比我想像中厲害。
+@char right rion_d4
+里歐：……雖然最後一個轉身還是歪了五度，回去要多練。
+@char left kanade_d2 bounce
+小奏：是！遵命！
+@card card_rion_01 card_lilith_01
+@char center pipo_idle fly
+嗶啵：等等等等！我想到一個收視率絕對會破 100% 的絕世好點子！決定了！下集就辦「星光雙人特輯」，你們兩個正式搭檔吧！
+@char right rion_d1 shiver
+里歐：啥？！跟這個走路會絆倒電線的新人組隊？！
+@char left kanade_d3 shiver
+小奏：欸？！我、我會很努力不絆倒的啦！！
+@check 88 secret after
+
+# ── 隱藏花絮 ──
+@label secret
+@secret 大福與黑貓的走廊相遇
+@hideall
+@bg backstage_corridor
+@place 後台走廊
+@char right spade_idle bounce
+> 黑桃提著粉紅色紙袋，鬼鬼祟祟地路過……
+黑桃：……哼，這下莉莉絲一定會很開心喵。
+@char left pipo_panic fly
+嗶啵：哇啊！黑桃！你手裡拿著什麼偷偷摸摸的東西？該不會是皇冠薔薇的秘密武器吧？！
+@char right spade_angry shiver
+黑桃：喵啊啊啊！笨蛋大福你不要亂靠近！
+@sfx pop
+@prop bunny
+> 紙袋不小心滑落，滾出一隻超可愛、戴著小皇冠的毛茸茸粉紅兔子布偶！
+@prop
+@char right spade_blush shiver
+黑桃：你、你什麼都沒看到喵！！要是敢說出去，我就把你做成草莓派喵！！
+@hide right
+> 黑桃搶回布偶，光速逃跑。
+@char left pipo_idle bounce
+嗶啵：原來強敵隊長……喜歡這麼可愛的東西喔？嘿嘿嘿，這可是大新聞呢！
+
+# ── 下集預告 ──
+@label after
+@hideall
+@bgm candy
+@bg rehearsal_room
+@place 下集預告
+@char center pipo_idle fly
+嗶啵：為了打敗皇冠薔薇，小奏和里歐正式展開雙人特訓！
+@char center
+@char right rion_d1 bounce
+里歐：左腳先出！不是右腳！妳剛才踩到我的靴子第三次了！
+@char left kanade_d3 shiver
+小奏：對不起啦里歐！可是你轉身太快了嘛！
+@hideall
+@char left moe_wave bounce
+@char right mei_idea bounce
+小萌＆小芽：吵架的時候，就讓「糖果雙子」來當你們的對手，教你們什麼叫做真正的「雙卡共鳴」吧！
+@char center pipo_idle fly
+嗶啵：下集第 4 集——《我們才不合拍！雙人特輯》，全新合體技大覺醒！敬請期待！
+@end

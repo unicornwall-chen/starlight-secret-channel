@@ -6,7 +6,7 @@ rm -rf build; mkdir -p build/web; touch build/.gdignore
 "$G" --headless --path . --import || true
 "$G" --headless --path . --import > check.log 2>&1 || true
 for A in "--pick=0" "--pick=1 --skill=0.55"; do
-  timeout 400 "$G" --headless --path . --audio-driver Dummy --fixed-fps 60 -- --bot $A >> check.log 2>&1 || { cat check.log; echo "自動試玩沒有走完，停止發佈"; exit 1; }
+  timeout 1200 "$G" --headless --path . --audio-driver Dummy --fixed-fps 60 -- --bot $A >> check.log 2>&1 || { cat check.log; echo "自動試玩沒有走完，停止發佈"; exit 1; }
 done
 grep BOT check.log
 if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" check.log; then echo "程式有錯誤，停止發佈"; exit 1; fi

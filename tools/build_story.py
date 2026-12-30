@@ -34,6 +34,7 @@ for f in sorted(glob.glob(R+'/story/*.txt')):
             elif c=='hideall':new({'type':'char','slot':'all','hide':True})
             elif c=='transform':new({'type':'transform','slot':v[0],'art':v[1]})
             elif c=='prop':new({'type':'prop','prop_id':v[0]} if v else {'type':'prop','hide':True})
+            elif c=='flag':new({'type':'flag','key':v[0],'value':v[1]})
             elif c in('shake','flash'):new({'type':'fx','fx':c,'long':'long' in v})
             elif c=='title':new({'type':'title','no':int(v[0]),'text':meta['title']})
             elif c=='secret':new({'type':'secret','text':v[0]})

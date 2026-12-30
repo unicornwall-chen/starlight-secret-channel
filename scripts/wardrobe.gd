@@ -2,20 +2,24 @@ extends Control
 ## 偶像衣櫃：看過的角色與造型
 const UI := preload("res://scripts/ui.gd")
 const Dancer := preload("res://scripts/dancer.gd")
-const DANCE := {"星野奏": ["kanade_stage"], "紅蓮莉莉絲": ["lilith_idle"], "琥珀蜜兒": ["mieru_idle", "mieru_sing", "mieru_jump"], "冰室凪": ["nagi_idle", "nagi_sing", "nagi_jump"]}
-const L := [["星野奏", "元氣流行 Pop", "五年二班的迷糊女孩。唸課文會結巴，唱歌卻清澈又響亮。最愛焦糖布丁。", [["日常服", "kanade_day"], ["星光打歌服", "kanade_stage"]], ""],
+const DANCE := {"星野奏": "kanade", "紅蓮莉莉絲": "lilith", "琥珀蜜兒": "mieru", "冰室凪": "nagi", "桃井萌": "moe", "桃井芽": "mei", "里歐": "rion"}
+const L := [["星野奏", "元氣流行 Pop", "五年二班的迷糊女孩。唸課文會結巴，唱歌卻清澈又響亮。最愛焦糖布丁。", [["日常服", "kanade_day"], ["星光打歌服", "kanade_d4"]], ""],
 	["白鳥璃音", "五年二班班長", "眼睛比雷達還準的認真班長。放學後總說要去上鋼琴課……", [["制服", "rion_day"]], ""],
 	["嗶啵", "王牌導播", "從電視裡彈出來的導播。堅持自己是流線型身材，不是草莓大福。", [["開心", "pipo_idle"], ["生氣", "pipo_angry"], ["慌張", "pipo_panic"], ["吃大福", "pipo_daifuku"]], ""],
 	["紅蓮莉莉絲", "華麗搖滾", "皇冠薔薇的隊長。對舞台的要求永遠是滿分。", [["舞台服", "lilith_idle"]], "e01"],
 	["琥珀蜜兒", "高速節奏舞曲", "皇冠薔薇的小惡魔，笑嘻嘻地踩出最快的節拍。", [["舞台服", "mieru_idle"]], "e01"],
 	["冰室凪", "未來感電音", "話很少，喜歡草莓牛奶和可愛的松鼠。", [["舞台服", "nagi_idle"]], "e01"],
-	["黑桃", "皇冠薔薇導播", "戴著皇冠的小黑貓，嘴巴很壞，心其實很軟。", [["端坐", "spade_idle"], ["得意", "spade_smug"]], "e01"]]
+	["黑桃", "皇冠薔薇導播", "戴著皇冠的小黑貓，嘴巴很壞，心其實很軟。", [["端坐", "spade_idle"], ["得意", "spade_smug"]], "e01"],
+	["桃井萌", "糖果雙子・姊姊", "草莓色的開心果，最愛偷偷改造舞台機關。", [["舞台服", "moe_idle"]], "e02"],
+	["桃井芽", "糖果雙子・妹妹", "會寫舞台程式的薄荷少女，永遠幫姊姊踩煞車。", [["舞台服", "mei_idle"]], "e02"],
+	["里歐", "電音節奏", "頻道的電音王牌。講話有點冷，拉住別人的手卻很穩。", [["舞台服", "rion_idle"], ["唱歌", "rion_d1"]], "e03"]]
 var main: Control
 var args: Dictionary
 var who := 0
 var look := 0
 var art: TextureRect
 var info: Control
+var names: VBoxContainer
 var star: Node2D
 var dancing := false
 var t := 0.0
@@ -38,6 +42,15 @@ func _ready() -> void:
 	info = Control.new()
 	info.set_anchors_preset(PRESET_CENTER)
 	add_child(info)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.set_anchors_preset(PRESET_CENTER)
+	sc.offset_left = -622; sc.offset_right = -372; sc.offset_top = -262; sc.offset_bottom = 340
+	add_child(sc)
+	names = VBoxContainer.new()
+	names.add_theme_constant_override("separation", 12)
+	names.size_flags_horizontal = SIZE_EXPAND_FILL
+	sc.add_child(names)
 	show_who(0)
 
 func show_who(i: int) -> void:
@@ -45,11 +58,15 @@ func show_who(i: int) -> void:
 	look = 0
 	for c in info.get_children():
 		c.queue_free()
+	for c in names.get_children():
+		c.queue_free()
 	for j in L.size():
 		var open := unlocked(j)
 		var b := UI.button(L[j][0] if open else "？？？", func() -> void: show_who(j), UI.PINK if j == i else Color("9a8fd8"), 24)
 		b.disabled = not open
-		info.add_child(UI.at(b, -610, -262 + j * 76, 220, 64))
+		b.custom_minimum_size = Vector2(0, 64)
+		b.mouse_filter = MOUSE_FILTER_PASS
+		names.add_child(b)
 	var p := UI.panel()
 	info.add_child(UI.at(p, 170, -200, 440, 460))
 	var e: Array = L[i]
@@ -65,7 +82,7 @@ func show_who(i: int) -> void:
 	_look(0)
 
 func _dance() -> void:
-	star.setup(DANCE[L[who][0]])
+	star.setup(Dancer.SETS[DANCE[L[who][0]]])
 	dancing = true
 	art.visible = false
 	star.visible = true

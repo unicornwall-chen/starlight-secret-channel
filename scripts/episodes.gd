@@ -34,14 +34,23 @@ func _ready() -> void:
 	if args.get("done", "") != "":
 		var c: Dictionary = StoryManager.cleared[args.done]
 		var d := UI.dialog(self, 720, 380)
-		d[1].add_child(UI.at(UI.label("第 1 集　播出成功！", 42, UI.PINK), 30, 36, 660, 60))
+		var n := 1
+		for e in StoryManager.ready_eps():
+			if e.id == args.done: n = e.no
+		var nx: Dictionary = StoryManager.next_ep()
+		d[1].add_child(UI.at(UI.label("第 %d 集　播出成功！" % n, 42, UI.PINK), 30, 36, 660, 60))
 		d[1].add_child(UI.at(UI.label("最高收視率 %d%%" % int(round(c.rating)), 44), 30, 108, 660, 64))
 		d[1].add_child(UI.at(UI.label("隱藏花絮　已解鎖" if c.secret else "收視率達 85% 就能看到隱藏花絮喔", 28, Color("8d7aa8")), 30, 184, 660, 48))
-		d[1].add_child(UI.at(UI.button("好耶！", d[0].queue_free), 235, 266, 250, 80))
+		if nx.is_empty():
+			d[1].add_child(UI.at(UI.button("好耶！", d[0].queue_free), 235, 266, 250, 80))
+		else:
+			d[1].add_child(UI.at(UI.button("好耶！", d[0].queue_free, Color("9a8fd8")), 90, 266, 220, 80))
+			d[1].add_child(UI.at(UI.button("看第 %d 集" % nx.no, func() -> void: main.go("story", {"ep": nx.id, "node": ""})), 350, 266, 280, 80))
 		Au.sfx("get")
 
 func _item(no: int, e: Dictionary) -> Control:
-	var ready: bool = e.get("ready", false)
+	var made: bool = e.get("ready", false)
+	var ready: bool = made and StoryManager.playable(e.id)
 	var p := Panel.new()
 	p.custom_minimum_size = Vector2(590, 176)
 	p.clip_contents = true
@@ -57,7 +66,7 @@ func _item(no: int, e: Dictionary) -> Control:
 	t.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	p.add_child(UI.at(t, 268, 46, 306, 70))
 	if not ready:
-		var w := UI.label("製作中，敬請期待", 23, Color("8d7aa8"))
+		var w := UI.label("看完第 %d 集就能播放" % (no - 1) if made else "製作中，敬請期待", 23, Color("8d7aa8"))
 		w.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		p.add_child(UI.at(w, 268, 124, 306, 36))
 		return p

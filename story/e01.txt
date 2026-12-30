@@ -12,18 +12,22 @@
 @sfx knock
 老師：好，下課前最後一段課文，請第五排的……星野奏同學站起來唸一下。
 @char left kanade_day bounce
+@char left kanade_day_panic shiver
 小奏：欸？！我、我嗎？！
 @sfx bump
 @shake
 > 小奏手忙腳亂站起來，膝蓋「咚」一聲撞到課桌。鉛筆盒滑下去，橡皮擦跟自動鉛筆像煙火一樣炸了滿地！
+@char left kanade_day_worry
 小奏：對、對不起！我唸！「春天的微風吹過草地，小鳥在樹梢上……上……」
 > 她的臉紅得像剛煮熟的小番茄，嘴巴越急越打結。
-@char left kanade_day shiver
+@char left kanade_day_shy shiver
 小奏：「小鳥在、在樹上吃、吃便當……」嗚哇不是！是「唱、唱歌」啦！
 > 全班笑得東倒西歪。這時，坐在斜前方的女孩「啪」一聲合上課本，扶了扶眼鏡轉過頭來。
-@char right rion_day bounce
+@char right rion_day_scold bounce
 璃音：星野奏，妳已經連續三個禮拜把小鳥唸成吃便當了。還有，妳昨晚是不是又忘記寫數學練習卷？
+@char left kanade_day_worry
 小奏：嗚……白鳥班長！妳的眼睛怎麼比雷達還準啦！我有寫，只是寫到第三題就……不小心睡著了嘛。
+@char right rion_day_sigh
 璃音：真是拿妳沒辦法。放學後乖乖訂正完再回家，不然明天早自習，我可是會沒收妳的點心時間喔。
 @sfx school_bell
 > 噹噹噹噹——放學鐘聲響起！教室瞬間變成菜市場。
@@ -31,16 +35,18 @@
 女同學A：欸欸！妳們昨天晚上六點有轉到那個頻道嗎？就是傳說中的「星光秘密頻道」！
 女同學B：有有有！我爸媽只看到雪花雜訊，結果我一拿起遙控器，螢幕裡就出現超華麗的演唱會耶！
 女同學A：聽說只有真的很喜歡音樂的小孩才看得到！今天晚上六點還有新節目要直播喔！
+@char left kanade_day
 > 小奏蹲在地上撿橡皮擦，一邊豎起耳朵偷聽，眼睛亮晶晶的。
 小奏：（好厲害喔……能在大舞台上閃閃發光唱歌的人，一定都超有自信吧。不像我，連唸課文都會咬到舌頭……）
-@char right rion_day
+@char right rion_day_smile
 > 一隻白皙的手，把滾到講台邊的星星橡皮擦遞到小奏面前。
 璃音：給妳，別再搞丟了。對了，星野，妳剛才在聽她們聊那個神秘頻道？
 小奏：嗯！班長妳看過嗎？
-@char right rion_day shiver
+@char right rion_day_blush shiver
 璃音：……誰、誰會看那種沒有根據的都市傳說啊！我放學還要去上鋼琴課呢。先走了，記得寫完作業！
 @hide right
 > 璃音背起書包，步伐飛快地走出教室，連馬尾都在背後甩得超有氣勢。
+@char left kanade_day_brave bounce
 小奏：班長還是一樣好認真喔……好！我也趕快寫完最後兩題，回家看電視吧！
 
 # ── 場景二：夕陽商店街 ──
@@ -82,7 +88,7 @@
 @flash
 > 一團白白圓圓、長著小翅膀的東西，以時速一百公里「碰」地彈了出來！正中小奏的額頭！
 @bg living_room
-@char left kanade_day shiver
+@char left kanade_day_panic shiver
 小奏：痛痛痛痛痛！！什麼東西撞到我？！
 @bgm overture 0.55
 @char right pipo_panic fly
@@ -111,7 +117,7 @@
 嗶啵：聽好，離晚上六點的直播只剩三分鐘，原本要上台的新人偶像冰淇淋吃太多、肚子痛，攝影棚開天窗啦！
 小奏：等、等一下！你說的「星光秘密頻道」，難道就是同學說的那個……？！
 嗶啵：沒錯！要是沒人上台，觀眾就會轉台，收視率掉光光，這個頻道就會消失的！
-@char left kanade_day shiver
+@char left kanade_day_panic shiver
 小奏：蛤？！可是我只是個普通的小五學生耶！我連唸課文都會唸成「小鳥吃便當」，怎麼可能去當偶像啦！
 @char right pipo_idle
 嗶啵：別怕別怕！卡片會選中你，代表你心裡藏著超棒的歌聲！而且我們有最新科技的「星光濾鏡」！
@@ -119,9 +125,10 @@
 嗶啵：只要一登台，你的聲音跟長相都會加上一層夢幻星光保護！就算最兇的班長盯著電視看十個小時，也絕對認不出那是你！
 小奏：真、真的假的？！連白鳥班長都認不出來？！
 嗶啵：百分之兩百保證！而且你不是一直很想試試看，在大家面前大聲唱歌是什麼感覺嗎？
-@char left kanade_day
+@char left kanade_day_shy
 > 小奏低頭看著手裡那張溫熱發光的卡片，心裡好像有一顆小小的氣球，正撲通撲通地膨脹起來。
 小奏：（沒人認得出來……那平常膽小又愛結巴的我，也可以勇敢試一次看看嗎？）
+@char left kanade_day_brave
 小奏：……只有這一次喔？如果我唱得很爛怎麼辦？
 @char right pipo_idle bounce
 嗶啵：有本導播在，絕對沒問題！倒數計時——三、二、一，把手放上卡片，我們進棚啦！
@@ -143,14 +150,14 @@
 @char left kanade_stage
 @char right pipo_idle fly
 嗶啵：很適合你吧！這就是星光放送卡的魔力！好，前方那台亮紅燈的攝影機，十秒後正式直播！準備好你的「出道第一句話」了嗎？
-@char left kanade_stage shiver
+@char left kanade_d3 shiver
 小奏：咦？！現在就要想嗎？！我、我腦袋一片空白啦！
 @sfx count
 嗶啵：別慌！憑直覺來就對了！小朋友最喜歡真誠的偶像！
 @sfx count_go
 ? 紅燈亮起，全鎮的電視機都連上線了！小奏決定——
 - genki+2 | 深吸一口氣，用最大聲的笑容自我介紹！
-  @char left kanade_stage jump
+  @char left kanade_d1 jump
   小奏：晚安——！我是今晚剛降落在星光頻道的「小奏」！雖然我超緊張，但我會用一百二十分的力氣唱歌給你們聽的！
   @danmaku 哇！新人好可愛！|聲音好有精神！|加油！！|小奏加油～|好閃亮喔！
   > 螢幕角落的愛心彈幕，瞬間刷成一片粉紅色！
@@ -170,14 +177,14 @@
 # ── 場景五：後台 ──
 @hideall
 @bgm backstage
-@bg rehearsal_room
+@bg backstage
 @place 攝影棚後台
 @char left kanade_stage shiver
 > 直播紅燈一熄滅，小奏整個人「噗通」坐倒在軟綿綿的星星沙發上，心臟還在咚咚狂跳。
 小奏：呼……呼……結束了嗎？我、我真的唱完整首歌了嗎？
 @char right pipo_idle fly
 嗶啵：何止唱完！你看這個數字——首播收視率 {rating}%！大家都在問「那個星空雙馬尾新人是誰，明天還會出場嗎」！
-@char left kanade_stage jump
+@char left kanade_d5 jump
 小奏：真的嗎？！太好了……剛才唱歌的時候，我完全沒有結巴耶！看到愛心飛起來，心裡暖暖的、超級開心！
 @card card_kanade_00 card_kanade_01
 嗶啵：為了感謝你救場，這張記錄了你初次舞台的星光卡就歸你了！不過呢……
@@ -186,7 +193,7 @@
 小奏：原來如此……所以我明天去學校，還是要裝作什麼事都沒發生過囉？
 @char right pipo_idle
 嗶啵：沒錯！白天是普通小學生，放學後就是閃亮亮的秘密偶像！怎麼樣，要不要正式跟本導播簽約，明天再來開播？
-@char left kanade_stage jump
+@char left kanade_d4 bounce
 小奏：嗯！一言為定！明天放學見，嗶啵！
 @check 85 secret after
 
@@ -242,7 +249,7 @@
 @char right pipo_panic fly
 嗶啵：等等小奏！你剛才在教室走廊，是不是一邊跳一邊哼了自己的主打歌？！
 @sfx freeze
-@char left kanade_day shiver
+@char left kanade_day_panic shiver
 小奏：哇啊啊啊！白鳥班長正往我這邊走過來啦！救命啊嗶啵——！
 @char right pipo_idle bounce
 嗶啵：下集第 2 集——《糟糕！我在走廊哼了主打歌！》，還有超可愛的雙胞胎前輩「糖果雙子」要登場囉！準時收看，不見不散！

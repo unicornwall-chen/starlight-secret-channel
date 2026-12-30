@@ -2,11 +2,15 @@ extends Control
 ## 抽卡機：一集一個卡池，看完那一集才開放
 const UI := preload("res://scripts/ui.gd")
 const Show := preload("res://scripts/card_show.gd")
+const Frame := preload("res://scripts/frame.gd")
 var main: Control
 var args: Dictionary
 var ep := "e01"
+var no := 1
+var eps: Array
 var pts: Label
 var dust: Label
+var head: Label
 var msg: Label
 var sub: Label
 var one: Button
@@ -15,54 +19,83 @@ var busy := false
 
 func _ready() -> void:
 	Au.play("gacha", 0.8)
-	var s := Control.new()
-	s.set_anchors_preset(PRESET_FULL_RECT)
+	eps = StoryManager.ready_eps()
+	for e in eps:                    # 先停在最新、還沒收集完的卡池
+		if StoryManager.opened(e.id) and (args.get("ep", "") == e.id or args.get("ep", "") == "" and not StoryManager.missing(e.id).is_empty()):
+			ep = e.id
+			no = e.no
+	var s := Control.new()           # 底圖照比例放大，貼著下緣，桌上的星星按鈕一定看得到
+	s.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(s)
-	var fit := func() -> void:       # 平板比較方：左右布幕裁掉一點，不把圖拉長
-		var w := maxf(size.x, size.y * 1.5)
-		s.offset_left = -(w - size.x) / 2.0
-		s.offset_right = (w - size.x) / 2.0
+	var fit := func() -> void:
+		var k := maxf(size.x / 1280.0, size.y / 720.0)
+		s.scale = Vector2(k, k)
+		s.size = Vector2(1280, 720)
+		s.position = Vector2((size.x - 1280.0 * k) / 2.0, size.y - 720.0 * k)
 	resized.connect(fit)
 	fit.call()
-	var pic := UI.pic("ui/gacha")
-	pic.stretch_mode = TextureRect.STRETCH_SCALE
-	s.add_child(UI.full(pic))
+	s.add_child(UI.at(UI.pic("ui/gacha", true), 0, 0, 1280, 720))
+	for e in [[562, "抽 1 張", "300 星光", 1, 300, Color("4a7fe0")], [723, "抽 10 張", "2700 星光", 10, 2700, Color("e0478c")]]:
+		var left: bool = e[3] == 1
+		var x: float = e[0] - 226.0 if left else e[0] + 52.0
+		var p := Panel.new()
+		p.mouse_filter = MOUSE_FILTER_IGNORE
+		p.add_theme_stylebox_override("panel", UI.box(e[5], 26, 4, Color("ffe9a8"), 8))
+		s.add_child(UI.at(p, x, 584, 174, 84))
+		p.add_child(UI.at(UI.label(e[1], 30, Color.WHITE, 8, e[5].darkened(0.4)), 0, 4, 174, 42))
+		p.add_child(UI.at(UI.label(e[2], 24, Color("fff3c0"), 7, e[5].darkened(0.4)), 0, 42, 174, 36))
+		var b := UI.hot(minf(x, e[0] - 52.0), 574, 278, 104, func() -> void: pull(e[3], e[4]), "curtain")
+		s.add_child(b)
+		if left: one = b
+		else: ten = b
+	var f := Frame.new()
+	add_child(f)
 	UI.back(self, func() -> void: main.go("menu"))
-	pts = UI.label("", 26)
-	dust = UI.label("", 26)
-	s.add_child(UI.at(pts, 300, 34, 96, 40))
-	s.add_child(UI.at(dust, 464, 34, 78, 40))
-	s.add_child(UI.at(UI.label("第 1 集卡池", 46, Color.WHITE, 18, Color("7a4bd0")), 420, 144, 440, 62))
-	sub = UI.label("", 28, Color.WHITE, 10, Color("d0307a"))
-	s.add_child(UI.at(sub, 420, 206, 440, 40))
-	msg = UI.label("", 25, Color.WHITE, 10, Color("5b2f8f"))
-	s.add_child(UI.at(msg, 190, 270, 900, 70))
-	s.add_child(UI.at(UI.label("抽 1 張\n300 星光", 28, Color.WHITE, 10, Color("2a63b0")), 430, 604, 158, 74))
-	s.add_child(UI.at(UI.label("抽 10 張\n2700 星光", 28, Color.WHITE, 10, Color("b02a68")), 690, 600, 172, 78))
-	one = UI.hot(420, 584, 178, 104, func() -> void: pull(1, 300), "curtain")
-	ten = UI.hot(664, 570, 224, 120, func() -> void: pull(10, 2700), "curtain")
-	s.add_child(one)
-	s.add_child(ten)
-	s.add_child(UI.at(UI.button("看卡片", func() -> void: main.go("album"), Color("5b8def"), 26), 1030, 560, 160, 66))
-	for c in s.get_children():       # 1280×720 的座標換成比例
-		if c != pic:
-			var q := Rect2(c.position, c.size)
-			c.anchor_left = q.position.x / 1280.0; c.anchor_right = q.end.x / 1280.0
-			c.anchor_top = q.position.y / 720.0; c.anchor_bottom = q.end.y / 720.0
-			c.offset_left = 0; c.offset_right = 0; c.offset_top = 0; c.offset_bottom = 0
+	for e in [["menu_coin", 656], ["menu_dust", 856]]:
+		var t := f.put(f.tr_, e[0])
+		t.position.x += 200.0
+		var l := UI.label("", 28)
+		f.tr_.add_child(UI.at(l, e[1] + 200.0, 30, 100, 44))
+		if e[0] == "menu_coin": pts = l
+		else: dust = l
+	var box := UI.panel(Color(1, 1, 1, 0.92), 30)
+	f.c.add_child(UI.at(box, 400, 116, 480, 178))
+	head = UI.label("", 40, Color.WHITE, 16, Color("7a4bd0"))
+	box.add_child(UI.at(head, 70, 6, 340, 56))
+	sub = UI.label("", 27, Color("d0307a"))
+	box.add_child(UI.at(sub, 20, 62, 440, 36))
+	msg = UI.label("", 23)
+	box.add_child(UI.at(msg, 10, 98, 460, 72))
+	for i in [-1, 1]:
+		var b := UI.button("‹" if i < 0 else "›", func() -> void: _turn(i), Color("9a8fd8"), 40)
+		f.c.add_child(UI.at(b, 316 if i < 0 else 892, 168, 72, 76))
+	var al := UI.button("看卡片", func() -> void: main.go("album"), Color("5b8def"), 26)
+	f.r.add_child(UI.at(al, 1086, 606, 170, 72))
+	refresh()
+
+func _turn(d: int) -> void:
+	if busy:
+		return
+	var i := 0
+	for j in eps.size():
+		if eps[j].id == ep: i = j
+	var e: Dictionary = eps[posmod(i + d, eps.size())]
+	ep = e.id
+	no = e.no
 	refresh()
 
 func refresh() -> void:
 	pts.text = str(StoryManager.points)
 	dust.text = str(StoryManager.stardust)
+	head.text = "第 %d 集卡池" % no
 	var all := StoryManager.of(ep, "gacha").size()
 	var left := StoryManager.missing(ep).size()
 	sub.text = "已收集 %d／%d" % [all - left, all]
 	if not StoryManager.opened(ep):
 		sub.text = "尚未開放"
-		msg.text = "看完第 1 集，這個卡池就會打開！"
+		msg.text = "看完第 %d 集，這個卡池就會打開！" % no
 	elif left == 0:
-		msg.text = "第 1 集的卡片全部收集完成！\n第 2 集播出後會有新的卡池"
+		msg.text = "這一集的卡片全部收集完成！\n看完下一集會有新的卡池"
 	else:
 		msg.text = "2 星 62%%　3 星 30%%　4 星 8%%\n再抽 %d 次內一定有新卡片" % (StoryManager.GUARD - int(StoryManager.dry.get(ep, 0)))
 

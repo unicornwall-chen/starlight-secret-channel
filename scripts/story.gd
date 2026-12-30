@@ -5,7 +5,7 @@ const UI := preload("res://scripts/ui.gd")
 const CPS := 30.0
 # 說話的人對應的立繪開頭，用來讓說話的人變亮
 const WHO := {"小奏": "kanade", "璃音": "rion", "里歐": "rion", "嗶啵": "pipo", "莉莉絲": "lilith", "？？？": "lilith", "蜜兒": "mieru", "小凪": "nagi", "黑桃": "spade", "小萌": "moe", "小芽": "mei", "阿鈴": "suzu", "悠悠": "yu", "紗羅": "sara"}
-const NAME_COL := {"小奏": Color("d64f9b"), "璃音": Color("3f74c9"), "嗶啵": Color("e0679a"), "莉莉絲": Color("b0263d"), "蜜兒": Color("d97a14"), "小凪": Color("3c93bd"), "黑桃": Color("4a4258")}
+const NAME_COL := {"小奏": Color("d64f9b"), "璃音": Color("3f74c9"), "嗶啵": Color("e0679a"), "莉莉絲": Color("b0263d"), "蜜兒": Color("d97a14"), "小凪": Color("3c93bd"), "黑桃": Color("4a4258"), "里歐": Color("2456b8"), "小萌": Color("ee5f93"), "小芽": Color("2fa98a"), "小萌＆小芽": Color("c56bc0"), "悠悠": Color("5c8a4a"), "紗羅": Color("7a5bc0"), "阿鈴": Color("cc4a2e")}
 
 var main: Control
 var args: Dictionary
@@ -24,7 +24,8 @@ var world: Control
 var bg: TextureRect
 var bg2: TextureRect
 var layer: Control
-var slots: Dictionary = {}       # left/center/right → {rect, art, anim, t}
+var pose_info: Dictionary = {}
+var slots: Dictionary = {}       # left/center/right（人）、pet/pet2（飛在上面的吉祥物） → {rect, art, anim, t}
 var prop: TextureRect
 var danmaku: Control
 var dbox: Control
@@ -56,7 +57,7 @@ func _ready() -> void:
 	world.add_child(bg)
 	world.add_child(bg2)
 	world.add_child(layer)
-	for s in ["left", "right", "center"]:
+	for s in ["left", "right", "center", "pet", "pet2"]:
 		var r := UI.pic("")
 		r.modulate.a = 0.0
 		layer.add_child(r)
@@ -76,6 +77,7 @@ func _ready() -> void:
 	flash.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(UI.full(flash))
 	dbox.modulate.a = 0.0
+	pose_info = StoryManager.json("res://data/dance.json")
 	ep = StoryManager.json("res://data/episodes/%s.json" % args.ep)
 	nodes = ep.get("nodes", {})
 	var start: String = args.get("node", "")
@@ -162,6 +164,7 @@ func run(id: String) -> void:
 			"char": _char(n)
 			"transform": await _transform(n)
 			"prop": _prop(n)
+			"flag": StoryManager.flags[n.key] = n.value
 			"audio":
 				if n.channel == "bgm": Au.play(n.audio_id, float(n.vol))
 				else: Au.sfx(n.audio_id)
@@ -180,13 +183,21 @@ func run(id: String) -> void:
 			"live":
 				StoryManager.node_id = str(n.next)
 				StoryManager.save_game()
-				main.go("live", {"song": n.song_id, "stage": n.stage_id, "diff": n.difficulty, "mode": "story", "ep": args.ep, "node": n.next})
+				main.go("live", {"song": n.song_id, "stage": n.stage_id, "diff": n.difficulty, "mode": "story", "ep": args.ep, "node": n.next, "goal": _goal(str(n.next))})
 				return
 			"end":
 				finish()
 				return
 		if not is_inside_tree():
 			return
+
+## 這集的隱藏花絮要幾 % 才看得到
+func _goal(id: String) -> float:
+	while nodes.has(id):
+		if nodes[id].type == "branch":
+			return float(nodes[id].min_rating)
+		id = str(nodes[id].get("next", ""))
+	return 85.0
 
 func _branch(n: Dictionary) -> String:
 	if n.rule == "s1_ending":
@@ -232,6 +243,7 @@ func _skip() -> void:
 			"char": _char(n, true)
 			"transform": _set_art(slots[n.slot], n.slot, n.art, true)
 			"place": place_label.text = n.text
+			"flag": StoryManager.flags[n.key] = n.value
 			"audio":
 				if n.channel == "bgm": Au.play(n.audio_id, float(n.vol))
 			"branch":
@@ -306,13 +318,14 @@ func _say(n: Dictionary) -> void:
 		name_plate.reset_size()
 	text.text = _fill(n.text)
 	text.add_theme_color_override("default_color", UI.INK if who != "" else Color("6c5a8c"))
-	var key: String = WHO.get(who, "-")
+	var keys: Array = Array(who.split("＆")).map(func(x: String) -> String: return WHO.get(x, "-"))
+	var mine := func(a: String) -> bool: return keys.any(func(x: String) -> bool: return a.begins_with(x))
 	var found := false
 	for s in slots.values():
-		found = found or (s.show and s.art.begins_with(key))
+		found = found or (s.show and mine.call(s.art))
 	for s in slots.values():
 		if s.show:
-			var on: bool = not found or s.art.begins_with(key)
+			var on: bool = not found or mine.call(s.art)
 			create_tween().tween_property(s.rect, "self_modulate", Color.WHITE if on else Color(0.84, 0.81, 0.9), 0.18)
 			if on and found:
 				s.t = 0.0
@@ -370,6 +383,8 @@ func _pick(o: Dictionary) -> void:
 
 # ---------- 背景與立繪 ----------
 func _bg(p: String) -> void:
+	for c in danmaku.get_children():      # 換場景時把彈幕清掉
+		c.queue_free()
 	bg2.texture = bg.texture
 	bg2.modulate.a = 1.0 if bg.texture else 0.0
 	bg.texture = UI.tex(p)
@@ -427,13 +442,16 @@ func _pose(slot: String, s: Dictionary, d: float) -> void:
 	s.t += d
 	var t: float = s.t
 	var pet := _is_pet(s.art) if s.art != "" else r.size.y < 400
-	var h := 300.0 if pet else 800.0
+	var info: Array = pose_info.get(s.art, [1.0, 0.0, 0.0])
+	var high := slot.begins_with("pet")          # 三個人都在台上時，吉祥物飛在上面
+	var h: float = (210.0 if high else 300.0) if pet else 800.0 * info[0]
 	var w: float = h * r.texture.get_width() / r.texture.get_height()
 	r.size = Vector2(w, h)
 	r.pivot_offset = Vector2(w / 2, h if not pet else h / 2)
 	var spread := minf(size.x * 0.27, 420.0)
-	var x: float = size.x / 2.0 + {"left": -spread, "center": 0.0, "right": spread}[slot]
-	var y := 176.0 if pet else 46.0
+	var x: float = size.x / 2.0 + {"left": -spread, "center": 0.0, "right": spread, "pet": spread * 0.52, "pet2": -spread * 0.52}[slot]
+	var y: float = (64.0 if high else 176.0) if pet else 846.0 - h - 800.0 * info[1]
+	x -= info[2] * w
 	var sc := Vector2.ONE
 	var rot := 0.0
 	if pet:
@@ -547,7 +565,7 @@ func _title(n: Dictionary) -> void:
 	var c := UI.full(Control.new())
 	add_child(c)
 	c.add_child(UI.full(UI.pic("bg/stage_studio", true)))
-	var k := UI.pic("chars/kanade_stage")
+	var k := UI.pic("chars/" + ["kanade_d1", "kanade_d4", "kanade_d8"][(int(n.no) - 1) % 3])
 	c.add_child(k)
 	UI.at(k, size.x * 0.5 + 60, 30, 440, 780)
 	k.modulate.a = 0.0
@@ -565,6 +583,7 @@ func _title(n: Dictionary) -> void:
 	c.add_child(no)
 	var tl := UI.label(n.text, 54, Color.WHITE, 18, Color("7a4bd0"))
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	tl.add_theme_font_size_override("font_size", 54 if n.text.length() < 12 else 44)
 	UI.at(tl, size.x * 0.5 - 540, 420, 760, 90)
 	c.add_child(tl)
 	for i in 5:   # 飛出來的卡片

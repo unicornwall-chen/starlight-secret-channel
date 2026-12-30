@@ -42,6 +42,10 @@ var tex: Dictionary = {}
 
 var beams: Control
 var idol: Node2D
+var cast: Array = []                # [{n, x}]，和小奏一起跳舞的夥伴
+var info: Dictionary
+var flair := ""                     # 第 2 集選的舞台機關：bubble 泡泡、bounce 彈跳地板
+var bub_t := 0.0
 var cue: Control                    # 右上方的翻面提示
 var cue_card: TextureRect
 var big: TextureRect                # 翻面時舞台中央的大卡片
@@ -63,6 +67,9 @@ func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_STOP
 	song = StoryManager.json("res://data/charts/%s.json" % args.song)
 	chart = song.charts[args.diff]
+	info = StoryManager.song(args.song)
+	if args.song == "song_02":
+		flair = StoryManager.flags.get("candy", "bubble")
 	P = 60.0 / song.bpm
 	approach = song.approach[args.diff]
 	for n in chart.notes:
@@ -83,7 +90,7 @@ func _ready() -> void:
 	_build()
 	Au.stop(0.5)
 	Au.preload_music(args.song)
-	if args.mode == "story" or not StoryManager.tutorial_done:
+	if not StoryManager.tutorial_done or args.mode == "story" and args.song == "song_01":
 		_show_tips()
 	else:
 		_count()
@@ -104,9 +111,14 @@ func _build() -> void:
 	beams.material = add
 	beams.draw.connect(_draw_beams)
 	add_child(beams)
-	idol = Dancer.new()
-	idol.setup(["kanade_stage"])
-	add_child(idol)
+	for c in info.get("cast", [["kanade", 0]]):
+		var k := Dancer.new()
+		k.setup(Dancer.SETS[c[0]])
+		add_child(k)
+		cast.append({"n": k, "x": float(c[1]), "main": c[0] == "kanade"})
+		if c[0] == "kanade":
+			idol = k
+	move_child(idol, -1)
 	track = UI.full(Control.new())
 	track.mouse_filter = MOUSE_FILTER_IGNORE
 	track.draw.connect(_draw_track)
@@ -295,7 +307,16 @@ func _process(d: float) -> void:
 	track.queue_redraw()
 
 func beat() -> float:
-	return (now - song.phase) / P
+	if not song.has("beats"):
+		return (now - song.phase) / P
+	var B: Array = song.beats          # 速度會浮動的歌：照實際的拍子
+	var i := clampi(B.bsearch(now) - 1, 0, B.size() - 2)
+	return i + (now - B[i]) / (B[i + 1] - B[i])
+
+func beat_time(b: int) -> float:
+	if not song.has("beats"):
+		return song.phase + b * P
+	return song.beats[clampi(b, 0, song.beats.size() - 1)]
 
 func flipping() -> bool:
 	return now - flipped < FLIP_SEC and now >= flipped
@@ -385,7 +406,7 @@ func flip() -> void:
 	_spark(card, 26)
 	fx.append({"k": "flash", "t": 0.0, "d": 0.4})
 	said["flip_ask"] = true
-	say("小奏：把今晚的星光，全部送給你們——！", 4.0, "kanade")
+	say(info.get("flip_say", "小奏：把今晚的星光，全部送給你們——！"), 4.0, "kanade")
 
 # ---------- 操作 ----------
 func _gui_input(e: InputEvent) -> void:
@@ -422,7 +443,10 @@ func say(t: String, d := 3.6, who := "pipo") -> void:
 
 func _talk() -> void:
 	var story: bool = args.mode == "story"
-	for e in [["a", 0.4, "星星掉下來囉！按住小奏的卡片，左右滑到發光的軌道上！", 5.0], ["b", holds[0].p[0][0] - 3.6, "接下來是長長的「舞步長軌」，跟著波浪滑過去！", 4.6], ["c", holds[0].p[-1][0] + 1.4, "小奏：欸？原來跟大家一起打節拍，一點都不會怕耶！", 4.0], ["flip_ask", song.flip_at - 2.2, "最閃亮的副歌來了！快速點兩下，看右上方的提示！", 6.0], ["z", song.end - 1.5, "太棒了！最後擺個帥氣的姿勢！", 3.0]]:
+	var L: Array = info.get("talk", [])
+	if L.is_empty():
+		L = [["a", 0.4, "星星掉下來囉！按住小奏的卡片，左右滑到發光的軌道上！", 5.0], ["b", holds[0].p[0][0] - 3.6, "接下來是長長的「舞步長軌」，跟著波浪滑過去！", 4.6], ["c", holds[0].p[-1][0] + 1.4, "小奏：欸？原來跟大家一起打節拍，一點都不會怕耶！", 4.0]]
+	for e in L + [["flip_ask", song.flip_at - 2.2, "最閃亮的副歌來了！快速點兩下，看右上方的提示！", 6.0], ["z", song.end - 1.5, "太棒了！最後擺個帥氣的姿勢！", 3.0]]:
 		if not said.has(e[0]) and now >= e[1]:
 			said[e[0]] = true
 			if story or e[0] == "flip_ask":
@@ -434,7 +458,7 @@ func _talk() -> void:
 
 # ---------- 小奏 ----------
 func _idol(d: float) -> void:
-	var b := beat() if state == "play" and now > 0.0 else clock * 2.0
+	var b := beat() * float(song.get("dance", 1)) if state == "play" and now > 0.0 else clock * 2.0
 	var y := 0.0
 	if hop >= 0.0:
 		hop += d
@@ -447,14 +471,23 @@ func _idol(d: float) -> void:
 		if spin > 0.9: spin = -1.0
 	if state == "end":
 		y -= absf(sin(clock * 5.0)) * 16.0
-	idol.tall = 408.0
-	idol.position = Vector2(size.x / 2 + sway * 70.0, 432.0 + (size.y - 720.0) * 0.4 + y)
-	idol.scale = Vector2(sx, 1.0)
-	idol.rotation = sway * 0.05
-	idol.busy = flipping()
-	idol.energy = 0.35 if state in ["tips", "count", "pause"] else (1.35 if flipping() else 1.0)
-	idol.tint = Color(1.12, 1.1, 1.06) if flipping() else Color.WHITE
-	idol.dance(b, d)
+	if flair == "bounce" and flipping():
+		y -= absf(sin(b * PI)) * 58.0          # 彩虹彈跳地板
+	for c in cast:
+		var k: Node2D = c.n
+		k.tall = 408.0 if c.main else 392.0
+		k.position = Vector2(size.x / 2 + c.x + sway * (70.0 if cast.size() == 1 else 34.0), (432.0 if c.main else 424.0) + (size.y - 720.0) * 0.4 + y)
+		k.scale = Vector2(sx, 1.0)
+		k.rotation = sway * 0.05
+		k.busy = flipping()
+		k.energy = 0.35 if state in ["tips", "count", "pause"] else (1.35 if flipping() else 1.0)
+		k.tint = Color(1.12, 1.1, 1.06) if flipping() else Color.WHITE
+		k.dance(b + (0.0 if c.main else 2.0 * signf(c.x)), d)
+	if flair == "bubble" and flipping():
+		bub_t -= d
+		if bub_t < 0.0:
+			bub_t = 0.09
+			fx.append({"k": "bub", "x": randf(), "z": randf_range(16, 54), "v": randf_range(0.7, 1.3), "c": randf(), "t": 0.0, "d": randf_range(2.2, 3.6)})
 
 func _draw_beams() -> void:
 	var W := size.x
@@ -503,9 +536,9 @@ func _draw_track() -> void:
 			var e := i == 0 or i == 3
 			c.draw_line(pt(i - 0.5, zs[j]), pt(i - 0.5, zs[j + 1]), Color(1.0, 0.86, 0.5, (1.0 - zs[j]) * 0.95 + 0.05) if e else Color(1, 1, 1, (1.0 - zs[j]) * 0.75), 5.0 if e else 2.5, true)
 	if state in ["play", "pause", "end"]:
-		var b0 := ceili((now - song.phase) / P)
+		var b0 := ceili(beat())
 		for i in 8:
-			var z: float = (song.phase + (b0 + i) * P - now) / approach
+			var z: float = (beat_time(b0 + i) - now) / approach
 			if z < 1.0 and z > 0.0:
 				c.draw_line(pt(-0.5, z), pt(2.5, z), Color(1, 1, 1, 0.5 * (1.0 - z)), 2.0, true)
 	# 判定圈
@@ -603,6 +636,13 @@ func _draw_fx() -> void:
 				var a := 1.0 - k * k
 				track.draw_string_outline(font, p, w[0], HORIZONTAL_ALIGNMENT_CENTER, 280, s, 14, Color(1, 1, 1, a))
 				track.draw_string(font, p, w[0], HORIZONTAL_ALIGNMENT_CENTER, 280, s, Color(w[1], a))
+			"bub":
+				var p := Vector2(size.x * e.x + sin(e.t * 2.0 + e.c * 9.0) * 26.0, size.y * (0.86 - 0.8 * k * e.v))
+				var c0 := Color.from_hsv(fposmod(e.c + k * 0.3, 1.0), 0.32, 1.0)
+				var a := minf(1.0, (1.0 - k) * 4.0)
+				track.draw_circle(p, e.z, Color(c0, 0.26 * a))
+				track.draw_arc(p, e.z, 0, TAU, 30, Color(1, 1, 1, 0.8 * a), 2.5, true)
+				track.draw_circle(p + Vector2(-0.34, -0.36) * e.z, e.z * 0.17, Color(1, 1, 1, 0.9 * a))
 			"flash":
 				track.draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.95, 1, 0.75 * (1.0 - k)))
 
@@ -667,7 +707,7 @@ func _finish() -> void:
 	p.add_child(UI.at(UI.label(str(best_combo), 32), 680, y + 4, 120, 44))
 	p.add_child(UI.at(UI.label(("獲得星光 ＋%d（首次）" if first else "獲得星光 ＋%d") % gain, 28, Color("d07a10")), 470, y + 44, 330, 40))
 	if args.mode == "story":
-		p.add_child(UI.at(UI.label("達到 85%，隱藏花絮解鎖！" if r >= 85.0 else "85% 可以解鎖隱藏花絮，要再挑戰嗎？", 26, Color("8d7aa8")), 40, 382, 780, 40))
+		p.add_child(UI.at(UI.label(("達到 %d%%，隱藏花絮解鎖！" if r >= args.get("goal", 85.0) else "%d%% 可以解鎖隱藏花絮，要再挑戰嗎？") % int(args.get("goal", 85.0)), 26, Color("8d7aa8")), 40, 382, 780, 40))
 	p.add_child(UI.at(UI.button("再玩一次", func() -> void: main.go("live", args), Color("5b8def"), 32), 90, 424, 310, 92))
 	p.add_child(UI.at(UI.button("繼續" if args.mode == "story" else "回自由舞台", go_on, UI.PINK, 34), 450, 424, 320, 92))
 
@@ -675,4 +715,4 @@ func go_on() -> void:
 	if args.mode == "story":
 		main.go("story", {"ep": args.ep, "node": args.node})
 	else:
-		main.go("free", {"diff": ["EASY", "NORMAL", "HARD"].find(args.diff)})
+		main.go("free", {"diff": ["EASY", "NORMAL", "HARD"].find(args.diff), "song": args.song})

@@ -1,0 +1,208 @@
+# 第 2 集　糟糕！我在走廊哼了主打歌！
+@id e02
+@name 糟糕！我在走廊哼了主打歌！
+@bgm theme 0.8
+@title 2
+@bgm school
+
+# ── 場景一：五年二班教室 ──
+@bg classroom
+@place 五年二班・隔天午休
+> 自從昨晚出道之後，小奏整個人就像踩在雲朵上一樣輕飄飄的。下課鐘一響，教室裡早就炸開了鍋。
+@char center kanade_day
+男同學A：喂！你們昨天六點有看到那個新偶像嗎？就是頭髮藍藍紫紫、綁雙馬尾那個！
+女同學A：有啦有啦！她叫「小奏」對不對！她那首歌超洗腦的，我回家洗澡的時候一直哼！
+女同學B：而且她最後那個指著天空跳起來的動作超帥的！今天晚上六點不知道還會不會出場！
+@char center kanade_day_shy bounce
+> 坐在座位上啃麵包的小奏，耳朵燙得可以煎荷包蛋，把臉埋進餐袋裡，嘴角卻忍不住瘋狂往上翹。
+小奏：（嘿嘿嘿……大家都在誇我耶……不行不行，嗶啵說絕對不能被發現！要裝鎮定、裝鎮定……）
+
+# ── 走廊 ──
+@hideall
+@bg hallway
+@place 五年二班外的走廊
+@char left kanade_day bounce
+> 吃完午餐，小奏負責把班上的聯絡簿抱去導師辦公室。長長的走廊上空無一人，微風從窗戶吹進來。
+> 小奏心情好到不行，腳步不知不覺就跟著昨晚的節拍跳起小碎步。
+小奏：♪ 放學後的星光～叮鈴噹啷閃亮亮～轉個圈圈拍拍手～ ♪
+@char left kanade_day_brave spin
+> 她越哼越投入，乾脆把聯絡簿抱在胸前當道具，在走廊中央華麗地轉了一個圈，右手還順勢往天空一指——
+小奏：把今晚的星光，全部送給——
+@sfx knock
+> 喀噠。前方轉角傳來腳步聲！
+@bgm
+@sfx freeze
+@char right rion_day
+璃音：……星野奏。
+@char left kanade_day_panic shiver
+> 小奏像被點穴一樣僵在半空中，一隻腳還翹在後面，手指頭正尷尬地指著天花板的日光燈管。
+小奏：哇啊啊啊！！白、白鳥班長？！妳怎麼會在這裡？！
+@bgm school
+@char right rion_day_scold bounce
+璃音：我剛幫老師送完考卷。倒是妳……妳剛才哼的那首歌，還有那個指天的動作……
+小奏：（完蛋了完蛋了！班長昨天不是說她沒看秘密頻道嗎？！為什麼她聽得出來啦！！）
+@char right rion_day_blush
+璃音：咳、咳哼！我是說，剛剛聽班上同學一直在唱，妳哼得竟然一字不差，連手勢都跟電視裡一模一樣。
+@char right rion_day
+璃音：星野，妳該不會……
+? 差點曝光大危機！面對班長的犀利追問，小奏決定——
+- surprise+2 | 「這、這是最新一集《超能企鵝戰隊》的片尾曲啦！」
+  @char left kanade_day_worry shiver
+  小奏：就是那個企鵝會飛去宇宙吃冰淇淋的卡通！你看，指天的動作是「呼叫宇宙大冰棒」的意思！
+  @char right rion_day_sigh
+  璃音：……《超能企鵝戰隊》的片尾曲明明是演歌風格，而且哪來的宇宙大冰棒？
+  @char left kanade_day_panic bounce
+  小奏：那是……那是第二季改版啦！哈哈哈哈！糟了老師在等聯絡簿，我先衝了喔班長掰掰！
+  @hide left
+  @char right rion_day_scold bounce
+  璃音：喂，走廊禁止奔跑——！
+- sync+2 | 「咦？班長妳不是說沒看嗎，怎麼知道手勢一模一樣？」
+  @char left kanade_day bounce
+  小奏：班長，妳昨天不是說絕對不看都市傳說嗎？為什麼妳知道那個指天的手勢跟電視裡一模一樣？！
+  @char right rion_day_blush shiver
+  璃音：什、什麼啊！我是……我是身為班長，為了了解同學的流行話題，才不小心路過客廳瞄到兩秒鐘的！
+  @char left kanade_day_brave
+  小奏：喔——原來班長也有偷看喔！嘿嘿，我也覺得那個小奏超可愛的對不對！
+  璃音：……少廢話！聯絡簿快遲到了，趕快拿去給老師！
+?end
+@hideall
+@char center kanade_day_worry
+> 小奏抱著聯絡簿一路狂奔逃進樓梯間，靠著牆壁大口喘氣。
+小奏：（以後在學校就算嘴巴縫起來，也絕對不能再偷哼主打歌了！）
+
+# ── 場景二：彩排廳 ──
+@hideall
+@sfx transport
+@flash long
+@bgm candy
+@bg stage_candy
+@place 雲端星光攝影棚・傍晚 5:30
+@char center kanade_d3 bounce
+> 放學後，小奏拿出星光放送卡，咻一聲傳送進雲端攝影棚。才剛站穩——
+@sfx thud
+@shake
+@flash
+> 碰！碰！眼前突然炸開兩團粉紅色跟薄荷綠色的亮片彩帶！
+？？？：登登登登——！歡迎新人小奏降臨星光攝影棚！
+@char center
+@char left kanade_stage
+@char center moe_jump jump
+@char right mei_idle bounce
+？？？：姊姊，妳把彩帶噴到人家頭上了啦。抱歉喔，新人妹妹。
+@char pet pipo_idle fly
+嗶啵：介紹一下！這兩位可是我們頻道的人氣王前輩組合——「糖果雙子」！粉紅色的是姊姊小萌，薄荷綠的是妹妹小芽！
+@char center moe_wave bounce
+小萌：你好呀小奏！我昨天有看你的首播喔！那個緊張到快轉圈圈的樣子超萌的，害我跟小芽一直幫你按愛心！
+@char right mei_idea
+小芽：資料顯示，你昨天在副歌那一段的收視率瞬間跳了 22%。以第一次登台的新人來說，非常有潛力喔。
+@char left kanade_d4 bounce
+小奏：哇啊……謝謝兩位前輩！妳們的衣服好像甜點一樣，感覺聞起來甜甜的！
+@char center moe_idle bounce
+小萌：答對了！我最喜歡草莓聖代、馬卡龍跟巧克力噴泉！
+小萌：對了對了，今天晚上六點的直播，要由我們「糖果雙子」帶著小奏一起辦「甜蜜歡迎派對特輯」喔！
+@char left kanade_d3 shiver
+小奏：欸？！我可以跟前輩一起上台嗎？！可是我只會跳昨天那一點點舞步耶……
+@char right mei_idle
+小芽：別擔心，今天不是要你跳超難的舞，而是要教你最重要的一件事——「跟夥伴抓準同一個節拍」。
+@char center moe_wave
+小萌：沒錯沒錯！一個人唱歌很開心，但跟大家一起合拍唱歌，快樂會直接乘以兩倍、變成雙層大聖代喔！
+小萌：而且今天我們還要順便試用我最新設計的舞台機關！
+@char right mei_idea shiver
+小芽：……姊姊，妳又偷偷改造舞台了對不對？上禮拜妳裝的「棉花糖大砲」，害嗶啵被黏在攝影機上黏了半小時耶。
+@char pet pipo_angry bounce
+嗶啵：不要提那件事！我身上到現在還有一股焦糖味啦！
+@char center moe_jump jump
+小萌：哎呀，這次保證超級安全又超級華麗！小奏，妳來幫我們選一個當今天的壓軸機關吧！
+? 小萌興奮地秀出兩顆發光按鈕，小奏決定今天的特輯加上——
+- genki+2 | 粉紅按鈕「星光草莓泡泡機」！
+  @flag candy bubble
+  @sfx ready
+  @char center moe_jump jump
+  小萌：耶！我就知道小奏懂我的浪漫！這些泡泡碰到聚光燈還會爆出小小的星星喔！
+  @char right mei_idle
+  小芽：好，我把泡泡機的風量調成 30%，免得等一下泡泡多到觀眾連我們的臉都看不到。
+  @char left kanade_d4 bounce
+  小奏：哇，小芽前輩還會寫舞台程式，好厲害！
+- surprise+2 | 薄荷按鈕「超級彩虹彈跳地板」！
+  @flag candy bounce
+  @sfx ready
+  @char center moe_jump jump
+  小萌：太棒啦！等一下副歌的時候，我們三個一起跳起來，直接彈到星星旁邊！
+  @char right mei_idle
+  小芽：那我先幫地板加上「安全防摔墊模式」，免得姊姊太興奮直接彈到天花板卡住。
+  @char pet pipo_panic shiver
+  嗶啵：拜託千萬要加！攝影棚屋頂很貴的！
+?end
+@char center moe_wave
+@char left kanade_d2
+> 在糖果雙子的帶領下，小奏跟著她們練習了一遍又一遍的左右滑步與眼神交換。
+@char left kanade_d7 bounce
+小奏：原來彩排這麼好玩！感覺心裡一點都不緊張了！
+@sfx count
+@char pet pipo_idle bounce
+嗶啵：各位注意！距離六點直播只剩十秒鐘！星光燈光準備——我們要開播囉！
+@sfx count_go
+@live song_02 stage_candy EASY
+
+# ── 場景三：後台 ──
+@hideall
+@bgm backstage
+@bg backstage
+@place 攝影棚後台
+@char left kanade_stage
+@char center moe_idle
+@char right mei_idle
+@char pet pipo_idle fly
+嗶啵：收視率 {rating}%！！太厲害啦！觀眾留言都在刷「糖果雙子跟小奏好搭」「我也想吃草莓泡泡」！
+@danmaku 糖果雙子跟小奏好搭！|我也想吃草莓泡泡！|三個人都好可愛～|明天也要看！|甜蜜蜜！
+@char center moe_jump jump
+小萌：耶——！大成功！小奏妳今天超棒的，後半段完全跟上我們的超快節拍了耶！
+@char left kanade_d4 bounce
+小奏：都是多虧小萌前輩跟小芽前輩一直帶我！嘿嘿，我覺得自己好像又變勇敢一點點了。
+@card card_moe_01 card_mei_01
+@char right mei_idea
+小芽：對了，小奏，有件事想先提醒妳。明天的直播節目表剛剛更新了。
+@char center moe_wave
+小萌：明天是頻道的超人氣王牌——「里歐」回歸的日子喔！他超酷超帥的，實力超級強，只是……脾氣好像有點冷冰冰的。
+小芽：不只如此。那個傳說中最強、也最嚴格的三人組「皇冠薔薇」，好像也鎖定了明天的黃金時段。
+@char pet pipo_panic shiver
+嗶啵：嗚哇哇哇！那群傢伙要來了嗎？！小奏，明天我們可得打起十二萬分精神啦！
+@check 85 secret after
+
+# ── 隱藏花絮 ──
+@label secret
+@secret 糖果雙子的甜點大對決
+@char pet
+@char left kanade_stage
+@char center moe_wave bounce
+小萌：小奏小奏！趁嗶啵沒注意，快幫我評評理——草莓大福跟薄荷巧克力聖代，哪一個才是世界第一？
+@char right mei_idea
+小芽：姊姊，這根本不用比吧？薄荷巧克力清爽又不膩，才是真正的藝術品。
+@char left kanade_d4 bounce
+小奏：嗚哇，兩個我都超喜歡的耶……
+@prop daifuku
+小奏：那把草莓大福放在薄荷聖代上面一起吃，不就是宇宙第一了嗎！
+@char center moe_jump jump
+@char right mei_jump jump
+小萌＆小芽：……！！天才！！明天就拿這個當新歌靈感！
+@prop
+@char pet pipo_angry fly
+嗶啵：等一下！誰准你們拿我最愛的草莓大福做實驗的啦！！
+
+# ── 下集預告 ──
+@label after
+@hideall
+@bgm neon
+@bg stage_studio
+@place 下集預告
+@char left kanade_d3 bounce
+小奏：明天要遇到超人氣的酷炫偶像「里歐」耶！不知道他好不好相處呢？
+@char right rion_idle bounce
+里歐：……站姿別駝背，節拍快了零點二秒。妳就是那個新人？
+@char left kanade_d3 shiver
+小奏：咦？！奇怪……為什麼里歐講話的語氣，聽起來跟我們班長一模一樣啊？！
+@char right lilith_idle bounce
+莉莉絲：哼，看來這場直播會比我想像的更有趣呢。
+@char right pipo_panic fly
+嗶啵：下集第 3 集——《酷炫對手「里歐」登場！》，強敵「皇冠薔薇」正式踢館！千萬別錯過！
+@end

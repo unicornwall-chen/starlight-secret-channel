@@ -88,6 +88,39 @@ func card(id: String) -> Dictionary:
 			return c
 	return {}
 
+## 已經做好的集數 [{no, id, title…}]
+func ready_eps() -> Array:
+	var r: Array = []
+	var i := 0
+	for e in json("res://data/episodes_index.json").episodes:
+		i += 1
+		if e.get("ready", false):
+			e["no"] = i
+			r.append(e)
+	return r
+
+## 前一集看完才能播下一集
+func playable(ep: String) -> bool:
+	var before := ""
+	for e in ready_eps():
+		if e.id == ep:
+			return before == "" or cleared.has(before)
+		before = e.id
+	return false
+
+## 下一集還沒看的
+func next_ep() -> Dictionary:
+	for e in ready_eps():
+		if not cleared.has(e.id):
+			return e
+	return {}
+
+func song(id: String) -> Dictionary:
+	for s in json("res://data/songs_db.json").songs:
+		if s.id == id:
+			return s
+	return {}
+
 func opened(ep: String) -> bool:
 	return cleared.has(ep)
 
@@ -164,6 +197,7 @@ func load_game() -> bool:
 	ep_id = str(d.get("ep_id", "e01"))
 	node_id = str(d.get("node_id", ""))
 	tutorial_done = bool(d.get("tutorial_done", false))
+	flags.merge({"candy": "bubble"})
 	if int(d.get("v", 1)) < 2:
 		_refund()
 	return true

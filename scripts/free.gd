@@ -9,13 +9,17 @@ var songs: Array
 var diff := 0
 var marks: Array = []
 var rec: Label
-var k: Node2D
+var ks: Array = []
+var song: Dictionary
+var sel: Panel
+var title: Label
+var f: Control
 
 func _ready() -> void:
 	Au.play("theme", 0.7)
-	songs = StoryManager.json("res://data/songs_db.json").songs
+	songs = StoryManager.json("res://data/songs_db.json").songs.slice(0, 4)
 	UI.soft(self, 0.3)
-	var f := Frame.new()
+	f = Frame.new()
 	add_child(f)
 	f.put(f.tl, "free_back")
 	f.tl.add_child(UI.hot(18, 20, 96, 96, func() -> void: main.go("menu"), "back"))
@@ -26,23 +30,28 @@ func _ready() -> void:
 	f.put(f.l, "free_songs")
 	for i in 4:
 		var y := 250.0 + i * 91.0
-		var on: bool = i == 0
-		var t := UI.label(songs[i].title if on else "第 %d 集登場" % (i + 1), 17, UI.INK if on else Color("a594bd"))
+		var on := unlocked(i)
+		var made: bool = songs[i].has("stage")
+		var t := UI.label(songs[i].title if on else ("看完第 %d 集" % (i + 1) if made else "第 %d 集登場" % (i + 1)), 17, UI.INK if on else Color("a594bd"))
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		t.clip_text = true
-		f.l.add_child(UI.at(t, 191, y + 6, 138, 42))
-	var sel := Panel.new()
+		if on and songs[i].title.length() > 8:
+			t.add_theme_font_size_override("font_size", 14)
+		f.l.add_child(UI.at(t, 191, y + 6, 140, 42))
+		if on:
+			f.l.add_child(UI.hot(52, y - 4, 284, 86, func() -> void: _song(i)))
+	sel = Panel.new()
 	sel.add_theme_stylebox_override("panel", UI.box(Color(1, 0.5, 0.75, 0.12), 14, 5, UI.PINK))
 	sel.mouse_filter = MOUSE_FILTER_IGNORE
 	f.l.add_child(UI.at(sel, 52, 246, 284, 86))
 	f.put(f.c, "free_screen")
-	k = Dancer.new()
-	k.setup(["kanade_stage"])
-	k.tall = 262.0
-	k.position = Vector2(640, 488)
-	f.c.add_child(k)
+	for i in 3:
+		var d := Dancer.new()
+		f.c.add_child(d)
+		ks.append(d)
 	f.put(f.c, "free_name")
-	f.c.add_child(UI.at(UI.label(songs[0].title, 29), 510, 584, 260, 48))
+	title = UI.label("", 27)
+	f.c.add_child(UI.at(title, 500, 584, 280, 48))
 	f.put(f.r, "free_deck")
 	f.r.add_child(UI.at(UI.pic("cards/card_kanade_01"), 1033, 226, 94, 128))
 	for i in 3:
@@ -59,16 +68,38 @@ func _ready() -> void:
 	f.r.add_child(UI.at(rec, 900, 366, 360, 40))
 	f.put(f.r, "free_start")
 	f.r.add_child(UI.at(UI.label("開始", 34, Color.WHITE, 12, Color("c02a68")), 1000, 636, 160, 50))
-	f.r.add_child(UI.hot(944, 504, 272, 190, func() -> void: main.go("live", {"song": "song_01", "stage": "stage_studio", "diff": D[diff][0], "mode": "free"}), "confirm"))
-	_pick(int(args.get("diff", 0)))
-	Au.preload_music("song_01")
+	f.r.add_child(UI.hot(944, 504, 272, 190, func() -> void: main.go("live", {"song": song.id, "stage": song.stage, "diff": D[diff][0], "mode": "free"}), "confirm"))
+	diff = int(args.get("diff", 0))
+	var at := 0
+	for i in songs.size():
+		if songs[i].id == args.get("song", "") and unlocked(i): at = i
+	_song(at)
+
+func unlocked(i: int) -> bool:
+	return i == 0 or songs[i].has("stage") and StoryManager.cleared.has(songs[i].episode)
+
+func _song(i: int) -> void:
+	song = songs[i]
+	sel.position.y = 246.0 + i * 91.0
+	title.text = song.title
+	var cast: Array = song.cast
+	for j in 3:
+		ks[j].visible = j < cast.size()
+		if j < cast.size():
+			ks[j].setup(Dancer.SETS[cast[j][0]])
+			ks[j].tall = 262.0 if cast.size() == 1 else (238.0 if cast.size() == 2 else 212.0)
+			ks[j].position = Vector2(640 + float(cast[j][1]) * (0.6 if cast.size() == 2 else 0.5), 488)
+	_pick(diff)
+	Au.preload_music(song.id)
 
 func _pick(i: int) -> void:
 	diff = i
 	for j in 3:
 		marks[j].visible = j == i
-	var b: Dictionary = StoryManager.best.get("song_01_" + D[i][0], {})
+	var b: Dictionary = StoryManager.best.get(song.id + "_" + D[i][0], {})
 	rec.text = "最高收視率 %d%%　連擊 %d" % [int(round(b.rating)), b.combo] if b else "還沒有紀錄"
 
 func _process(d: float) -> void:
-	k.dance(Au.beat(), d)
+	for i in ks.size():
+		if ks[i].visible:
+			ks[i].dance(Au.beat() + i * 2.0, d)

@@ -53,263 +53,270 @@
    "next": "n009"
   },
   "n009": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "欸？！我、我嗎？！",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_panic",
+   "anim": "shiver",
    "next": "n010"
   },
   "n010": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "bump",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "欸？！我、我嗎？！",
    "next": "n011"
   },
   "n011": {
-   "type": "fx",
-   "fx": "shake",
-   "long": false,
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "bump",
    "next": "n012"
   },
   "n012": {
-   "type": "say",
-   "speaker": "",
-   "text": "小奏手忙腳亂站起來，膝蓋「咚」一聲撞到課桌。鉛筆盒滑下去，橡皮擦跟自動鉛筆像煙火一樣炸了滿地！",
+   "type": "fx",
+   "fx": "shake",
+   "long": false,
    "next": "n013"
   },
   "n013": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "對、對不起！我唸！「春天的微風吹過草地，小鳥在樹梢上……上……」",
+   "speaker": "",
+   "text": "小奏手忙腳亂站起來，膝蓋「咚」一聲撞到課桌。鉛筆盒滑下去，橡皮擦跟自動鉛筆像煙火一樣炸了滿地！",
    "next": "n014"
   },
   "n014": {
-   "type": "say",
-   "speaker": "",
-   "text": "她的臉紅得像剛煮熟的小番茄，嘴巴越急越打結。",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_worry",
+   "anim": "",
    "next": "n015"
   },
   "n015": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_day",
-   "anim": "shiver",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "對、對不起！我唸！「春天的微風吹過草地，小鳥在樹梢上……上……」",
    "next": "n016"
   },
   "n016": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "「小鳥在、在樹上吃、吃便當……」嗚哇不是！是「唱、唱歌」啦！",
+   "speaker": "",
+   "text": "她的臉紅得像剛煮熟的小番茄，嘴巴越急越打結。",
    "next": "n017"
   },
   "n017": {
-   "type": "say",
-   "speaker": "",
-   "text": "全班笑得東倒西歪。這時，坐在斜前方的女孩「啪」一聲合上課本，扶了扶眼鏡轉過頭來。",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_shy",
+   "anim": "shiver",
    "next": "n018"
   },
   "n018": {
-   "type": "char",
-   "slot": "right",
-   "art": "rion_day",
-   "anim": "bounce",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "「小鳥在、在樹上吃、吃便當……」嗚哇不是！是「唱、唱歌」啦！",
    "next": "n019"
   },
   "n019": {
    "type": "say",
-   "speaker": "璃音",
-   "text": "星野奏，妳已經連續三個禮拜把小鳥唸成吃便當了。還有，妳昨晚是不是又忘記寫數學練習卷？",
+   "speaker": "",
+   "text": "全班笑得東倒西歪。這時，坐在斜前方的女孩「啪」一聲合上課本，扶了扶眼鏡轉過頭來。",
    "next": "n020"
   },
   "n020": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "嗚……白鳥班長！妳的眼睛怎麼比雷達還準啦！我有寫，只是寫到第三題就……不小心睡著了嘛。",
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_scold",
+   "anim": "bounce",
    "next": "n021"
   },
   "n021": {
    "type": "say",
    "speaker": "璃音",
-   "text": "真是拿妳沒辦法。放學後乖乖訂正完再回家，不然明天早自習，我可是會沒收妳的點心時間喔。",
+   "text": "星野奏，妳已經連續三個禮拜把小鳥唸成吃便當了。還有，妳昨晚是不是又忘記寫數學練習卷？",
    "next": "n022"
   },
   "n022": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "school_bell",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_worry",
+   "anim": "",
    "next": "n023"
   },
   "n023": {
    "type": "say",
-   "speaker": "",
-   "text": "噹噹噹噹——放學鐘聲響起！教室瞬間變成菜市場。",
+   "speaker": "小奏",
+   "text": "嗚……白鳥班長！妳的眼睛怎麼比雷達還準啦！我有寫，只是寫到第三題就……不小心睡著了嘛。",
    "next": "n024"
   },
   "n024": {
    "type": "char",
    "slot": "right",
-   "hide": true,
+   "art": "rion_day_sigh",
+   "anim": "",
    "next": "n025"
   },
   "n025": {
    "type": "say",
-   "speaker": "女同學A",
-   "text": "欸欸！妳們昨天晚上六點有轉到那個頻道嗎？就是傳說中的「星光秘密頻道」！",
+   "speaker": "璃音",
+   "text": "真是拿妳沒辦法。放學後乖乖訂正完再回家，不然明天早自習，我可是會沒收妳的點心時間喔。",
    "next": "n026"
   },
   "n026": {
-   "type": "say",
-   "speaker": "女同學B",
-   "text": "有有有！我爸媽只看到雪花雜訊，結果我一拿起遙控器，螢幕裡就出現超華麗的演唱會耶！",
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "school_bell",
    "next": "n027"
   },
   "n027": {
    "type": "say",
-   "speaker": "女同學A",
-   "text": "聽說只有真的很喜歡音樂的小孩才看得到！今天晚上六點還有新節目要直播喔！",
+   "speaker": "",
+   "text": "噹噹噹噹——放學鐘聲響起！教室瞬間變成菜市場。",
    "next": "n028"
   },
   "n028": {
-   "type": "say",
-   "speaker": "",
-   "text": "小奏蹲在地上撿橡皮擦，一邊豎起耳朵偷聽，眼睛亮晶晶的。",
+   "type": "char",
+   "slot": "right",
+   "hide": true,
    "next": "n029"
   },
   "n029": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "（好厲害喔……能在大舞台上閃閃發光唱歌的人，一定都超有自信吧。不像我，連唸課文都會咬到舌頭……）",
+   "speaker": "女同學A",
+   "text": "欸欸！妳們昨天晚上六點有轉到那個頻道嗎？就是傳說中的「星光秘密頻道」！",
    "next": "n030"
   },
   "n030": {
-   "type": "char",
-   "slot": "right",
-   "art": "rion_day",
-   "anim": "",
+   "type": "say",
+   "speaker": "女同學B",
+   "text": "有有有！我爸媽只看到雪花雜訊，結果我一拿起遙控器，螢幕裡就出現超華麗的演唱會耶！",
    "next": "n031"
   },
   "n031": {
    "type": "say",
-   "speaker": "",
-   "text": "一隻白皙的手，把滾到講台邊的星星橡皮擦遞到小奏面前。",
+   "speaker": "女同學A",
+   "text": "聽說只有真的很喜歡音樂的小孩才看得到！今天晚上六點還有新節目要直播喔！",
    "next": "n032"
   },
   "n032": {
-   "type": "say",
-   "speaker": "璃音",
-   "text": "給妳，別再搞丟了。對了，星野，妳剛才在聽她們聊那個神秘頻道？",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day",
+   "anim": "",
    "next": "n033"
   },
   "n033": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "嗯！班長妳看過嗎？",
+   "speaker": "",
+   "text": "小奏蹲在地上撿橡皮擦，一邊豎起耳朵偷聽，眼睛亮晶晶的。",
    "next": "n034"
   },
   "n034": {
-   "type": "char",
-   "slot": "right",
-   "art": "rion_day",
-   "anim": "shiver",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "（好厲害喔……能在大舞台上閃閃發光唱歌的人，一定都超有自信吧。不像我，連唸課文都會咬到舌頭……）",
    "next": "n035"
   },
   "n035": {
-   "type": "say",
-   "speaker": "璃音",
-   "text": "……誰、誰會看那種沒有根據的都市傳說啊！我放學還要去上鋼琴課呢。先走了，記得寫完作業！",
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_smile",
+   "anim": "",
    "next": "n036"
   },
   "n036": {
-   "type": "char",
-   "slot": "right",
-   "hide": true,
+   "type": "say",
+   "speaker": "",
+   "text": "一隻白皙的手，把滾到講台邊的星星橡皮擦遞到小奏面前。",
    "next": "n037"
   },
   "n037": {
    "type": "say",
-   "speaker": "",
-   "text": "璃音背起書包，步伐飛快地走出教室，連馬尾都在背後甩得超有氣勢。",
+   "speaker": "璃音",
+   "text": "給妳，別再搞丟了。對了，星野，妳剛才在聽她們聊那個神秘頻道？",
    "next": "n038"
   },
   "n038": {
    "type": "say",
    "speaker": "小奏",
-   "text": "班長還是一樣好認真喔……好！我也趕快寫完最後兩題，回家看電視吧！",
+   "text": "嗯！班長妳看過嗎？",
    "next": "n039"
   },
   "n039": {
    "type": "char",
-   "slot": "all",
-   "hide": true,
+   "slot": "right",
+   "art": "rion_day_blush",
+   "anim": "shiver",
    "next": "n040"
   },
   "n040": {
-   "type": "bg",
-   "bg_id": "street_sunset",
+   "type": "say",
+   "speaker": "璃音",
+   "text": "……誰、誰會看那種沒有根據的都市傳說啊！我放學還要去上鋼琴課呢。先走了，記得寫完作業！",
    "next": "n041"
   },
   "n041": {
-   "type": "place",
-   "text": "夕陽商店街轉角",
+   "type": "char",
+   "slot": "right",
+   "hide": true,
    "next": "n042"
   },
   "n042": {
-   "type": "char",
-   "slot": "center",
-   "art": "kanade_day",
-   "anim": "bounce",
+   "type": "say",
+   "speaker": "",
+   "text": "璃音背起書包，步伐飛快地走出教室，連馬尾都在背後甩得超有氣勢。",
    "next": "n043"
   },
   "n043": {
-   "type": "say",
-   "speaker": "",
-   "text": "二十分鐘後，小奏總算啃完數學題，哼著自己亂編的小調，蹦蹦跳跳走在回家路上。",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_brave",
+   "anim": "bounce",
    "next": "n044"
   },
   "n044": {
    "type": "say",
    "speaker": "小奏",
-   "text": "♪ 啦啦啦～算數怪獸被打倒，回家吃布丁真美好～ ♪",
+   "text": "班長還是一樣好認真喔……好！我也趕快寫完最後兩題，回家看電視吧！",
    "next": "n045"
   },
   "n045": {
-   "type": "say",
-   "speaker": "",
-   "text": "只要四周沒人，小奏的歌聲其實清澈又響亮，連打盹的橘貓都忍不住抬頭「喵」了一聲。",
+   "type": "char",
+   "slot": "all",
+   "hide": true,
    "next": "n046"
   },
   "n046": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "ding",
+   "type": "bg",
+   "bg_id": "street_sunset",
    "next": "n047"
   },
   "n047": {
-   "type": "say",
-   "speaker": "",
-   "text": "就在她經過老舊電器行的櫥窗時，腳尖踢到了一個硬硬的東西。叮鈴——",
+   "type": "place",
+   "text": "夕陽商店街轉角",
    "next": "n048"
   },
   "n048": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "咦？這是什麼？",
+   "type": "char",
+   "slot": "center",
+   "art": "kanade_day",
+   "anim": "bounce",
    "next": "n049"
   },
   "n049": {
-   "type": "prop",
-   "prop_id": "star_card",
+   "type": "say",
+   "speaker": "",
+   "text": "二十分鐘後，小奏總算啃完數學題，哼著自己亂編的小調，蹦蹦跳跳走在回家路上。",
    "next": "n050"
   },
   "n050": {
    "type": "say",
-   "speaker": "",
-   "text": "地上躺著一張巴掌大的透明卡片，邊框是香檳金色的音符花紋，中間有一顆閃閃發光的星星，拿在手裡居然還溫溫的！",
+   "speaker": "小奏",
+   "text": "♪ 啦啦啦～算數怪獸被打倒，回家吃布丁真美好～ ♪",
    "next": "n051"
   },
   "n051": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "好漂亮喔！是誰掉的遊戲卡嗎？……奇怪，上面沒有寫名字耶。",
+   "speaker": "",
+   "text": "只要四周沒人，小奏的歌聲其實清澈又響亮，連打盹的橘貓都忍不住抬頭「喵」了一聲。",
    "next": "n052"
   },
   "n052": {
@@ -319,109 +326,109 @@
    "next": "n053"
   },
   "n053": {
-   "type": "fx",
-   "fx": "flash",
-   "long": false,
+   "type": "say",
+   "speaker": "",
+   "text": "就在她經過老舊電器行的櫥窗時，腳尖踢到了一個硬硬的東西。叮鈴——",
    "next": "n054"
   },
   "n054": {
    "type": "say",
    "speaker": "小奏",
-   "text": "哇！它剛剛是不是發光了？！……嗯，一定是夕陽反光吧。先帶回家，明天再問問有沒有人弄丟！",
+   "text": "咦？這是什麼？",
    "next": "n055"
   },
   "n055": {
    "type": "prop",
-   "hide": true,
+   "prop_id": "star_card",
    "next": "n056"
   },
   "n056": {
-   "type": "char",
-   "slot": "all",
-   "hide": true,
+   "type": "say",
+   "speaker": "",
+   "text": "地上躺著一張巴掌大的透明卡片，邊框是香檳金色的音符花紋，中間有一顆閃閃發光的星星，拿在手裡居然還溫溫的！",
    "next": "n057"
   },
   "n057": {
-   "type": "bg",
-   "bg_id": "living_room",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "好漂亮喔！是誰掉的遊戲卡嗎？……奇怪，上面沒有寫名字耶。",
    "next": "n058"
   },
   "n058": {
-   "type": "place",
-   "text": "星野家客廳・下午 5:55",
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "ding",
    "next": "n059"
   },
   "n059": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_day",
-   "anim": "",
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
    "next": "n060"
   },
   "n060": {
    "type": "say",
    "speaker": "小奏",
-   "text": "我回來了——喔，對了，媽媽今天去超市大採購，要六點半才回來。",
+   "text": "哇！它剛剛是不是發光了？！……嗯，一定是夕陽反光吧。先帶回家，明天再問問有沒有人弄丟！",
    "next": "n061"
   },
   "n061": {
-   "type": "audio",
-   "channel": "bgm",
-   "audio_id": "",
-   "vol": 1.0,
+   "type": "prop",
+   "hide": true,
    "next": "n062"
   },
   "n062": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "beep",
+   "type": "char",
+   "slot": "all",
+   "hide": true,
    "next": "n063"
   },
   "n063": {
-   "type": "say",
-   "speaker": "",
-   "text": "正準備去冰箱拿布丁，書包口袋裡卻傳來一陣奇怪的「嗶嗶啵啵」聲，好像有人在裡面打電報。",
+   "type": "bg",
+   "bg_id": "living_room",
    "next": "n064"
   },
   "n064": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "tv_buzz",
+   "type": "place",
+   "text": "星野家客廳・下午 5:55",
    "next": "n065"
   },
   "n065": {
-   "type": "fx",
-   "fx": "shake",
-   "long": false,
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day",
+   "anim": "",
    "next": "n066"
   },
   "n066": {
    "type": "say",
    "speaker": "小奏",
-   "text": "咦？電視機……剛剛不是沒插電嗎？",
+   "text": "我回來了——喔，對了，媽媽今天去超市大採購，要六點半才回來。",
    "next": "n067"
   },
   "n067": {
-   "type": "cg",
-   "cg_id": "cg_e01_magic_tv",
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "",
+   "vol": 1.0,
    "next": "n068"
   },
   "n068": {
    "type": "audio",
    "channel": "sfx",
-   "audio_id": "tv_buzz",
+   "audio_id": "beep",
    "next": "n069"
   },
   "n069": {
    "type": "say",
    "speaker": "",
-   "text": "平常安安靜靜的電視，竟然自己亮起了夢幻的藍紫色星光！螢幕像水波一樣晃了起來——",
+   "text": "正準備去冰箱拿布丁，書包口袋裡卻傳來一陣奇怪的「嗶嗶啵啵」聲，好像有人在裡面打電報。",
    "next": "n070"
   },
   "n070": {
    "type": "audio",
    "channel": "sfx",
-   "audio_id": "thud",
+   "audio_id": "tv_buzz",
    "next": "n071"
   },
   "n071": {
@@ -431,62 +438,97 @@
    "next": "n072"
   },
   "n072": {
-   "type": "fx",
-   "fx": "flash",
-   "long": false,
+   "type": "say",
+   "speaker": "小奏",
+   "text": "咦？電視機……剛剛不是沒插電嗎？",
    "next": "n073"
   },
   "n073": {
-   "type": "say",
-   "speaker": "",
-   "text": "一團白白圓圓、長著小翅膀的東西，以時速一百公里「碰」地彈了出來！正中小奏的額頭！",
+   "type": "cg",
+   "cg_id": "cg_e01_magic_tv",
    "next": "n074"
   },
   "n074": {
-   "type": "bg",
-   "bg_id": "living_room",
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "tv_buzz",
    "next": "n075"
   },
   "n075": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_day",
-   "anim": "shiver",
+   "type": "say",
+   "speaker": "",
+   "text": "平常安安靜靜的電視，竟然自己亮起了夢幻的藍紫色星光！螢幕像水波一樣晃了起來——",
    "next": "n076"
   },
   "n076": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "痛痛痛痛痛！！什麼東西撞到我？！",
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "thud",
    "next": "n077"
   },
   "n077": {
-   "type": "audio",
-   "channel": "bgm",
-   "audio_id": "overture",
-   "vol": 0.55,
+   "type": "fx",
+   "fx": "shake",
+   "long": false,
    "next": "n078"
   },
   "n078": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_panic",
-   "anim": "fly",
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
    "next": "n079"
   },
   "n079": {
    "type": "say",
-   "speaker": "嗶啵",
-   "text": "完蛋了完蛋了完蛋了！收視率要歸零了！本導播的職業生涯要完蛋了！",
+   "speaker": "",
+   "text": "一團白白圓圓、長著小翅膀的東西，以時速一百公里「碰」地彈了出來！正中小奏的額頭！",
    "next": "n080"
   },
   "n080": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "……欸？",
+   "type": "bg",
+   "bg_id": "living_room",
    "next": "n081"
   },
   "n081": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_panic",
+   "anim": "shiver",
+   "next": "n082"
+  },
+  "n082": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "痛痛痛痛痛！！什麼東西撞到我？！",
+   "next": "n083"
+  },
+  "n083": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "overture",
+   "vol": 0.55,
+   "next": "n084"
+  },
+  "n084": {
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_panic",
+   "anim": "fly",
+   "next": "n085"
+  },
+  "n085": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "完蛋了完蛋了完蛋了！收視率要歸零了！本導播的職業生涯要完蛋了！",
+   "next": "n086"
+  },
+  "n086": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "……欸？",
+   "next": "n087"
+  },
+  "n087": {
    "type": "choice",
    "prompt": "面對從電視機飛出來的奇怪生物，小奏決定——",
    "options": [
@@ -495,352 +537,359 @@
      "effects": {
       "genki": 1
      },
-     "next": "n082"
+     "next": "n088"
     },
     {
      "label": "「哇！是外星人嗎？請不要把我的布丁抓走！」",
      "effects": {
       "surprise": 1
      },
-     "next": "n087"
+     "next": "n093"
     }
    ]
   },
-  "n082": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_angry",
-   "anim": "bounce",
-   "next": "n083"
-  },
-  "n083": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "誰是大福！你看清楚，這叫流線型可愛身材！我是星光秘密頻道的王牌導播「嗶啵」！",
-   "next": "n084"
-  },
-  "n084": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "可是你頭頂還有粉紅色的蝴蝶結，看起來真的很像草莓口味的耶……",
-   "next": "n085"
-  },
-  "n085": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_panic",
-   "anim": "",
-   "next": "n086"
-  },
-  "n086": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "別、別說了！你講得我都餓了啦！現在不是吃大福的時候！",
-   "next": "n092"
-  },
-  "n087": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_angry",
-   "anim": "bounce",
-   "next": "n088"
-  },
   "n088": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "誰要搶你的布丁啊！……等等，你家冰箱有焦糖布丁嗎？不對不對！差點被你帶偏了！",
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_angry",
+   "anim": "bounce",
    "next": "n089"
   },
   "n089": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "你剛剛眼睛明明亮了一下吧！",
+   "speaker": "嗶啵",
+   "text": "誰是大福！你看清楚，這叫流線型可愛身材！我是星光秘密頻道的王牌導播「嗶啵」！",
    "next": "n090"
   },
   "n090": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_idle",
-   "anim": "",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "可是你頭頂還有粉紅色的蝴蝶結，看起來真的很像草莓口味的耶……",
    "next": "n091"
   },
   "n091": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "咳哼！我不是外星人，我是星光秘密頻道的王牌導播「嗶啵」！",
-   "next": "n092"
-  },
-  "n092": {
-   "type": "say",
-   "speaker": "",
-   "text": "嗶啵飛到書包旁邊，用短短的小手把發光卡片拉了出來，激動得整顆身體都在發抖。",
-   "next": "n093"
-  },
-  "n093": {
-   "type": "prop",
-   "prop_id": "star_card",
-   "next": "n094"
-  },
-  "n094": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_idle",
-   "anim": "bounce",
-   "next": "n095"
-  },
-  "n095": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "太好了！「星光放送卡」果然選中你了！",
-   "next": "n096"
-  },
-  "n096": {
-   "type": "prop",
-   "hide": true,
-   "next": "n097"
-  },
-  "n097": {
    "type": "char",
    "slot": "right",
    "art": "pipo_panic",
    "anim": "",
+   "next": "n092"
+  },
+  "n092": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "別、別說了！你講得我都餓了啦！現在不是吃大福的時候！",
+   "next": "n098"
+  },
+  "n093": {
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_angry",
+   "anim": "bounce",
+   "next": "n094"
+  },
+  "n094": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "誰要搶你的布丁啊！……等等，你家冰箱有焦糖布丁嗎？不對不對！差點被你帶偏了！",
+   "next": "n095"
+  },
+  "n095": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "你剛剛眼睛明明亮了一下吧！",
+   "next": "n096"
+  },
+  "n096": {
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_idle",
+   "anim": "",
+   "next": "n097"
+  },
+  "n097": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "咳哼！我不是外星人，我是星光秘密頻道的王牌導播「嗶啵」！",
    "next": "n098"
   },
   "n098": {
    "type": "say",
-   "speaker": "嗶啵",
-   "text": "聽好，離晚上六點的直播只剩三分鐘，原本要上台的新人偶像冰淇淋吃太多、肚子痛，攝影棚開天窗啦！",
+   "speaker": "",
+   "text": "嗶啵飛到書包旁邊，用短短的小手把發光卡片拉了出來，激動得整顆身體都在發抖。",
    "next": "n099"
   },
   "n099": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "等、等一下！你說的「星光秘密頻道」，難道就是同學說的那個……？！",
+   "type": "prop",
+   "prop_id": "star_card",
    "next": "n100"
   },
   "n100": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "沒錯！要是沒人上台，觀眾就會轉台，收視率掉光光，這個頻道就會消失的！",
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_idle",
+   "anim": "bounce",
    "next": "n101"
   },
   "n101": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_day",
-   "anim": "shiver",
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "太好了！「星光放送卡」果然選中你了！",
    "next": "n102"
   },
   "n102": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "蛤？！可是我只是個普通的小五學生耶！我連唸課文都會唸成「小鳥吃便當」，怎麼可能去當偶像啦！",
+   "type": "prop",
+   "hide": true,
    "next": "n103"
   },
   "n103": {
    "type": "char",
    "slot": "right",
-   "art": "pipo_idle",
+   "art": "pipo_panic",
    "anim": "",
    "next": "n104"
   },
   "n104": {
    "type": "say",
    "speaker": "嗶啵",
-   "text": "別怕別怕！卡片會選中你，代表你心裡藏著超棒的歌聲！而且我們有最新科技的「星光濾鏡」！",
+   "text": "聽好，離晚上六點的直播只剩三分鐘，原本要上台的新人偶像冰淇淋吃太多、肚子痛，攝影棚開天窗啦！",
    "next": "n105"
   },
   "n105": {
    "type": "say",
    "speaker": "小奏",
-   "text": "星光濾鏡？",
+   "text": "等、等一下！你說的「星光秘密頻道」，難道就是同學說的那個……？！",
    "next": "n106"
   },
   "n106": {
    "type": "say",
    "speaker": "嗶啵",
-   "text": "只要一登台，你的聲音跟長相都會加上一層夢幻星光保護！就算最兇的班長盯著電視看十個小時，也絕對認不出那是你！",
+   "text": "沒錯！要是沒人上台，觀眾就會轉台，收視率掉光光，這個頻道就會消失的！",
    "next": "n107"
   },
   "n107": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "真、真的假的？！連白鳥班長都認不出來？！",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_panic",
+   "anim": "shiver",
    "next": "n108"
   },
   "n108": {
    "type": "say",
-   "speaker": "嗶啵",
-   "text": "百分之兩百保證！而且你不是一直很想試試看，在大家面前大聲唱歌是什麼感覺嗎？",
+   "speaker": "小奏",
+   "text": "蛤？！可是我只是個普通的小五學生耶！我連唸課文都會唸成「小鳥吃便當」，怎麼可能去當偶像啦！",
    "next": "n109"
   },
   "n109": {
    "type": "char",
-   "slot": "left",
-   "art": "kanade_day",
+   "slot": "right",
+   "art": "pipo_idle",
    "anim": "",
    "next": "n110"
   },
   "n110": {
    "type": "say",
-   "speaker": "",
-   "text": "小奏低頭看著手裡那張溫熱發光的卡片，心裡好像有一顆小小的氣球，正撲通撲通地膨脹起來。",
+   "speaker": "嗶啵",
+   "text": "別怕別怕！卡片會選中你，代表你心裡藏著超棒的歌聲！而且我們有最新科技的「星光濾鏡」！",
    "next": "n111"
   },
   "n111": {
    "type": "say",
    "speaker": "小奏",
-   "text": "（沒人認得出來……那平常膽小又愛結巴的我，也可以勇敢試一次看看嗎？）",
+   "text": "星光濾鏡？",
    "next": "n112"
   },
   "n112": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "……只有這一次喔？如果我唱得很爛怎麼辦？",
+   "speaker": "嗶啵",
+   "text": "只要一登台，你的聲音跟長相都會加上一層夢幻星光保護！就算最兇的班長盯著電視看十個小時，也絕對認不出那是你！",
    "next": "n113"
   },
   "n113": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_idle",
-   "anim": "bounce",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "真、真的假的？！連白鳥班長都認不出來？！",
    "next": "n114"
   },
   "n114": {
    "type": "say",
    "speaker": "嗶啵",
-   "text": "有本導播在，絕對沒問題！倒數計時——三、二、一，把手放上卡片，我們進棚啦！",
+   "text": "百分之兩百保證！而且你不是一直很想試試看，在大家面前大聲唱歌是什麼感覺嗎？",
    "next": "n115"
   },
   "n115": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "transport",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_shy",
+   "anim": "",
    "next": "n116"
   },
   "n116": {
-   "type": "fx",
-   "fx": "flash",
-   "long": true,
+   "type": "say",
+   "speaker": "",
+   "text": "小奏低頭看著手裡那張溫熱發光的卡片，心裡好像有一顆小小的氣球，正撲通撲通地膨脹起來。",
    "next": "n117"
   },
   "n117": {
-   "type": "char",
-   "slot": "all",
-   "hide": true,
+   "type": "say",
+   "speaker": "小奏",
+   "text": "（沒人認得出來……那平常膽小又愛結巴的我，也可以勇敢試一次看看嗎？）",
    "next": "n118"
   },
   "n118": {
-   "type": "bg",
-   "bg_id": "stage_studio",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_brave",
+   "anim": "",
    "next": "n119"
   },
   "n119": {
-   "type": "place",
-   "text": "雲端星光攝影棚・開播倒數",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "……只有這一次喔？如果我唱得很爛怎麼辦？",
    "next": "n120"
   },
   "n120": {
    "type": "char",
-   "slot": "center",
-   "art": "kanade_day",
+   "slot": "right",
+   "art": "pipo_idle",
    "anim": "bounce",
    "next": "n121"
   },
   "n121": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "嗚哇——！這裡是哪裡？！地板在發光耶！",
+   "speaker": "嗶啵",
+   "text": "有本導播在，絕對沒問題！倒數計時——三、二、一，把手放上卡片，我們進棚啦！",
    "next": "n122"
   },
   "n122": {
-   "type": "say",
-   "speaker": "",
-   "text": "小奏還沒站穩，身上的衣服突然被一圈粉金色的星光包圍！",
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "transport",
    "next": "n123"
   },
   "n123": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "transform",
+   "type": "fx",
+   "fx": "flash",
+   "long": true,
    "next": "n124"
   },
   "n124": {
-   "type": "transform",
-   "slot": "center",
-   "art": "kanade_stage",
+   "type": "char",
+   "slot": "all",
+   "hide": true,
    "next": "n125"
   },
   "n125": {
-   "type": "say",
-   "speaker": "",
-   "text": "下一秒，她已經換上了鑲滿星辰薄紗的打歌服，頭髮綁起俏麗的雙馬尾，還夾著閃閃發亮的星星髮夾！",
+   "type": "bg",
+   "bg_id": "stage_studio",
    "next": "n126"
   },
   "n126": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "哇啊！！這、這套衣服好漂亮喔！裙子上面真的有星星在閃耶！",
+   "type": "place",
+   "text": "雲端星光攝影棚・開播倒數",
    "next": "n127"
   },
   "n127": {
    "type": "char",
    "slot": "center",
-   "hide": true,
+   "art": "kanade_day",
+   "anim": "bounce",
    "next": "n128"
   },
   "n128": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_stage",
-   "anim": "",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嗚哇——！這裡是哪裡？！地板在發光耶！",
    "next": "n129"
   },
   "n129": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_idle",
-   "anim": "fly",
+   "type": "say",
+   "speaker": "",
+   "text": "小奏還沒站穩，身上的衣服突然被一圈粉金色的星光包圍！",
    "next": "n130"
   },
   "n130": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "很適合你吧！這就是星光放送卡的魔力！好，前方那台亮紅燈的攝影機，十秒後正式直播！準備好你的「出道第一句話」了嗎？",
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "transform",
    "next": "n131"
   },
   "n131": {
-   "type": "char",
-   "slot": "left",
+   "type": "transform",
+   "slot": "center",
    "art": "kanade_stage",
-   "anim": "shiver",
    "next": "n132"
   },
   "n132": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "咦？！現在就要想嗎？！我、我腦袋一片空白啦！",
+   "speaker": "",
+   "text": "下一秒，她已經換上了鑲滿星辰薄紗的打歌服，頭髮綁起俏麗的雙馬尾，還夾著閃閃發亮的星星髮夾！",
    "next": "n133"
   },
   "n133": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "count",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哇啊！！這、這套衣服好漂亮喔！裙子上面真的有星星在閃耶！",
    "next": "n134"
   },
   "n134": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "別慌！憑直覺來就對了！小朋友最喜歡真誠的偶像！",
+   "type": "char",
+   "slot": "center",
+   "hide": true,
    "next": "n135"
   },
   "n135": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "count_go",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_stage",
+   "anim": "",
    "next": "n136"
   },
   "n136": {
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n137"
+  },
+  "n137": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "很適合你吧！這就是星光放送卡的魔力！好，前方那台亮紅燈的攝影機，十秒後正式直播！準備好你的「出道第一句話」了嗎？",
+   "next": "n138"
+  },
+  "n138": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d3",
+   "anim": "shiver",
+   "next": "n139"
+  },
+  "n139": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "咦？！現在就要想嗎？！我、我腦袋一片空白啦！",
+   "next": "n140"
+  },
+  "n140": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count",
+   "next": "n141"
+  },
+  "n141": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "別慌！憑直覺來就對了！小朋友最喜歡真誠的偶像！",
+   "next": "n142"
+  },
+  "n142": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count_go",
+   "next": "n143"
+  },
+  "n143": {
    "type": "choice",
    "prompt": "紅燈亮起，全鎮的電視機都連上線了！小奏決定——",
    "options": [
@@ -849,31 +898,31 @@
      "effects": {
       "genki": 2
      },
-     "next": "n137"
+     "next": "n144"
     },
     {
      "label": "緊張到同手同腳，乾脆跳一段超可愛的怪舞！",
      "effects": {
       "surprise": 2
      },
-     "next": "n143"
+     "next": "n150"
     }
    ]
   },
-  "n137": {
+  "n144": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_stage",
+   "art": "kanade_d1",
    "anim": "jump",
-   "next": "n138"
+   "next": "n145"
   },
-  "n138": {
+  "n145": {
    "type": "say",
    "speaker": "小奏",
    "text": "晚安——！我是今晚剛降落在星光頻道的「小奏」！雖然我超緊張，但我會用一百二十分的力氣唱歌給你們聽的！",
-   "next": "n139"
+   "next": "n146"
   },
-  "n139": {
+  "n146": {
    "type": "danmaku",
    "messages": [
     "哇！新人好可愛！",
@@ -882,47 +931,47 @@
     "小奏加油～",
     "好閃亮喔！"
    ],
-   "next": "n140"
+   "next": "n147"
   },
-  "n140": {
+  "n147": {
    "type": "say",
    "speaker": "",
    "text": "螢幕角落的愛心彈幕，瞬間刷成一片粉紅色！",
-   "next": "n141"
+   "next": "n148"
   },
-  "n141": {
+  "n148": {
    "type": "char",
    "slot": "right",
    "art": "pipo_idle",
    "anim": "bounce",
-   "next": "n142"
+   "next": "n149"
   },
-  "n142": {
+  "n149": {
    "type": "say",
    "speaker": "嗶啵",
    "text": "太棒了！開場收視率直接衝破 30%！",
-   "next": "n149"
+   "next": "n156"
   },
-  "n143": {
+  "n150": {
    "type": "char",
    "slot": "left",
    "art": "kanade_stage",
    "anim": "spin",
-   "next": "n144"
+   "next": "n151"
   },
-  "n144": {
+  "n151": {
    "type": "say",
    "speaker": "",
    "text": "小奏左腳差點絆倒右腳，乾脆順勢左右擺手，像企鵝一樣轉了個大圈，最後「咚」地比出一個大大的 YA！",
-   "next": "n145"
+   "next": "n152"
   },
-  "n145": {
+  "n152": {
    "type": "say",
    "speaker": "小奏",
    "text": "嘿嘿……剛剛那個是「星光企鵝開場舞」！大家好，我是新人小奏！請多多指教！",
-   "next": "n146"
+   "next": "n153"
   },
-  "n146": {
+  "n153": {
    "type": "danmaku",
    "messages": [
     "哈哈哈企鵝舞好萌！",
@@ -931,484 +980,484 @@
     "再跳一次～",
     "笑到肚子痛！"
    ],
-   "next": "n147"
+   "next": "n154"
   },
-  "n147": {
+  "n154": {
    "type": "char",
    "slot": "right",
    "art": "pipo_idle",
    "anim": "bounce",
-   "next": "n148"
-  },
-  "n148": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "哇賽！這招化險為夷太神了！收視率瞬間飆升！",
-   "next": "n149"
-  },
-  "n149": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "就是這股氣勢！音樂要下囉！跟著節奏滑動卡片，舞台的聚光燈就會照亮你！我們上吧——！",
-   "next": "n150"
-  },
-  "n150": {
-   "type": "live",
-   "song_id": "song_01",
-   "stage_id": "stage_studio",
-   "difficulty": "EASY",
-   "next": "n151"
-  },
-  "n151": {
-   "type": "char",
-   "slot": "all",
-   "hide": true,
-   "next": "n152"
-  },
-  "n152": {
-   "type": "audio",
-   "channel": "bgm",
-   "audio_id": "backstage",
-   "vol": 1.0,
-   "next": "n153"
-  },
-  "n153": {
-   "type": "bg",
-   "bg_id": "rehearsal_room",
-   "next": "n154"
-  },
-  "n154": {
-   "type": "place",
-   "text": "攝影棚後台",
    "next": "n155"
   },
   "n155": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_stage",
-   "anim": "shiver",
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "哇賽！這招化險為夷太神了！收視率瞬間飆升！",
    "next": "n156"
   },
   "n156": {
    "type": "say",
-   "speaker": "",
-   "text": "直播紅燈一熄滅，小奏整個人「噗通」坐倒在軟綿綿的星星沙發上，心臟還在咚咚狂跳。",
+   "speaker": "嗶啵",
+   "text": "就是這股氣勢！音樂要下囉！跟著節奏滑動卡片，舞台的聚光燈就會照亮你！我們上吧——！",
    "next": "n157"
   },
   "n157": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "呼……呼……結束了嗎？我、我真的唱完整首歌了嗎？",
+   "type": "live",
+   "song_id": "song_01",
+   "stage_id": "stage_studio",
+   "difficulty": "EASY",
    "next": "n158"
   },
   "n158": {
    "type": "char",
-   "slot": "right",
-   "art": "pipo_idle",
-   "anim": "fly",
+   "slot": "all",
+   "hide": true,
    "next": "n159"
   },
   "n159": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "何止唱完！你看這個數字——首播收視率 {rating}%！大家都在問「那個星空雙馬尾新人是誰，明天還會出場嗎」！",
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "backstage",
+   "vol": 1.0,
    "next": "n160"
   },
   "n160": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_stage",
-   "anim": "jump",
+   "type": "bg",
+   "bg_id": "backstage",
    "next": "n161"
   },
   "n161": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "真的嗎？！太好了……剛才唱歌的時候，我完全沒有結巴耶！看到愛心飛起來，心裡暖暖的、超級開心！",
+   "type": "place",
+   "text": "攝影棚後台",
    "next": "n162"
   },
   "n162": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_stage",
+   "anim": "shiver",
+   "next": "n163"
+  },
+  "n163": {
+   "type": "say",
+   "speaker": "",
+   "text": "直播紅燈一熄滅，小奏整個人「噗通」坐倒在軟綿綿的星星沙發上，心臟還在咚咚狂跳。",
+   "next": "n164"
+  },
+  "n164": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "呼……呼……結束了嗎？我、我真的唱完整首歌了嗎？",
+   "next": "n165"
+  },
+  "n165": {
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n166"
+  },
+  "n166": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "何止唱完！你看這個數字——首播收視率 {rating}%！大家都在問「那個星空雙馬尾新人是誰，明天還會出場嗎」！",
+   "next": "n167"
+  },
+  "n167": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d5",
+   "anim": "jump",
+   "next": "n168"
+  },
+  "n168": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "真的嗎？！太好了……剛才唱歌的時候，我完全沒有結巴耶！看到愛心飛起來，心裡暖暖的、超級開心！",
+   "next": "n169"
+  },
+  "n169": {
    "type": "card",
    "cards": [
     "card_kanade_00",
     "card_kanade_01"
    ],
-   "next": "n163"
-  },
-  "n163": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "為了感謝你救場，這張記錄了你初次舞台的星光卡就歸你了！不過呢……",
-   "next": "n164"
-  },
-  "n164": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_angry",
-   "anim": "bounce",
-   "next": "n165"
-  },
-  "n165": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "有一個超級重要的約定！絕對不能跟現實世界的人說出自己的真實身分。秘密一破功，星光濾鏡就會減弱，頻道也會失去能量。",
-   "next": "n166"
-  },
-  "n166": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "原來如此……所以我明天去學校，還是要裝作什麼事都沒發生過囉？",
-   "next": "n167"
-  },
-  "n167": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_idle",
-   "anim": "",
-   "next": "n168"
-  },
-  "n168": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "沒錯！白天是普通小學生，放學後就是閃亮亮的秘密偶像！怎麼樣，要不要正式跟本導播簽約，明天再來開播？",
-   "next": "n169"
-  },
-  "n169": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_stage",
-   "anim": "jump",
    "next": "n170"
   },
   "n170": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "嗯！一言為定！明天放學見，嗶啵！",
+   "speaker": "嗶啵",
+   "text": "為了感謝你救場，這張記錄了你初次舞台的星光卡就歸你了！不過呢……",
    "next": "n171"
   },
   "n171": {
-   "type": "branch",
-   "rule": "backstage_check",
-   "min_rating": 85.0,
-   "need": "",
-   "true_next": "n172",
-   "false_next": "n189"
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_angry",
+   "anim": "bounce",
+   "next": "n172"
   },
   "n172": {
-   "type": "label",
-   "name": "secret",
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "有一個超級重要的約定！絕對不能跟現實世界的人說出自己的真實身分。秘密一破功，星光濾鏡就會減弱，頻道也會失去能量。",
    "next": "n173"
   },
   "n173": {
-   "type": "secret",
-   "text": "嗶啵的秘密零食櫃",
+   "type": "say",
+   "speaker": "小奏",
+   "text": "原來如此……所以我明天去學校，還是要裝作什麼事都沒發生過囉？",
    "next": "n174"
   },
   "n174": {
    "type": "char",
-   "slot": "left",
-   "art": "kanade_stage",
+   "slot": "right",
+   "art": "pipo_idle",
    "anim": "",
    "next": "n175"
   },
   "n175": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_idle",
-   "anim": "fly",
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "沒錯！白天是普通小學生，放學後就是閃亮亮的秘密偶像！怎麼樣，要不要正式跟本導播簽約，明天再來開播？",
    "next": "n176"
   },
   "n176": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "對了嗶啵，你說你最愛吃草莓大福，後台真的有零食嗎？",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d4",
+   "anim": "bounce",
    "next": "n177"
   },
   "n177": {
    "type": "say",
-   "speaker": "嗶啵",
-   "text": "嘿嘿，既然收視率這麼高，本導播大方請客！看好了，我的秘密道具——「星光大福製造機」！",
+   "speaker": "小奏",
+   "text": "嗯！一言為定！明天放學見，嗶啵！",
    "next": "n178"
   },
   "n178": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "machine",
-   "next": "n179"
+   "type": "branch",
+   "rule": "backstage_check",
+   "min_rating": 85.0,
+   "need": "",
+   "true_next": "n179",
+   "false_next": "n196"
   },
   "n179": {
-   "type": "fx",
-   "fx": "shake",
-   "long": false,
+   "type": "label",
+   "name": "secret",
    "next": "n180"
   },
   "n180": {
-   "type": "prop",
-   "prop_id": "daifuku",
+   "type": "secret",
+   "text": "嗶啵的秘密零食櫃",
    "next": "n181"
   },
   "n181": {
-   "type": "say",
-   "speaker": "",
-   "text": "喀啦喀啦——碰！滾出一顆比小奏的頭還要大的超巨型大福！",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_stage",
+   "anim": "",
    "next": "n182"
   },
   "n182": {
    "type": "char",
-   "slot": "left",
-   "art": "kanade_stage",
-   "anim": "bounce",
+   "slot": "right",
+   "art": "pipo_idle",
+   "anim": "fly",
    "next": "n183"
   },
   "n183": {
    "type": "say",
    "speaker": "小奏",
-   "text": "哇啊！這太大顆了吧！吃不完啦！",
+   "text": "對了嗶啵，你說你最愛吃草莓大福，後台真的有零食嗎？",
    "next": "n184"
   },
   "n184": {
-   "type": "prop",
-   "hide": true,
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "嘿嘿，既然收視率這麼高，本導播大方請客！看好了，我的秘密道具——「星光大福製造機」！",
    "next": "n185"
   },
   "n185": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_daifuku",
-   "anim": "bounce",
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "machine",
    "next": "n186"
   },
   "n186": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "沒關係，吃不完剛好可以當你下次練舞的彈跳床喔！",
+   "type": "fx",
+   "fx": "shake",
+   "long": false,
    "next": "n187"
   },
   "n187": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_panic",
-   "anim": "shiver",
+   "type": "prop",
+   "prop_id": "daifuku",
    "next": "n188"
   },
   "n188": {
    "type": "say",
-   "speaker": "嗶啵",
-   "text": "……欸等等，別真的踩上去，那是我晚餐啊！",
+   "speaker": "",
+   "text": "喀啦喀啦——碰！滾出一顆比小奏的頭還要大的超巨型大福！",
    "next": "n189"
   },
   "n189": {
-   "type": "label",
-   "name": "after",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_stage",
+   "anim": "bounce",
    "next": "n190"
   },
   "n190": {
-   "type": "char",
-   "slot": "all",
-   "hide": true,
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哇啊！這太大顆了吧！吃不完啦！",
    "next": "n191"
   },
   "n191": {
-   "type": "audio",
-   "channel": "bgm",
-   "audio_id": "",
-   "vol": 1.0,
+   "type": "prop",
+   "hide": true,
    "next": "n192"
   },
   "n192": {
-   "type": "bg",
-   "bg_id": "stage_rose",
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_daifuku",
+   "anim": "bounce",
    "next": "n193"
   },
   "n193": {
-   "type": "place",
-   "text": "豪華頂樓排練室",
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "沒關係，吃不完剛好可以當你下次練舞的彈跳床喔！",
    "next": "n194"
   },
   "n194": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "remote",
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_panic",
+   "anim": "shiver",
    "next": "n195"
   },
   "n195": {
    "type": "say",
-   "speaker": "",
-   "text": "牆上的螢幕裡，小奏正笑著比出結束手勢。一隻戴著黑色手套的手按下遙控器，「喀」地暫停了畫面。",
+   "speaker": "嗶啵",
+   "text": "……欸等等，別真的踩上去，那是我晚餐啊！",
    "next": "n196"
   },
   "n196": {
-   "type": "audio",
-   "channel": "bgm",
-   "audio_id": "crown",
-   "vol": 0.8,
+   "type": "label",
+   "name": "after",
    "next": "n197"
   },
   "n197": {
    "type": "char",
-   "slot": "center",
-   "art": "lilith_idle",
-   "anim": "",
+   "slot": "all",
+   "hide": true,
    "next": "n198"
   },
   "n198": {
-   "type": "say",
-   "speaker": "？？？",
-   "text": "哼……真是胡鬧。連基本走位都搖搖晃晃的新人，竟然也敢站上星光頻道的黃金時段？",
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "",
+   "vol": 1.0,
    "next": "n199"
   },
   "n199": {
-   "type": "char",
-   "slot": "left",
-   "art": "mieru_idle",
-   "anim": "bounce",
+   "type": "bg",
+   "bg_id": "stage_rose",
    "next": "n200"
   },
   "n200": {
-   "type": "say",
-   "speaker": "蜜兒",
-   "text": "別這麼嚴格嘛，莉莉絲～人家明明就蠻可愛的啊，緊張成那樣還能唱完，害我都忍不住笑出來了耶。",
+   "type": "place",
+   "text": "豪華頂樓排練室",
    "next": "n201"
   },
   "n201": {
-   "type": "char",
-   "slot": "right",
-   "art": "nagi_idle",
-   "anim": "",
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "remote",
    "next": "n202"
   },
   "n202": {
    "type": "say",
-   "speaker": "小凪",
-   "text": "節奏感不差。但基本功，零分。",
+   "speaker": "",
+   "text": "牆上的螢幕裡，小奏正笑著比出結束手勢。一隻戴著黑色手套的手按下遙控器，「喀」地暫停了畫面。",
    "next": "n203"
   },
   "n203": {
-   "type": "char",
-   "slot": "right",
-   "hide": true,
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "crown",
+   "vol": 0.8,
    "next": "n204"
   },
   "n204": {
    "type": "char",
-   "slot": "right",
-   "art": "spade_smug",
-   "anim": "fly",
+   "slot": "center",
+   "art": "lilith_idle",
+   "anim": "",
    "next": "n205"
   },
   "n205": {
    "type": "say",
-   "speaker": "黑桃",
-   "text": "喵哼，看來嗶啵那個笨蛋大福已經急到隨便在路上抓人湊數了。這種業餘角色，根本沒資格跟我們「皇冠薔薇」待在同一個頻道裡喵。",
+   "speaker": "？？？",
+   "text": "哼……真是胡鬧。連基本走位都搖搖晃晃的新人，竟然也敢站上星光頻道的黃金時段？",
    "next": "n206"
   },
   "n206": {
    "type": "char",
-   "slot": "center",
-   "art": "lilith_idle",
-   "anim": "",
+   "slot": "left",
+   "art": "mieru_idle",
+   "anim": "bounce",
    "next": "n207"
   },
   "n207": {
    "type": "say",
-   "speaker": "",
-   "text": "莉莉絲緋紅色的眼眸盯著暫停畫面裡的小奏，嘴角微微揚起。",
+   "speaker": "蜜兒",
+   "text": "別這麼嚴格嘛，莉莉絲～人家明明就蠻可愛的啊，緊張成那樣還能唱完，害我都忍不住笑出來了耶。",
    "next": "n208"
   },
   "n208": {
-   "type": "say",
-   "speaker": "莉莉絲",
-   "text": "既然她這麼喜歡出風頭，那就讓她見識一下——什麼才叫做「真正的頂級舞台」。",
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_idle",
+   "anim": "",
    "next": "n209"
   },
   "n209": {
    "type": "say",
-   "speaker": "莉莉絲",
-   "text": "我們走吧，蜜兒、小凪。下一次直播，該輪到皇冠薔薇登場了。",
+   "speaker": "小凪",
+   "text": "節奏感不差。但基本功，零分。",
    "next": "n210"
   },
   "n210": {
    "type": "char",
-   "slot": "all",
+   "slot": "right",
    "hide": true,
    "next": "n211"
   },
   "n211": {
-   "type": "audio",
-   "channel": "bgm",
-   "audio_id": "school",
-   "vol": 1.0,
+   "type": "char",
+   "slot": "right",
+   "art": "spade_smug",
+   "anim": "fly",
    "next": "n212"
   },
   "n212": {
-   "type": "bg",
-   "bg_id": "hallway",
+   "type": "say",
+   "speaker": "黑桃",
+   "text": "喵哼，看來嗶啵那個笨蛋大福已經急到隨便在路上抓人湊數了。這種業餘角色，根本沒資格跟我們「皇冠薔薇」待在同一個頻道裡喵。",
    "next": "n213"
   },
   "n213": {
-   "type": "place",
-   "text": "下集預告",
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_idle",
+   "anim": "",
    "next": "n214"
   },
   "n214": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_day",
-   "anim": "bounce",
+   "type": "say",
+   "speaker": "",
+   "text": "莉莉絲緋紅色的眼眸盯著暫停畫面裡的小奏，嘴角微微揚起。",
    "next": "n215"
   },
   "n215": {
    "type": "say",
-   "speaker": "小奏",
-   "text": "呼～總算順利出道了！只要在學校保守秘密，就絕對萬無一失！",
+   "speaker": "莉莉絲",
+   "text": "既然她這麼喜歡出風頭，那就讓她見識一下——什麼才叫做「真正的頂級舞台」。",
    "next": "n216"
   },
   "n216": {
-   "type": "char",
-   "slot": "right",
-   "art": "pipo_panic",
-   "anim": "fly",
+   "type": "say",
+   "speaker": "莉莉絲",
+   "text": "我們走吧，蜜兒、小凪。下一次直播，該輪到皇冠薔薇登場了。",
    "next": "n217"
   },
   "n217": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "等等小奏！你剛才在教室走廊，是不是一邊跳一邊哼了自己的主打歌？！",
+   "type": "char",
+   "slot": "all",
+   "hide": true,
    "next": "n218"
   },
   "n218": {
    "type": "audio",
-   "channel": "sfx",
-   "audio_id": "freeze",
+   "channel": "bgm",
+   "audio_id": "school",
+   "vol": 1.0,
    "next": "n219"
   },
   "n219": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_day",
-   "anim": "shiver",
+   "type": "bg",
+   "bg_id": "hallway",
    "next": "n220"
   },
   "n220": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "哇啊啊啊！白鳥班長正往我這邊走過來啦！救命啊嗶啵——！",
+   "type": "place",
+   "text": "下集預告",
    "next": "n221"
   },
   "n221": {
    "type": "char",
-   "slot": "right",
-   "art": "pipo_idle",
+   "slot": "left",
+   "art": "kanade_day",
    "anim": "bounce",
    "next": "n222"
   },
   "n222": {
    "type": "say",
-   "speaker": "嗶啵",
-   "text": "下集第 2 集——《糟糕！我在走廊哼了主打歌！》，還有超可愛的雙胞胎前輩「糖果雙子」要登場囉！準時收看，不見不散！",
+   "speaker": "小奏",
+   "text": "呼～總算順利出道了！只要在學校保守秘密，就絕對萬無一失！",
    "next": "n223"
   },
   "n223": {
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_panic",
+   "anim": "fly",
+   "next": "n224"
+  },
+  "n224": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "等等小奏！你剛才在教室走廊，是不是一邊跳一邊哼了自己的主打歌？！",
+   "next": "n225"
+  },
+  "n225": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "freeze",
+   "next": "n226"
+  },
+  "n226": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_panic",
+   "anim": "shiver",
+   "next": "n227"
+  },
+  "n227": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哇啊啊啊！白鳥班長正往我這邊走過來啦！救命啊嗶啵——！",
+   "next": "n228"
+  },
+  "n228": {
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_idle",
+   "anim": "bounce",
+   "next": "n229"
+  },
+  "n229": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "下集第 2 集——《糟糕！我在走廊哼了主打歌！》，還有超可愛的雙胞胎前輩「糖果雙子」要登場囉！準時收看，不見不散！",
+   "next": "n230"
+  },
+  "n230": {
    "type": "end"
   }
  }

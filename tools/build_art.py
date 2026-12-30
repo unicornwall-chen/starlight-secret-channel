@@ -8,8 +8,6 @@ FONT=sys.argv[3]
 def save(im,p,q=90): im.save(f'{OUT}/{p}.webp',quality=q,method=6)
 BG=dict(living_room='7268183616ab04152',hallway='aa24d1bd2a7dd28613',street_sunset='bf68598de71583512',rehearsal_room='bf68598de715835112',backstage_corridor='57e6f9d7d15a06900',cafe_waffle='7268183616ab04153',stage_studio='fe4b4e95535103c7bb',stage_rose='7268183616ab0415ee',stage_candy='aa24d1bd2a7dd286dd',stage_forest='bf68598de7158351dd',stage_shrine='e748ed8f01f0bbf3cc')
 for k,h in BG.items(): save(P(h).convert('RGB'),'bg/'+k,86)
-# 教室圖補上之前：學校走廊調成夕陽色暫代
-h=P(BG['hallway']).convert('RGB');a=np.asarray(h,np.float32)/255;a=a*np.array([1.06,.86,.68]);g=np.linspace(1.08,.86,a.shape[0])[:,None,None];a=np.clip(a*g+np.array([.06,.02,.03]),0,1);save(Image.fromarray((a*255).astype(np.uint8)),'bg/classroom',86)
 for k,h in dict(cg_e01_magic_tv='bf68598de71583511',cg_e05_strawberry='57e6f9d7d15a0690',cg_e06_blackout='6e0daf14dc94cf79',cg_e09_reveal='5c2741d6e9bed30c',cg_e10_twin='fe4b4e95535103c7',cg_e10_heritage='048e3fc5807ed0f4',cg_e10_invite='6a277fadd2d086d3').items(): save(P(h).convert('RGB'),'cg/'+k,88)
 def fit(im,h):
     bb=im.getchannel('A').point(lambda v:255 if v>16 else 0).getbbox();im=im.crop(bb);return im.resize((round(im.width*h/im.height),h),Image.LANCZOS) if im.height>h else im
@@ -41,7 +39,7 @@ cuts=[0,int(w*.30),int(w*.42),int(w*.58),int(w*.70),w];ex=W-w;seg=[f.crop((cuts[
 ws=[s.width for s in seg];ws[1]+=ex//2;ws[3]+=ex-ex//2;o=Image.new('RGBA',(W,h));x=0
 for s,v in zip(seg,ws): o.paste(s.resize((v,h),Image.LANCZOS),(x,0));x+=v
 save(o,'ui/dialog',94)
-for n,hh in dict(menu='e748ed8f01f0bbf37',free='aa24d1bd2a7dd286',gacha='7268183616ab0415').items(): save(P(hh).convert('RGB'),'ui/'+n,90)
+for n,hh in dict(menu='e748ed8f01f0bbf37',free='aa24d1bd2a7dd286').items(): save(P(hh).convert('RGB'),'ui/'+n,90)
 # 標題字
 def logo(t,sz,grad,name,sub=None):
     F=ImageFont.truetype(FONT,sz);W=sz*len(t)+120;H=int(sz*1.7);m=Image.new('L',(W,H));ImageDraw.Draw(m).text((W//2,H//2),t,font=F,fill=255,anchor='mm')

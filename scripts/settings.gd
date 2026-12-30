@@ -28,7 +28,7 @@ func _ready() -> void:
 	p.add_child(UI.at(UI.label("音符比音樂早到就往左調，晚到就往右調（用藍牙耳機時常需要）", 22, Color("8d7aa8")), 40, 356, 720, 40))
 	p.add_child(UI.at(UI.button("清除全部進度", _reset, Color("b9a0c8"), 25), 420, 420, 260, 66))
 	p.add_child(UI.at(UI.button("全螢幕開／關", _full, Color("5b8def"), 25), 120, 420, 260, 66))
-	p.add_child(UI.at(UI.label("WALLDY STUDIO　v0.3", 21, Color("a594bd")), 0, 516, 800, 40))
+	p.add_child(UI.at(UI.label("WALLDY STUDIO　v0.4", 21, Color("a594bd")), 0, 516, 800, 40))
 
 func _row(p: Control, y: float, t: String, a: float, b: float, v: float, cb: Callable) -> void:
 	p.add_child(UI.at(UI.label(t, 30), 40, y, 170, 60))

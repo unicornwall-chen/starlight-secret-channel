@@ -19,6 +19,8 @@ void vertex() {
 	VERTEX.y += sin(beat * PI * 2.0 - 1.3) * box.y * 0.016 * e * energy;
 	VERTEX.x += sin(beat * PI - 1.1) * box.x * 0.04 * e * smoothstep(0.15, 0.6, h) * energy;
 }"
+const SETS := {"kanade": ["kanade_d1", "kanade_d2", "kanade_d3", "kanade_d4", "kanade_d5", "kanade_d6", "kanade_d7", "kanade_d8"], "rion": ["rion_d1", "rion_d2", "rion_d3", "rion_d4"],
+	"moe": ["moe_idle", "moe_wave", "moe_jump"], "mei": ["mei_idle", "mei_idea", "mei_jump"], "lilith": ["lilith_idle"], "mieru": ["mieru_idle", "mieru_sing", "mieru_jump"], "nagi": ["nagi_idle", "nagi_sing", "nagi_jump"]}
 const NX := 16
 const NY := 26
 
@@ -28,6 +30,9 @@ var busy := false                # 副歌：換姿勢快一倍
 var tint := Color.WHITE
 var _poses: Array = []           # [{tex, mesh}]
 var _seq: Array = []             # [[第幾張, 要不要左右翻]]
+var _hot: Array = []             # 副歌用的順序
+var _cur: Dictionary = {}
+static var _info: Dictionary = {}
 var _m: MeshInstance2D
 var _mat: ShaderMaterial
 var _step := -1
@@ -44,21 +49,34 @@ func setup(arts: Array) -> void:
 		_m.material = _mat
 		add_child(_m)
 	_poses.clear()
+	_hot = []
+	if _info.is_empty():
+		_info = StoryManager.json("res://data/dance.json")
 	for a in arts:
 		var t: Texture2D = load("res://assets/chars/%s.webp" % a)
-		_poses.append({"tex": t, "ratio": float(t.get_width()) / t.get_height()})
+		var q: Array = _info.get(a, [1.0, 0.0, 0.0])     # [身高比例, 離地, 身體中心偏移]
+		_poses.append({"tex": t, "ratio": float(t.get_width()) / t.get_height(), "h": q[0], "lift": q[1], "cx": q[2]})
 	match arts.size():
 		1: _seq = [[0, 0], [0, 1]]
 		2: _seq = [[0, 0], [1, 0], [0, 1], [1, 1]]
 		3: _seq = [[0, 0], [1, 0], [2, 0], [1, 1], [0, 1], [1, 0], [2, 1], [1, 1]]
+		4:
+			_seq = [[0, 0], [1, 0], [0, 1], [3, 0], [1, 1], [3, 1]]
+			_hot = [[2, 0], [1, 0], [2, 1], [0, 0], [1, 1], [3, 0]]
+		8:
+			_seq = [[0, 0], [1, 0], [3, 0], [6, 0], [2, 0], [1, 1], [3, 1], [0, 1]]
+			_hot = [[4, 0], [6, 0], [0, 0], [5, 0], [4, 1], [7, 0], [2, 0], [3, 0]]
 		_:
 			_seq = []
 			for i in arts.size(): _seq.append([i, 0])
+	if _hot.is_empty():
+		_hot = _seq
 	_step = -1
-	_pick(0)
+	_pick(_seq[0])
 
-func _pick(i: int) -> void:
-	var p: Dictionary = _poses[_seq[i % _seq.size()][0]]
+func _pick(q: Array) -> void:
+	var p: Dictionary = _poses[q[0]]
+	_cur = p
 	if not p.has("mesh"):
 		p.mesh = _grid(p.ratio)
 	_m.mesh = p.mesh
@@ -92,19 +110,21 @@ func dance(b: float, d: float) -> void:
 		return
 	var every := 1.0 if busy and _poses.size() > 1 else 2.0
 	var i := int(floorf(b / every))
+	var sq := _hot if busy else _seq
+	var now: Array = sq[posmod(i, sq.size())]
 	_since += d
 	if i != _step:
 		_step = i
 		_since = 0.0
-		_pick(posmod(i, _seq.size()))
+		_pick(now)
 	var turn := clampf(_since / 0.17, 0.0, 1.0)            # 換姿勢時像轉身一樣縮一下
 	var sx := lerpf(0.55, 1.0, 1.0 - pow(1.0 - turn, 3.0))
 	var hop := sin(clampf(_since / 0.24, 0.0, 1.0) * PI) * 26.0 * energy
-	var mir := -1.0 if _seq[posmod(i, _seq.size())][1] else 1.0
+	var mir := -1.0 if now[1] else 1.0
 	_mat.set_shader_parameter("beat", b * mir)
 	_mat.set_shader_parameter("energy", energy)
-	var k := tall / 1000.0
+	var k: float = tall / 1000.0 * _cur.h
 	_m.scale = Vector2(k * sx * mir, k * (1.0 + (1.0 - sx) * 0.12))
-	_m.position.y = -hop * tall / 400.0
+	_m.position = Vector2(-_cur.cx * _cur.ratio * 1000.0 * k * sx * mir, -(hop / 400.0 + _cur.lift) * tall)
 	_m.rotation = sin(b * PI) * 0.03 * energy
 	_m.self_modulate = tint
