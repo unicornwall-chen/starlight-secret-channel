@@ -1,0 +1,183 @@
+# 第 4 集　我們才不合拍！雙人特輯
+@id e04
+@name 我們才不合拍！雙人特輯
+@bgm theme 0.8
+@title 4
+@bgm funk
+
+# ── 場景一：彩排室 ──
+@bg rehearsal_room
+@place 雲端星光攝影棚・彩排室・下午 5:15
+@char left kanade_d3
+@char right rion_d2
+@sfx bump
+@shake
+> 咚！哎呀！
+@char right rion_d1 shiver
+里歐：停！再重來一次！
+@char left kanade_e1 shiver
+小奏：對、對不起啦里歐！我剛剛明明想往左邊跳，結果右腳自己不聽話往右邊滑過去了啦！
+> 這已經是短短十分鐘內，小奏第五次踩到里歐帥氣的短靴了。
+@char right rion_d4 bounce
+里歐：妳聽好，這段 Funk 節奏是「一、二、滑步、停」，不是「一、二、衝撞隊友、一起滾下舞台」！
+里歐：如果今晚直播變成保齡球大賽，皇冠薔薇那群人會笑掉大牙的。
+@char left kanade_e1
+小奏：嗚……可是里歐你轉身的速度快得像龍捲風一樣耶！我根本跟不上嘛！
+@char right rion_idle
+里歐：那是基本功！如果我為了等妳把節奏放慢，整首歌的酷炫感就全沒了！
+@char left kanade_e3 bounce
+小奏：哼！那你幹嘛要答應嗶啵跟我組雙人隊啊！反正我就是走路會絆倒電線的大笨蛋嘛！
+@char right rion_d1 shiver
+里歐：誰、誰說妳是大笨蛋了！我只是……只是不想輸給莉莉絲，而且妳副歌的爆發力確實……
+@char right rion_d4
+里歐：……算了！總之再練一次！
+@char center pipo_panic fly
+嗶啵：完蛋了完蛋了！這兩個人分開唱都超強，怎麼一湊在一起，就像貓跟狗搶魚乾一樣吵個不停啦！
+@char center
+@bgm
+@sfx curtain
+@flash
+> 就在氣氛僵到連空氣都快結冰時，排練室的大門「唰」一聲被推開！
+@bgm candy
+@hideall
+@char left moe_jump jump
+@char right mei_idle bounce
+小萌：登登登登——！聽說這裡有兩隻正在吵架的小貓咪，需要「糖果雙子」的愛心特調嗎？
+@char right mei_idea
+小芽：姊姊，他們明明看起來比較像一隻激動的倉鼠，跟一隻炸毛的刺蝟。
+@char left moe_wave bounce
+小萌：里歐太像精準的電子鐘，小奏太像愛亂跳的跳跳糖——兩個人各跳各的，當然會撞在一起呀！
+@char right mei_idle
+小芽：不用重編喔！只要學會只有雙人組才能發動的獨創大絕招——「雙卡共鳴」就可以了。
+> 小芽舉起薄荷綠卡片，小萌舉起草莓粉卡片，兩人把卡片在空中輕輕一碰——
+@prop star_card
+@sfx resonance
+@flash
+> 叮！清脆如風鈴般的和聲響起，兩張卡片周圍同時炸開一圈閃耀的彩虹音符！
+@prop
+@char left moe_idle bounce
+小萌：當兩位偶像在節拍的瞬間，把卡片滑到中間碰在一起，舞台的星光就會把兩個人不同的曲風融合起來！
+小萌：不只收視率會大加分，連音樂都會多出專屬的華麗和聲喔！
+@char right mei_idea bounce
+小芽：重點不在於「誰去配合誰」，而是「在交會的那一拍，相信對方會接住妳」。
+小芽：不如趁直播前來一場熱身友誼賽，同時把今晚的隊名跟開場手勢決定好吧！
+@hideall
+@char left kanade_stage
+@char right rion_idle
+@char center pipo_idle fly
+? 嗶啵飛過來：「小奏，妳來幫妳跟里歐決定隊名吧！」
+- genki+2 | 「就叫『星光閃電』！又閃亮又像里歐一樣帥！」
+  @flag team 星光閃電
+  @char right rion_d4 bounce
+  里歐：「星光閃電」……哼，聽起來還不賴嘛。有種一口氣衝破雲層的感覺。
+  @char left kanade_d1 jump
+  小奏：耶！那開場手勢就是我們一起比出閃電加星星！
+- sync+2 | 「就叫『雙星合拍』！代表我們要抓準同一個節拍！」
+  @flag team 雙星合拍
+  @char right rion_d1
+  里歐：「雙星合拍」嗎……現在明明還很不合拍，妳倒是很敢取名字。
+  @char left kanade_d2 bounce
+  小奏：那叫先取好名字，等一下就會真的變合拍了嘛！
+?end
+
+# ── 場景二：特訓 ──
+@char center
+@bgm funk
+@place 彩排室・下午 5:35
+@char left kanade_d6
+@char right rion_d2
+> 輪到兩人上場測試。到了中段加速轉彎，小奏腳尖一滑——
+@sfx bump
+@shake
+@char left kanade_e1 shiver
+小奏：哇啊！又要撞到了！對不起里歐，你快躲開——！
+> 但這一次，里歐沒有閃開。他突然放慢半拍，單手穩穩托住小奏的肩膀——
+@char right rion_d3 spin
+@char left kanade_d6 spin
+@sfx transform
+> 她的失誤，順勢變成了一個華麗的雙人旋轉！
+@char left kanade_e2 bounce
+小奏：咦？！里歐？！
+@char right rion_idle
+里歐：別老是只看著自己的腳尖。妳太怕拖我後腿，動作才會僵硬。
+里歐：放輕鬆，妳就照妳最開心的節奏跳——走偏了的話，我會把妳拉回來的。
+@char left kanade_e4
+? 感受到里歐的體貼後，小奏決定怎麼回應這個雙人旋轉？
+- genki+2 | 反拉住里歐的手：「那換我帶你跳一次星光大跳躍！」
+  @char left kanade_d5 jump
+  @char right rion_d3 jump
+  里歐：喂！等一下，我這個酷炫人設不跳那種超元氣的跳躍——嗚哇！還挺好玩的嘛！
+- sync+2 | 對他眨眼：「謝啦搭檔！下一拍我們絕對一次成功！」
+  @char left kanade_d3 bounce
+  @char right rion_d1 shiver
+  里歐：……誰准妳突然叫我搭檔的。不過，算妳過關了。準備好下一拍！
+?end
+@char center pipo_idle fly
+@sfx count
+嗶啵：五、四、三、二、一！晚上六點整！「星光雙人特輯・友誼對決篇」正式開播啦——！
+@sfx count_go
+@live song_04 stage_studio NORMAL
+
+# ── 場景三：後台 ──
+@hideall
+@bgm backstage
+@bg backstage
+@place 攝影棚後台
+@char left kanade_d4
+@char right rion_idle
+@char center pipo_idle fly
+嗶啵：太、太神啦！！「{team}」的收視率衝上 {rating}%！！觀眾都在喊你們的隊名！
+@danmaku {team}！！|兩個人好合拍！|那個旋轉太帥了吧！|共鳴的聲音好好聽～|搭檔最棒！
+@char center
+@char center moe_jump jump
+小萌：耶——！恭喜你們正式學會「雙卡共鳴」！
+@char center
+@char left kanade_e4 bounce
+小奏：呼啊……好開心喔！剛才卡片碰在一起的時候，真的感覺好像聽得見里歐心裡的節拍一樣！
+@card card_duet_01
+@char right rion_d1
+里歐：……算妳表現及格吧。至少在正式直播的時候，一次都沒踩到我的靴子。
+@char left kanade_d2 bounce
+小奏：嘿嘿，因為我知道就算我滑倒，里歐也一定會接住我嘛！
+@char right rion_d1 shiver
+里歐：咳、咳哼！時間不早了，我還得回去寫新歌的譜子！下一次彩排別遲到了！
+@hide right
+@char right mei_idle
+小芽：真是默契越來越好的一對搭檔呢。如果他們哪天知道彼此其實是……呵呵，我什麼都沒說喔。
+@char center moe_wave bounce
+小萌：小奏，聽說明天週末，鎮上新開的草莓鬆餅店大排長龍，妳也有要去嗎？
+@char left kanade_d1 jump
+小奏：有耶！我明天約了我們班長一起去吃草莓鬆餅！
+@check 90 secret after resonance
+
+# ── 隱藏花絮 ──
+@label secret
+@secret 糖果雙子的秘密情報
+@hideall
+@char left kanade_stage
+@char center moe_wave bounce
+小萌：小奏，偷偷告訴妳一個好康情報！聽說這禮拜的直播，那個傳說中的第一代王牌——「月詠紗羅前輩」要久違地登台囉！
+@char right mei_idea
+小芽：沒錯，而且明天還有一位很特別、平常總躲在圖書館畫繪本的秘密偶像也會登場。
+@char left kanade_e2 bounce
+小奏：傳說中的王牌……好想見見她喔！
+@char pet pipo_idle fly
+嗶啵：而且聽說紗羅前輩超愛吃草莓甜點！搞不好明天會在鬆餅店遇到喔……開玩笑的啦，哪有那麼巧的事！
+
+# ── 下集預告 ──
+@label after
+@hideall
+@bgm school
+@bg cafe_waffle
+@place 下集預告
+@char left kanade_day bounce
+小奏：哇！週末跟班長一起吃草莓鬆餅最幸福了！……咦？隔壁桌那位溫柔又閃閃發光的大姊姊是誰呀？
+@hideall
+@bg stage_forest
+@char left yu_idle shiver
+悠悠：那個……請問，如果大家都不喜歡安靜的歌，我是不是不適合當偶像呢……？
+@char right sara_open bounce
+紗羅：別擔心，每一顆星星都有屬於自己的光芒。今晚，就讓我們用童話與圓舞曲照亮夜空吧。
+@char center pipo_idle fly
+嗶啵：下集第 5 集——《甜點屋與傳說中的前輩》，繪本少女與傳說歌姬華麗登場！敬請期待！
+@end

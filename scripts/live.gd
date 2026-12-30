@@ -7,6 +7,7 @@ const FAR := 0.26                  # 遠端縮放
 const FLIP_SEC := 10.0
 const LANE_COL := [Color("ff7fb8"), Color("c79bff"), Color("6cc3ff")]
 const WORD := {"perfect": ["PERFECT", Color("ff4f9a")], "great": ["GREAT", Color("2f8fe8")], "good": ["GOOD", Color("2fa97a")], "miss": ["再接再厲", Color("8d7aa8")]}
+const TIPS4 := [["star", "里歐來了！", "共鳴時間會出現兩張卡片\n小奏一張、里歐一張"], ["path", "往中間滑", "兩張卡會左右對稱一起動\n也可以用兩根手指各滑一張"], ["burst", "雙卡共鳴！", "在中間「叮！」碰在一起\n收視率大加分"]]
 const TIPS := [["note_star", "左右滑動", "按住小奏的卡片\n滑到星光掉下來的軌道"], ["ico_note", "跟著波浪", "看到長長的彩色軌道\n就跟著它一起滑"], ["note_flip", "星光翻面", "副歌時快速點兩下\n收視率大加分！"]]
 
 var main: Control
@@ -46,6 +47,12 @@ var cast: Array = []                # [{n, x}]，和小奏一起跳舞的夥伴
 var info: Dictionary
 var flair := ""                     # 第 2 集選的舞台機關：bubble 泡泡、bounce 彈跳地板
 var bub_t := 0.0
+var mate := 1.0                     # 里歐的卡片位置（雙卡共鳴時才出現）
+var mate_a := 0.0
+var duo: Dictionary = {}            # 現在這一段共鳴
+var has_duo := false
+var fingers: Dictionary = {}
+var reso := 0
 var cue: Control                    # 右上方的翻面提示
 var cue_card: TextureRect
 var big: TextureRect                # 翻面時舞台中央的大卡片
@@ -80,18 +87,20 @@ func _ready() -> void:
 		while t <= h.p[-1][0] + 0.01:
 			ticks.append({"t": t, "l": path_x(h.p, t), "st": 0})
 			t += P / 2.0
-		holds.append({"p": h.p, "ticks": ticks, "on": false})
+		holds.append({"p": h.p, "ticks": ticks, "on": false, "duo": h.has("duo"), "done": false})
+		has_duo = has_duo or h.has("duo")
 	total = notes.size() * 1.0
 	for h in holds:
-		total += h.ticks.size() * 0.35
+		total += h.ticks.size() * 0.35 + (3.0 if h.duo else 0.0)
 	for n in ["note_star", "note_heart", "ico_star", "ring_pink", "ring_white", "ring_blue", "burst", "ico_heart", "ico_note"]:
 		tex[n] = UI.tex("ui/" + n)
 	tex.card = UI.tex("cards/card_kanade_01")
 	tex.back = UI.tex("cards/back")
+	tex.mate = UI.tex("cards/card_rion_01")
 	_build()
 	Au.stop(0.5)
 	Au.preload_music(args.song)
-	if not StoryManager.tutorial_done or args.mode == "story" and args.song == "song_01":
+	if not StoryManager.tutorial_done or has_duo and not StoryManager.flags.has("duo_tip") or args.mode == "story" and args.song == "song_01":
 		_show_tips()
 	else:
 		_count()
@@ -215,13 +224,22 @@ func _show_tips() -> void:
 	var b := Control.new()
 	b.set_anchors_preset(PRESET_CENTER)
 	tips.add_child(b)
-	b.add_child(UI.at(UI.label("怎麼玩？", 46, Color.WHITE, 16, Color("7a4bd0")), -300, -300, 600, 70))
+	var T: Array = TIPS4 if has_duo else TIPS
+	if has_duo: StoryManager.flags["duo_tip"] = true
+	b.add_child(UI.at(UI.label("新玩法：雙卡共鳴" if has_duo else "怎麼玩？", 46, Color.WHITE, 16, Color("7a4bd0")), -300, -300, 600, 70))
 	for i in 3:
 		var p := UI.panel()
 		b.add_child(UI.at(p, -560 + i * 380, -212, 360, 370))
-		p.add_child(UI.at(UI.pic("ui/" + TIPS[i][0]), 105, 28, 150, 140))
-		p.add_child(UI.at(UI.label(TIPS[i][1], 36, UI.PINK), 10, 180, 340, 50))
-		p.add_child(UI.at(UI.label(TIPS[i][2], 25), 10, 234, 340, 110))
+		if has_duo and i < 2:
+			for j in 2:
+				var cp := UI.pic("cards/card_kanade_01" if j == 0 else "cards/card_rion_01")
+				p.add_child(UI.at(cp, (62 if j == 0 else 200) + (26 if j == 0 else -26) * i, 34, 98, 131))
+				if i == 1:
+					cp.create_tween().set_loops().tween_method(func(v: float) -> void: cp.position.x = (52.0 if j == 0 else 210.0) + (1 if j == 0 else -1) * 78.0 * smoothstep(0.2, 0.7, v), 0.0, 1.0, 1.3)
+		else:
+			p.add_child(UI.at(UI.pic("ui/" + T[i][0]), 105, 28, 150, 140))
+		p.add_child(UI.at(UI.label(T[i][1], 36, UI.PINK), 10, 180, 340, 50))
+		p.add_child(UI.at(UI.label(T[i][2], 25), 10, 234, 340, 110))
 		UI.pop(p, 0.3 + i * 0.12)
 	b.add_child(UI.at(UI.button("開始直播！", func() -> void:
 		if tips:
@@ -276,6 +294,7 @@ func _process(d: float) -> void:
 			_finish()
 	var before := card
 	card = lerpf(card, target, 1.0 - exp(-d * 26.0))
+	_mate(d)
 	card_v = lerpf(card_v, (card - before) / maxf(d, 0.001), 1.0 - exp(-d * 14.0))
 	sway = lerpf(sway, card - 1.0, 1.0 - exp(-d * 5.0))
 	_idol(d)
@@ -345,10 +364,13 @@ func _judge() -> void:
 		h.on = false
 		if now < h.p[0][0] - 0.05 or now > h.p[-1][0] + 0.2:
 			continue
-		h.on = absf(card - path_x(h.p, now)) < 0.62
+		h.on = _near(h)
+		if h.duo and not h.done and now >= h.p[-1][0]:
+			h.done = true
+			_resonate(h)
 		for k in h.ticks:
 			if k.st == 0 and now >= k.t:
-				if absf(card - path_x(h.p, now)) < 0.62:
+				if _near(h):
 					k.st = 1
 					earned += 0.35
 					gauge = minf(1.0, gauge + 0.015)
@@ -360,6 +382,50 @@ func _judge() -> void:
 					k.st = 2
 	if now >= song.flip_at - 3.0 and not flip_used:
 		gauge = 1.0      # 副歌前一定集滿，每個人都能翻面
+
+func _near(h: Dictionary) -> bool:
+	var x := path_x(h.p, now)
+	if not h.duo:
+		return absf(card - x) < 0.62
+	return absf(card - x) < 0.62 and absf(mate - 2.0 + x) < 0.7 or absf(mate - x) < 0.7 and absf(card - 2.0 + x) < 0.62
+
+## 里歐的卡片：只有共鳴時出現。一根手指時左右對稱跟著動，兩根手指時各控制一張
+func _mate(d: float) -> void:
+	duo = {}
+	for h in holds:
+		if h.duo and now > h.p[0][0] - 2.0 and now < h.p[-1][0] + 0.75:
+			duo = h
+	var want := 2.0 - target
+	if not duo.is_empty() and fingers.size() >= 2:
+		var xs: Array = fingers.values()
+		xs.sort()
+		target = _lane(xs[0])
+		want = _lane(xs[-1])
+	if mate_a <= 0.0:
+		mate = want
+	mate = lerpf(mate, want, 1.0 - exp(-d * 26.0))
+	mate_a = move_toward(mate_a, 0.0 if duo.is_empty() else 1.0, d * 3.5)
+
+func _resonate(h: Dictionary) -> void:
+	var n := 0
+	for k in h.ticks:
+		n += 1 if k.st == 1 else 0
+	if n * 2 < h.ticks.size() or absf(card - 1.0) > 0.55 or absf(mate - 1.0) > 0.6:
+		say("嗶啵：差一點點！下次把兩張卡片一起滑到中間！", 3.0)
+		return
+	reso += 1
+	earned += 3.0
+	gauge = minf(1.0, gauge + 0.25)
+	combo += 5
+	best_combo = maxi(best_combo, combo)
+	_combo()
+	hop = 0.0
+	Au.sfx("resonance")
+	Input.vibrate_handheld(90)
+	fx.append({"k": "reso", "t": 0.0, "d": 1.5})
+	fx.append({"k": "flash", "t": 0.0, "d": 0.3})
+	_spark(1.0, 40)
+	say(["小奏＆里歐：我們的節拍，合而為一——！", "里歐：接住妳了。", "小奏：這就是我們「{team}」的默契！", "嗶啵：共鳴成功！收視率又往上衝啦！"][(reso - 1) % 4], 3.2)
 
 func _hit(w: String, l: float) -> void:
 	cnt[w] += 1
@@ -412,7 +478,7 @@ func flip() -> void:
 
 # ---------- 操作 ----------
 func _gui_input(e: InputEvent) -> void:
-	if e is InputEventMouse:
+	if e is InputEventMouse and not (fingers.size() >= 2 and not duo.is_empty()):
 		_aim(e.position.x)
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		if clock - last_tap < 0.34:
@@ -422,7 +488,12 @@ func _gui_input(e: InputEvent) -> void:
 			last_tap = clock
 
 func _input(e: InputEvent) -> void:
-	if e is InputEventScreenTouch and e.pressed and e.index >= 1:
+	if e is InputEventScreenTouch or e is InputEventScreenDrag:
+		if e is InputEventScreenTouch and not e.pressed:
+			fingers.erase(e.index)
+		else:
+			fingers[e.index] = e.position.x
+	if e is InputEventScreenTouch and e.pressed and e.index >= 1 and not has_duo:
 		flip()
 	elif e is InputEventKey and e.pressed and not e.echo:
 		match e.keycode:
@@ -432,11 +503,14 @@ func _input(e: InputEvent) -> void:
 			KEY_ESCAPE: _pause()
 
 func _aim(x: float) -> void:
-	target = clampf((x - size.x / 2.0) / lane_w() + 1.0, 0.0, 2.0)
+	target = _lane(x)
+
+func _lane(x: float) -> float:
+	return clampf((x - size.x / 2.0) / lane_w() + 1.0, 0.0, 2.0)
 
 # ---------- 台詞 ----------
 func say(t: String, d := 3.6, who := "pipo") -> void:
-	bubble_l.text = t
+	bubble_l.text = t.replace("{team}", str(StoryManager.flags.get("team", "星光閃電")))
 	bubble.reset_size()
 	bubble.offset_top = -196 - bubble.get_combined_minimum_size().y
 	bubble_until = clock + d
@@ -453,6 +527,10 @@ func _talk() -> void:
 			said[e[0]] = true
 			if story or e[0] == "flip_ask":
 				say(e[2], e[3])
+	for i in holds.size():
+		if holds[i].duo and not said.has("d%d" % i) and now >= holds[i].p[0][0] - 2.3:
+			said["d%d" % i] = true
+			say("嗶啵：雙卡共鳴！把兩張卡片一起滑到中間！", 3.4)
 	if story and not said.has("60") and rating() >= 60.0:
 		said["60"] = true
 		if clock > bubble_until - 0.5:
@@ -553,6 +631,8 @@ func _draw_track() -> void:
 		c.draw_set_transform(Vector2.ZERO)
 	for h in holds:
 		_draw_hold(h)
+		if h.duo:
+			_draw_hold(h, true)
 	for i in range(notes.size() - 1, -1, -1):
 		var n: Dictionary = notes[i]
 		var z: float = (n.t - now) / approach
@@ -567,10 +647,26 @@ func _draw_track() -> void:
 		c.draw_set_transform(p + Vector2(0, -r * 0.62), sin(clock * 4.0 + i) * 0.12)
 		c.draw_texture_rect(tex[["note_star", "ico_star", "note_heart"][int(n.l)]], Rect2(-r, -r, r * 2, r * 2), false, Color(1, 1, 1, a))
 		c.draw_set_transform(Vector2.ZERO)
+	for h in holds:                    # 共鳴的終點：兩條軌道在中間碰頭
+		if h.duo and h.p[-1][0] > now - 0.05 and h.p[-1][0] < now + approach:
+			var z: float = maxf(0.0, (h.p[-1][0] - now) / approach)
+			var p := pt(1.0, z)
+			var r := (78.0 + 9.0 * sin(clock * 10.0)) * proj(z).y
+			c.draw_set_transform(p, clock * 1.4, Vector2(1.0, 0.7))
+			c.draw_texture_rect(tex.burst, Rect2(-r, -r, r * 2, r * 2), false)
+			c.draw_set_transform(Vector2.ZERO)
+	if mate_a > 0.0:
+		var p := pt(mate, 0.0) + Vector2(0, 30 - sin(clock * 5.0) * 2.0) + Vector2(0, 170.0 * (1.0 - mate_a))
+		var g := 100.0 + 6.0 * sin(clock * 8.0)
+		c.draw_set_transform(p, -clock * 0.9)
+		c.draw_texture_rect(tex.burst, Rect2(-g, -g, g * 2, g * 2), false, Color(0.55, 0.75, 1.0, 0.75 * mate_a))
+		c.draw_set_transform(p)
+		c.draw_texture_rect(tex.mate, Rect2(-57, -76, 114, 152), false, Color(1, 1, 1, mate_a))
+		c.draw_set_transform(Vector2.ZERO)
 	_draw_card()
 	_draw_fx()
 
-func _draw_hold(h: Dictionary) -> void:
+func _draw_hold(h: Dictionary, mir := false) -> void:
 	var a: float = maxf(h.p[0][0], now - 0.02)
 	var b: float = minf(h.p[-1][0], now + approach)
 	if a >= b:
@@ -583,9 +679,10 @@ func _draw_hold(h: Dictionary) -> void:
 		var t := lerpf(a, b, float(i) / n)
 		var z := (t - now) / approach
 		var x := path_x(h.p, t)
+		if mir: x = 2.0 - x
 		L.append(pt(x - 0.27, z))
 		R.append(pt(x + 0.27, z))
-		C.append(Color.from_hsv(fposmod(t * 0.35 - clock * 0.3, 1.0), 0.45 if h.on else 0.36, 1.0, (0.96 if h.on else 0.8) * clampf((1.0 - z) * 4.0, 0.0, 1.0)))
+		C.append(Color.from_hsv((0.58 if mir else 0.92) if h.duo else fposmod(t * 0.35 - clock * 0.3, 1.0), 0.45 if h.on else 0.36, 1.0, (0.96 if h.on else 0.8) * clampf((1.0 - z) * 4.0, 0.0, 1.0)))
 	for i in n:
 		track.draw_polygon(PackedVector2Array([L[i], R[i], R[i + 1], L[i + 1]]), PackedColorArray([C[i], C[i], C[i + 1], C[i + 1]]))
 	track.draw_polyline(L, Color(1, 1, 1, 0.95), 4.0, true)
@@ -593,7 +690,7 @@ func _draw_hold(h: Dictionary) -> void:
 	for k in h.ticks:
 		if k.st == 0 and k.t > now and k.t < now + approach:
 			var z: float = (k.t - now) / approach
-			var p := pt(k.l, z)
+			var p := pt(2.0 - k.l if mir else k.l, z)
 			var r := 17.0 * proj(z).y
 			track.draw_texture_rect(tex.ico_star, Rect2(p - Vector2(r, r), Vector2(r, r) * 2), false, Color(1, 1, 1, 1.0 - z * 0.7))
 
@@ -645,8 +742,20 @@ func _draw_fx() -> void:
 				track.draw_circle(p, e.z, Color(c0, 0.26 * a))
 				track.draw_arc(p, e.z, 0, TAU, 30, Color(1, 1, 1, 0.8 * a), 2.5, true)
 				track.draw_circle(p + Vector2(-0.34, -0.36) * e.z, e.z * 0.17, Color(1, 1, 1, 0.9 * a))
+			"reso":
+				var p := pt(1.0, 0.0) + Vector2(0, -20)
+				for i in 4:
+					var q := k * 1.5 - i * 0.14
+					if q > 0.0 and q < 1.0:
+						track.draw_arc(p, 40.0 + q * 620.0, 0, TAU, 70, Color(Color.from_hsv(fposmod(i * 0.22 + clock * 0.5, 1.0), 0.5, 1.0), 1.0 - q), 20.0 * (1.0 - q) + 2.0, true)
+				var s := 1.0 + 0.6 * exp(-k * 16.0)
+				track.draw_set_transform(Vector2(size.x / 2, size.y * 0.47), -0.05, Vector2(s, s))
+				var a := clampf((1.0 - k) * 4.0, 0.0, 1.0)
+				track.draw_string_outline(font, Vector2(-400, 0), "雙卡共鳴！", HORIZONTAL_ALIGNMENT_CENTER, 800, 92, 30, Color(0.42, 0.2, 0.78, a))
+				track.draw_string(font, Vector2(-400, 0), "雙卡共鳴！", HORIZONTAL_ALIGNMENT_CENTER, 800, 92, Color(1.0, 0.95, 0.7, a))
+				track.draw_set_transform(Vector2.ZERO)
 			"flash":
-				track.draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.95, 1, 0.75 * (1.0 - k)))
+				track.draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.95, 1, (0.25 if StoryManager.soft_flash else 0.7) * (1.0 - k)))
 
 # ---------- 暫停與結算 ----------
 func _pause() -> void:
@@ -672,7 +781,7 @@ func _finish() -> void:
 	state = "end"
 	StoryManager.tutorial_done = true
 	var r := rating()
-	var res := {"rating": r, "resonance": false, "flip": flip_used}
+	var res := {"rating": r, "resonance": reso > 0, "flip": flip_used}
 	StoryManager.last_live = res
 	var key: String = "%s_%s" % [args.song, args.diff]
 	var b: Dictionary = StoryManager.best.get(key, {"rating": 0.0, "combo": 0})
@@ -708,6 +817,8 @@ func _finish() -> void:
 	p.add_child(UI.at(UI.label("最高連擊", 28), 470, y + 4, 200, 44))
 	p.add_child(UI.at(UI.label(str(best_combo), 32), 680, y + 4, 120, 44))
 	p.add_child(UI.at(UI.label(("獲得星光 ＋%d（首次）" if first else "獲得星光 ＋%d") % gain, 28, Color("d07a10")), 470, y + 44, 330, 40))
+	if has_duo:
+		p.add_child(UI.at(UI.label("雙卡共鳴　%d 次" % reso, 30, Color("5b6ee0")), 60, 336, 380, 44))
 	if args.mode == "story":
 		p.add_child(UI.at(UI.label(("達到 %d%%，隱藏花絮解鎖！" if r >= args.get("goal", 85.0) else "%d%% 可以解鎖隱藏花絮，要再挑戰嗎？") % int(args.get("goal", 85.0)), 26, Color("8d7aa8")), 40, 382, 780, 40))
 	p.add_child(UI.at(UI.button("再玩一次", func() -> void: main.go("live", args), Color("5b8def"), 32), 90, 424, 310, 92))

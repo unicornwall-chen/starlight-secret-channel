@@ -1,0 +1,1077 @@
+{
+ "episode_id": "e04",
+ "title": "我們才不合拍！雙人特輯",
+ "start_node": "n001",
+ "nodes": {
+  "n001": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "theme",
+   "vol": 0.8,
+   "next": "n002"
+  },
+  "n002": {
+   "type": "title",
+   "no": 4,
+   "text": "我們才不合拍！雙人特輯",
+   "next": "n003"
+  },
+  "n003": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "funk",
+   "vol": 1.0,
+   "next": "n004"
+  },
+  "n004": {
+   "type": "bg",
+   "bg_id": "rehearsal_room",
+   "next": "n005"
+  },
+  "n005": {
+   "type": "place",
+   "text": "雲端星光攝影棚・彩排室・下午 5:15",
+   "next": "n006"
+  },
+  "n006": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d3",
+   "anim": "",
+   "next": "n007"
+  },
+  "n007": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d2",
+   "anim": "",
+   "next": "n008"
+  },
+  "n008": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "bump",
+   "next": "n009"
+  },
+  "n009": {
+   "type": "fx",
+   "fx": "shake",
+   "long": false,
+   "next": "n010"
+  },
+  "n010": {
+   "type": "say",
+   "speaker": "",
+   "text": "咚！哎呀！",
+   "next": "n011"
+  },
+  "n011": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d1",
+   "anim": "shiver",
+   "next": "n012"
+  },
+  "n012": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "停！再重來一次！",
+   "next": "n013"
+  },
+  "n013": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e1",
+   "anim": "shiver",
+   "next": "n014"
+  },
+  "n014": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "對、對不起啦里歐！我剛剛明明想往左邊跳，結果右腳自己不聽話往右邊滑過去了啦！",
+   "next": "n015"
+  },
+  "n015": {
+   "type": "say",
+   "speaker": "",
+   "text": "這已經是短短十分鐘內，小奏第五次踩到里歐帥氣的短靴了。",
+   "next": "n016"
+  },
+  "n016": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d4",
+   "anim": "bounce",
+   "next": "n017"
+  },
+  "n017": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "妳聽好，這段 Funk 節奏是「一、二、滑步、停」，不是「一、二、衝撞隊友、一起滾下舞台」！",
+   "next": "n018"
+  },
+  "n018": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "如果今晚直播變成保齡球大賽，皇冠薔薇那群人會笑掉大牙的。",
+   "next": "n019"
+  },
+  "n019": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e1",
+   "anim": "",
+   "next": "n020"
+  },
+  "n020": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嗚……可是里歐你轉身的速度快得像龍捲風一樣耶！我根本跟不上嘛！",
+   "next": "n021"
+  },
+  "n021": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_idle",
+   "anim": "",
+   "next": "n022"
+  },
+  "n022": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "那是基本功！如果我為了等妳把節奏放慢，整首歌的酷炫感就全沒了！",
+   "next": "n023"
+  },
+  "n023": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e3",
+   "anim": "bounce",
+   "next": "n024"
+  },
+  "n024": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哼！那你幹嘛要答應嗶啵跟我組雙人隊啊！反正我就是走路會絆倒電線的大笨蛋嘛！",
+   "next": "n025"
+  },
+  "n025": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d1",
+   "anim": "shiver",
+   "next": "n026"
+  },
+  "n026": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "誰、誰說妳是大笨蛋了！我只是……只是不想輸給莉莉絲，而且妳副歌的爆發力確實……",
+   "next": "n027"
+  },
+  "n027": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d4",
+   "anim": "",
+   "next": "n028"
+  },
+  "n028": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "……算了！總之再練一次！",
+   "next": "n029"
+  },
+  "n029": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_panic",
+   "anim": "fly",
+   "next": "n030"
+  },
+  "n030": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "完蛋了完蛋了！這兩個人分開唱都超強，怎麼一湊在一起，就像貓跟狗搶魚乾一樣吵個不停啦！",
+   "next": "n031"
+  },
+  "n031": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n032"
+  },
+  "n032": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "",
+   "vol": 1.0,
+   "next": "n033"
+  },
+  "n033": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "curtain",
+   "next": "n034"
+  },
+  "n034": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n035"
+  },
+  "n035": {
+   "type": "say",
+   "speaker": "",
+   "text": "就在氣氛僵到連空氣都快結冰時，排練室的大門「唰」一聲被推開！",
+   "next": "n036"
+  },
+  "n036": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "candy",
+   "vol": 1.0,
+   "next": "n037"
+  },
+  "n037": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n038"
+  },
+  "n038": {
+   "type": "char",
+   "slot": "left",
+   "art": "moe_jump",
+   "anim": "jump",
+   "next": "n039"
+  },
+  "n039": {
+   "type": "char",
+   "slot": "right",
+   "art": "mei_idle",
+   "anim": "bounce",
+   "next": "n040"
+  },
+  "n040": {
+   "type": "say",
+   "speaker": "小萌",
+   "text": "登登登登——！聽說這裡有兩隻正在吵架的小貓咪，需要「糖果雙子」的愛心特調嗎？",
+   "next": "n041"
+  },
+  "n041": {
+   "type": "char",
+   "slot": "right",
+   "art": "mei_idea",
+   "anim": "",
+   "next": "n042"
+  },
+  "n042": {
+   "type": "say",
+   "speaker": "小芽",
+   "text": "姊姊，他們明明看起來比較像一隻激動的倉鼠，跟一隻炸毛的刺蝟。",
+   "next": "n043"
+  },
+  "n043": {
+   "type": "char",
+   "slot": "left",
+   "art": "moe_wave",
+   "anim": "bounce",
+   "next": "n044"
+  },
+  "n044": {
+   "type": "say",
+   "speaker": "小萌",
+   "text": "里歐太像精準的電子鐘，小奏太像愛亂跳的跳跳糖——兩個人各跳各的，當然會撞在一起呀！",
+   "next": "n045"
+  },
+  "n045": {
+   "type": "char",
+   "slot": "right",
+   "art": "mei_idle",
+   "anim": "",
+   "next": "n046"
+  },
+  "n046": {
+   "type": "say",
+   "speaker": "小芽",
+   "text": "不用重編喔！只要學會只有雙人組才能發動的獨創大絕招——「雙卡共鳴」就可以了。",
+   "next": "n047"
+  },
+  "n047": {
+   "type": "say",
+   "speaker": "",
+   "text": "小芽舉起薄荷綠卡片，小萌舉起草莓粉卡片，兩人把卡片在空中輕輕一碰——",
+   "next": "n048"
+  },
+  "n048": {
+   "type": "prop",
+   "prop_id": "star_card",
+   "next": "n049"
+  },
+  "n049": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "resonance",
+   "next": "n050"
+  },
+  "n050": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n051"
+  },
+  "n051": {
+   "type": "say",
+   "speaker": "",
+   "text": "叮！清脆如風鈴般的和聲響起，兩張卡片周圍同時炸開一圈閃耀的彩虹音符！",
+   "next": "n052"
+  },
+  "n052": {
+   "type": "prop",
+   "hide": true,
+   "next": "n053"
+  },
+  "n053": {
+   "type": "char",
+   "slot": "left",
+   "art": "moe_idle",
+   "anim": "bounce",
+   "next": "n054"
+  },
+  "n054": {
+   "type": "say",
+   "speaker": "小萌",
+   "text": "當兩位偶像在節拍的瞬間，把卡片滑到中間碰在一起，舞台的星光就會把兩個人不同的曲風融合起來！",
+   "next": "n055"
+  },
+  "n055": {
+   "type": "say",
+   "speaker": "小萌",
+   "text": "不只收視率會大加分，連音樂都會多出專屬的華麗和聲喔！",
+   "next": "n056"
+  },
+  "n056": {
+   "type": "char",
+   "slot": "right",
+   "art": "mei_idea",
+   "anim": "bounce",
+   "next": "n057"
+  },
+  "n057": {
+   "type": "say",
+   "speaker": "小芽",
+   "text": "重點不在於「誰去配合誰」，而是「在交會的那一拍，相信對方會接住妳」。",
+   "next": "n058"
+  },
+  "n058": {
+   "type": "say",
+   "speaker": "小芽",
+   "text": "不如趁直播前來一場熱身友誼賽，同時把今晚的隊名跟開場手勢決定好吧！",
+   "next": "n059"
+  },
+  "n059": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n060"
+  },
+  "n060": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_stage",
+   "anim": "",
+   "next": "n061"
+  },
+  "n061": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_idle",
+   "anim": "",
+   "next": "n062"
+  },
+  "n062": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n063"
+  },
+  "n063": {
+   "type": "choice",
+   "prompt": "嗶啵飛過來：「小奏，妳來幫妳跟里歐決定隊名吧！」",
+   "options": [
+    {
+     "label": "「就叫『星光閃電』！又閃亮又像里歐一樣帥！」",
+     "effects": {
+      "genki": 2
+     },
+     "next": "n064"
+    },
+    {
+     "label": "「就叫『雙星合拍』！代表我們要抓準同一個節拍！」",
+     "effects": {
+      "sync": 2
+     },
+     "next": "n069"
+    }
+   ]
+  },
+  "n064": {
+   "type": "flag",
+   "key": "team",
+   "value": "星光閃電",
+   "next": "n065"
+  },
+  "n065": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d4",
+   "anim": "bounce",
+   "next": "n066"
+  },
+  "n066": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "「星光閃電」……哼，聽起來還不賴嘛。有種一口氣衝破雲層的感覺。",
+   "next": "n067"
+  },
+  "n067": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d1",
+   "anim": "jump",
+   "next": "n068"
+  },
+  "n068": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "耶！那開場手勢就是我們一起比出閃電加星星！",
+   "next": "n074"
+  },
+  "n069": {
+   "type": "flag",
+   "key": "team",
+   "value": "雙星合拍",
+   "next": "n070"
+  },
+  "n070": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d1",
+   "anim": "",
+   "next": "n071"
+  },
+  "n071": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "「雙星合拍」嗎……現在明明還很不合拍，妳倒是很敢取名字。",
+   "next": "n072"
+  },
+  "n072": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d2",
+   "anim": "bounce",
+   "next": "n073"
+  },
+  "n073": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "那叫先取好名字，等一下就會真的變合拍了嘛！",
+   "next": "n074"
+  },
+  "n074": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n075"
+  },
+  "n075": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "funk",
+   "vol": 1.0,
+   "next": "n076"
+  },
+  "n076": {
+   "type": "place",
+   "text": "彩排室・下午 5:35",
+   "next": "n077"
+  },
+  "n077": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d6",
+   "anim": "",
+   "next": "n078"
+  },
+  "n078": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d2",
+   "anim": "",
+   "next": "n079"
+  },
+  "n079": {
+   "type": "say",
+   "speaker": "",
+   "text": "輪到兩人上場測試。到了中段加速轉彎，小奏腳尖一滑——",
+   "next": "n080"
+  },
+  "n080": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "bump",
+   "next": "n081"
+  },
+  "n081": {
+   "type": "fx",
+   "fx": "shake",
+   "long": false,
+   "next": "n082"
+  },
+  "n082": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e1",
+   "anim": "shiver",
+   "next": "n083"
+  },
+  "n083": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哇啊！又要撞到了！對不起里歐，你快躲開——！",
+   "next": "n084"
+  },
+  "n084": {
+   "type": "say",
+   "speaker": "",
+   "text": "但這一次，里歐沒有閃開。他突然放慢半拍，單手穩穩托住小奏的肩膀——",
+   "next": "n085"
+  },
+  "n085": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d3",
+   "anim": "spin",
+   "next": "n086"
+  },
+  "n086": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d6",
+   "anim": "spin",
+   "next": "n087"
+  },
+  "n087": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "transform",
+   "next": "n088"
+  },
+  "n088": {
+   "type": "say",
+   "speaker": "",
+   "text": "她的失誤，順勢變成了一個華麗的雙人旋轉！",
+   "next": "n089"
+  },
+  "n089": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e2",
+   "anim": "bounce",
+   "next": "n090"
+  },
+  "n090": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "咦？！里歐？！",
+   "next": "n091"
+  },
+  "n091": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_idle",
+   "anim": "",
+   "next": "n092"
+  },
+  "n092": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "別老是只看著自己的腳尖。妳太怕拖我後腿，動作才會僵硬。",
+   "next": "n093"
+  },
+  "n093": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "放輕鬆，妳就照妳最開心的節奏跳——走偏了的話，我會把妳拉回來的。",
+   "next": "n094"
+  },
+  "n094": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e4",
+   "anim": "",
+   "next": "n095"
+  },
+  "n095": {
+   "type": "choice",
+   "prompt": "感受到里歐的體貼後，小奏決定怎麼回應這個雙人旋轉？",
+   "options": [
+    {
+     "label": "反拉住里歐的手：「那換我帶你跳一次星光大跳躍！」",
+     "effects": {
+      "genki": 2
+     },
+     "next": "n096"
+    },
+    {
+     "label": "對他眨眼：「謝啦搭檔！下一拍我們絕對一次成功！」",
+     "effects": {
+      "sync": 2
+     },
+     "next": "n099"
+    }
+   ]
+  },
+  "n096": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d5",
+   "anim": "jump",
+   "next": "n097"
+  },
+  "n097": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d3",
+   "anim": "jump",
+   "next": "n098"
+  },
+  "n098": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "喂！等一下，我這個酷炫人設不跳那種超元氣的跳躍——嗚哇！還挺好玩的嘛！",
+   "next": "n102"
+  },
+  "n099": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d3",
+   "anim": "bounce",
+   "next": "n100"
+  },
+  "n100": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d1",
+   "anim": "shiver",
+   "next": "n101"
+  },
+  "n101": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "……誰准妳突然叫我搭檔的。不過，算妳過關了。準備好下一拍！",
+   "next": "n102"
+  },
+  "n102": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n103"
+  },
+  "n103": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count",
+   "next": "n104"
+  },
+  "n104": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "五、四、三、二、一！晚上六點整！「星光雙人特輯・友誼對決篇」正式開播啦——！",
+   "next": "n105"
+  },
+  "n105": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count_go",
+   "next": "n106"
+  },
+  "n106": {
+   "type": "live",
+   "song_id": "song_04",
+   "stage_id": "stage_studio",
+   "difficulty": "NORMAL",
+   "next": "n107"
+  },
+  "n107": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n108"
+  },
+  "n108": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "backstage",
+   "vol": 1.0,
+   "next": "n109"
+  },
+  "n109": {
+   "type": "bg",
+   "bg_id": "backstage",
+   "next": "n110"
+  },
+  "n110": {
+   "type": "place",
+   "text": "攝影棚後台",
+   "next": "n111"
+  },
+  "n111": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d4",
+   "anim": "",
+   "next": "n112"
+  },
+  "n112": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_idle",
+   "anim": "",
+   "next": "n113"
+  },
+  "n113": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n114"
+  },
+  "n114": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "太、太神啦！！「{team}」的收視率衝上 {rating}%！！觀眾都在喊你們的隊名！",
+   "next": "n115"
+  },
+  "n115": {
+   "type": "danmaku",
+   "messages": [
+    "{team}！！",
+    "兩個人好合拍！",
+    "那個旋轉太帥了吧！",
+    "共鳴的聲音好好聽～",
+    "搭檔最棒！"
+   ],
+   "next": "n116"
+  },
+  "n116": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n117"
+  },
+  "n117": {
+   "type": "char",
+   "slot": "center",
+   "art": "moe_jump",
+   "anim": "jump",
+   "next": "n118"
+  },
+  "n118": {
+   "type": "say",
+   "speaker": "小萌",
+   "text": "耶——！恭喜你們正式學會「雙卡共鳴」！",
+   "next": "n119"
+  },
+  "n119": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n120"
+  },
+  "n120": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e4",
+   "anim": "bounce",
+   "next": "n121"
+  },
+  "n121": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "呼啊……好開心喔！剛才卡片碰在一起的時候，真的感覺好像聽得見里歐心裡的節拍一樣！",
+   "next": "n122"
+  },
+  "n122": {
+   "type": "card",
+   "cards": [
+    "card_duet_01"
+   ],
+   "next": "n123"
+  },
+  "n123": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d1",
+   "anim": "",
+   "next": "n124"
+  },
+  "n124": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "……算妳表現及格吧。至少在正式直播的時候，一次都沒踩到我的靴子。",
+   "next": "n125"
+  },
+  "n125": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d2",
+   "anim": "bounce",
+   "next": "n126"
+  },
+  "n126": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嘿嘿，因為我知道就算我滑倒，里歐也一定會接住我嘛！",
+   "next": "n127"
+  },
+  "n127": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d1",
+   "anim": "shiver",
+   "next": "n128"
+  },
+  "n128": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "咳、咳哼！時間不早了，我還得回去寫新歌的譜子！下一次彩排別遲到了！",
+   "next": "n129"
+  },
+  "n129": {
+   "type": "char",
+   "slot": "right",
+   "hide": true,
+   "next": "n130"
+  },
+  "n130": {
+   "type": "char",
+   "slot": "right",
+   "art": "mei_idle",
+   "anim": "",
+   "next": "n131"
+  },
+  "n131": {
+   "type": "say",
+   "speaker": "小芽",
+   "text": "真是默契越來越好的一對搭檔呢。如果他們哪天知道彼此其實是……呵呵，我什麼都沒說喔。",
+   "next": "n132"
+  },
+  "n132": {
+   "type": "char",
+   "slot": "center",
+   "art": "moe_wave",
+   "anim": "bounce",
+   "next": "n133"
+  },
+  "n133": {
+   "type": "say",
+   "speaker": "小萌",
+   "text": "小奏，聽說明天週末，鎮上新開的草莓鬆餅店大排長龍，妳也有要去嗎？",
+   "next": "n134"
+  },
+  "n134": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d1",
+   "anim": "jump",
+   "next": "n135"
+  },
+  "n135": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "有耶！我明天約了我們班長一起去吃草莓鬆餅！",
+   "next": "n136"
+  },
+  "n136": {
+   "type": "branch",
+   "rule": "backstage_check",
+   "min_rating": 90.0,
+   "need": "resonance",
+   "true_next": "n137",
+   "false_next": "n149"
+  },
+  "n137": {
+   "type": "label",
+   "name": "secret",
+   "next": "n138"
+  },
+  "n138": {
+   "type": "secret",
+   "text": "糖果雙子的秘密情報",
+   "next": "n139"
+  },
+  "n139": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n140"
+  },
+  "n140": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_stage",
+   "anim": "",
+   "next": "n141"
+  },
+  "n141": {
+   "type": "char",
+   "slot": "center",
+   "art": "moe_wave",
+   "anim": "bounce",
+   "next": "n142"
+  },
+  "n142": {
+   "type": "say",
+   "speaker": "小萌",
+   "text": "小奏，偷偷告訴妳一個好康情報！聽說這禮拜的直播，那個傳說中的第一代王牌——「月詠紗羅前輩」要久違地登台囉！",
+   "next": "n143"
+  },
+  "n143": {
+   "type": "char",
+   "slot": "right",
+   "art": "mei_idea",
+   "anim": "",
+   "next": "n144"
+  },
+  "n144": {
+   "type": "say",
+   "speaker": "小芽",
+   "text": "沒錯，而且明天還有一位很特別、平常總躲在圖書館畫繪本的秘密偶像也會登場。",
+   "next": "n145"
+  },
+  "n145": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e2",
+   "anim": "bounce",
+   "next": "n146"
+  },
+  "n146": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "傳說中的王牌……好想見見她喔！",
+   "next": "n147"
+  },
+  "n147": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n148"
+  },
+  "n148": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "而且聽說紗羅前輩超愛吃草莓甜點！搞不好明天會在鬆餅店遇到喔……開玩笑的啦，哪有那麼巧的事！",
+   "next": "n149"
+  },
+  "n149": {
+   "type": "label",
+   "name": "after",
+   "next": "n150"
+  },
+  "n150": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n151"
+  },
+  "n151": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "school",
+   "vol": 1.0,
+   "next": "n152"
+  },
+  "n152": {
+   "type": "bg",
+   "bg_id": "cafe_waffle",
+   "next": "n153"
+  },
+  "n153": {
+   "type": "place",
+   "text": "下集預告",
+   "next": "n154"
+  },
+  "n154": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day",
+   "anim": "bounce",
+   "next": "n155"
+  },
+  "n155": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哇！週末跟班長一起吃草莓鬆餅最幸福了！……咦？隔壁桌那位溫柔又閃閃發光的大姊姊是誰呀？",
+   "next": "n156"
+  },
+  "n156": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n157"
+  },
+  "n157": {
+   "type": "bg",
+   "bg_id": "stage_forest",
+   "next": "n158"
+  },
+  "n158": {
+   "type": "char",
+   "slot": "left",
+   "art": "yu_idle",
+   "anim": "shiver",
+   "next": "n159"
+  },
+  "n159": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "那個……請問，如果大家都不喜歡安靜的歌，我是不是不適合當偶像呢……？",
+   "next": "n160"
+  },
+  "n160": {
+   "type": "char",
+   "slot": "right",
+   "art": "sara_open",
+   "anim": "bounce",
+   "next": "n161"
+  },
+  "n161": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "別擔心，每一顆星星都有屬於自己的光芒。今晚，就讓我們用童話與圓舞曲照亮夜空吧。",
+   "next": "n162"
+  },
+  "n162": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n163"
+  },
+  "n163": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "下集第 5 集——《甜點屋與傳說中的前輩》，繪本少女與傳說歌姬華麗登場！敬請期待！",
+   "next": "n164"
+  },
+  "n164": {
+   "type": "end"
+  }
+ }
+}

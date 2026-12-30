@@ -40,6 +40,12 @@ func go(n: String, a := {}) -> void:
 	while main.busy: await get_tree().process_frame
 	await w(0.5)
 
+func idle() -> void:
+	for i in 3600:
+		if not main.cur.busy: return
+		await get_tree().process_frame
+	await need(false, "抽卡動畫沒有結束")
+
 func need(ok: bool, m: String) -> void:
 	if not ok:
 		print("BOT FAIL ", m)
@@ -50,6 +56,14 @@ func run() -> void:
 	for s in ["title", "menu", "episodes", "free", "gacha", "album", "wardrobe", "settings"]:
 		await go(s)
 		await shot("s_" + s)
+	for i in 4:                          # 四種選單版型都開一次
+		StoryManager.menu_style = i
+		StoryManager.title_id = i * 2
+		await go("menu")
+		main.cur._poke()
+		await shot("s_menu%d" % i)
+	StoryManager.menu_style = 0
+	StoryManager.title_id = 0
 	StoryManager.points = 3300
 	await go("gacha")
 	main.cur.pull(1, 300)
@@ -57,13 +71,13 @@ func run() -> void:
 	StoryManager.cleared = {"e01": {"rating": 88.0, "secret": false}}
 	await go("gacha")
 	main.cur.pull(1, 300)
-	await w(1.2)
-	await shot("s_gacha1")
 	await w(1.0)
+	await shot("s_gacha1")
+	await idle()
 	main.cur.pull(10, 2700)
-	await w(1.7)
+	await w(5.0)
 	await shot("s_gacha10")
-	await w(2.5)
+	await idle()
 	var n0 := StoryManager.owned.size()
 	StoryManager.owned = {}
 	StoryManager.load_game()
@@ -113,6 +127,9 @@ func run() -> void:
 			await need(StoryManager.owned.has(x.id), "沒有拿到過關卡片 " + x.id)
 		if e.id == "e02":
 			await need(StoryManager.flags.candy == ["bubble", "bounce"][pick], "舞台機關沒有記住")
+		if e.id == "e04":
+			await need(StoryManager.flags.team == ["星光閃電", "雙星合拍"][pick], "隊名沒有記住")
+			await need(L.resonance, "雙卡共鳴沒有成功")
 	for e in eps:
 		if only != "" and e.id != only:
 			continue

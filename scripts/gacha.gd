@@ -1,6 +1,7 @@
 extends Control
 ## 抽卡機：一集一個卡池，看完那一集才開放
 const UI := preload("res://scripts/ui.gd")
+const Summon := preload("res://scripts/summon.gd")
 const Show := preload("res://scripts/card_show.gd")
 const Frame := preload("res://scripts/frame.gd")
 var main: Control
@@ -116,6 +117,10 @@ func pull(n: int, cost: int) -> void:
 		got.append([c, StoryManager.add_card(c.id)])
 	StoryManager.save_game()
 	refresh()
+	var sm: Control = Summon.new()
+	add_child(UI.full(sm))
+	await sm.summon(got.map(func(x: Array) -> int: return int(x[0].stars)).max())
+	sm.queue_free()
 	var st := Show.new()
 	add_child(UI.full(st))
 	if n == 1:

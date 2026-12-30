@@ -2,6 +2,7 @@ extends Control
 ## 劇情播放器：讀 data/episodes/*.json（由 story/*.txt 轉出）
 
 const UI := preload("res://scripts/ui.gd")
+const Summon := preload("res://scripts/summon.gd")
 const CPS := 30.0
 # 說話的人對應的立繪開頭，用來讓說話的人變亮
 const WHO := {"小奏": "kanade", "璃音": "rion", "里歐": "rion", "嗶啵": "pipo", "莉莉絲": "lilith", "？？？": "lilith", "蜜兒": "mieru", "小凪": "nagi", "黑桃": "spade", "小萌": "moe", "小芽": "mei", "阿鈴": "suzu", "悠悠": "yu", "紗羅": "sara"}
@@ -306,7 +307,7 @@ func _process(d: float) -> void:
 # ---------- 對話 ----------
 func _fill(t: String) -> String:
 	var L := StoryManager.last_live
-	return t.replace("{rating}", str(int(round(float(L.get("rating", 88))))))
+	return t.replace("{rating}", str(int(round(float(L.get("rating", 88)))))).replace("{team}", str(StoryManager.flags.get("team", "星光閃電")))
 
 func _say(n: Dictionary) -> void:
 	var who: String = n.speaker
@@ -504,6 +505,7 @@ func _prop(n: Dictionary) -> void:
 # ---------- 特效 ----------
 func _glow(c: Color, a: float, d: float) -> void:
 	flash.color = c
+	if StoryManager.soft_flash: a *= 0.35
 	var t := create_tween()
 	t.tween_property(flash, "modulate:a", a, d * 0.5)
 	t.tween_property(flash, "modulate:a", 0.0, d)
@@ -532,7 +534,7 @@ func _burst(p: Vector2, n: int) -> void:
 
 func _danmaku(m: Array) -> void:
 	for i in m.size() * 3:
-		var l := UI.label(m[i % m.size()], 30 + (i * 7) % 12, [Color("ff5fa2"), Color("7a5be0"), Color("1f9fd0")][i % 3], 9)
+		var l := UI.label(_fill(m[i % m.size()]), 30 + (i * 7) % 12, [Color("ff5fa2"), Color("7a5be0"), Color("1f9fd0")][i % 3], 9)
 		l.position = Vector2(size.x + 40 + (i * 271) % 1100, 80 + (i % 7) * 52)
 		danmaku.add_child(l)
 		var t := create_tween()
@@ -625,6 +627,14 @@ func _cards(ids: Array) -> void:
 
 ## 得到卡片的演出（抽卡也用這個）
 func show_card(parent: Control, c: Dictionary, is_new: bool) -> void:
+	if int(c.stars) >= 4:                    # 四、五星：專屬特寫
+		var sp: Control = Summon.new()
+		parent.add_child(UI.full(sp))
+		await sp.special(c, is_new)
+		if is_instance_valid(sp) and sp.is_inside_tree():
+			await _tap_wait(sp, 0.1)
+			sp.queue_free()
+		return
 	var dim := ColorRect.new()
 	dim.color = Color(0.2, 0.08, 0.36, 0.78)
 	parent.add_child(UI.full(dim))

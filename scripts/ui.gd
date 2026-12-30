@@ -62,7 +62,14 @@ static func foil(stars: int) -> ShaderMaterial:
 		_mats[stars] = m
 	return _mats[stars]
 
-## 標題字：0 是原本的《星光秘密頻道》，1～4 是新的候選
+## 比較俐落的兩種字（新選單、抽卡大字用）
+static func sans() -> Font:
+	return load("res://assets/fonts/menu_sans.otf")
+
+static func serif() -> Font:
+	return load("res://assets/fonts/menu_serif.otf")
+
+## 標題字：0 是原本的《星光秘密頻道》，1～8 是候選
 static func logo() -> TextureRect:
 	return pic("ui/logo" + (str(StoryManager.title_id) if StoryManager.title_id > 0 else ""))
 

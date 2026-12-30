@@ -3,7 +3,7 @@ extends Control
 const UI := preload("res://scripts/ui.gd")
 const Alive := preload("res://scripts/alive.gd")
 const Dancer := preload("res://scripts/dancer.gd")
-const NAMES := ["星光秘密頻道", "六點開播！秘密偶像", "翻轉吧！星光偶像", "放學後的星光約定", "叮鈴☆星光放送局"]
+const NAMES := ["星光秘密頻道", "六點開播！秘密偶像", "翻轉吧！星光偶像", "放學後的星光約定", "叮鈴☆星光放送局", "雙面偶像　星光覺醒", "秘密聲線", "閃耀頻率", "第十道星光"]
 var main: Control
 var args: Dictionary
 var k: Node2D
@@ -46,12 +46,12 @@ func _ready() -> void:
 	pick.set_anchors_preset(PRESET_BOTTOM_LEFT)
 	pick.offset_left = 24 + UI.inset(self); pick.offset_right = pick.offset_left + 270; pick.offset_top = -86; pick.offset_bottom = -22
 	add_child(pick)
-	pick.text = "換標題看看　%d／5" % (StoryManager.title_id + 1)
+	pick.text = "換標題看看　%d／%d" % [StoryManager.title_id + 1, NAMES.size()]
 	Au.preload_music("theme")
 
 func _logo() -> void:
 	lg.texture = UI.logo().texture
-	if pick: pick.text = "換標題看看　%d／5" % (StoryManager.title_id + 1)
+	if pick: pick.text = "換標題看看　%d／%d" % [StoryManager.title_id + 1, NAMES.size()]
 	var tall := StoryManager.title_id > 0
 	lg.offset_left = -620; lg.offset_right = 130 if tall else 170
 	lg.offset_top = -250 if tall else -180; lg.offset_bottom = 90 if tall else 30
