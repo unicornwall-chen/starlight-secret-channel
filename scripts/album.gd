@@ -85,12 +85,12 @@ func _card(c: Dictionary) -> Control:
 	var it := Control.new()
 	it.custom_minimum_size = Vector2(170, 276)
 	it.mouse_filter = MOUSE_FILTER_PASS
-	var p := UI.pic("cards/" + c.id)
-	p.modulate = Color.WHITE if have else Color(0.10, 0.07, 0.2, 0.6)
+	var p := UI.card(c.id) if have else UI.pic("cards/back")
+	p.modulate = Color.WHITE if have else Color(0.72, 0.68, 0.84)
 	it.add_child(UI.at(p, 0, 4, 170, 227))
 	it.add_child(UI.at(UI.label(c.name if have else "？？？", 20, Color.WHITE, 8, Color("7a4bd0")), -8, 234, 186, 34))
 	if not have:
-		it.add_child(UI.at(UI.label({"story": "過關獲得", "complete": "集滿獲得"}.get(c.src, "抽卡　%d 星" % c.stars), 22, Color.WHITE), 0, 98, 170, 40))
+		it.add_child(UI.at(UI.label({"story": "過關獲得", "complete": "集滿獲得"}.get(c.src, "抽卡　%d 星" % c.stars), 23, Color.WHITE, 10, Color("4a2f9c")), 0, 172, 170, 40))
 	elif StoryManager.fresh.has(c.id):
 		it.add_child(UI.at(UI.label("NEW", 24, Color.WHITE, 10, Color("e8306f")), 94, 8, 76, 34))
 	if have or c.src == "gacha":
@@ -103,7 +103,7 @@ func _card(c: Dictionary) -> Control:
 
 func _open(c: Dictionary) -> void:
 	var d := UI.dialog(self, 880, 600)
-	d[1].add_child(UI.at(UI.pic("cards/" + c.id), 34, 40, 390, 520))
+	d[1].add_child(UI.at(UI.card(c.id), 34, 40, 390, 520))
 	for e in [["%s　%s" % [c.kind, "★".repeat(c.stars)], 30, UI.GOLD, 50], [c.name, 40, UI.INK, 100], [c.who, 28, UI.PINK, 168]]:
 		d[1].add_child(UI.at(UI.label(e[0], e[1], e[2]), 436, e[3], 424, 60))
 	var t := UI.label(c.text, 29)

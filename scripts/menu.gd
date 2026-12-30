@@ -9,13 +9,15 @@ var k: Node2D
 var say: Label
 var t := 0.0
 var hop := -1.0
+var bob: Array = []
+var big: TextureRect
 
 func _ready() -> void:
 	Au.play("theme", 0.7)
-	add_child(UI.full(UI.pic("ui/menu_bg", true)))
+	add_child(load("res://scripts/alive.gd").make("ui/menu_bg", 1.0))
 	var f := Frame.new()
 	add_child(f)
-	f.tl.add_child(UI.at(UI.pic("ui/logo"), 14, 4, 500, 122))
+	f.tl.add_child(UI.at(UI.logo(), 14, 4, 500, 122) if StoryManager.title_id == 0 else UI.at(UI.logo(), 8, 0, 330, 144))
 	k = Dancer.new()
 	k.setup(Dancer.SETS.kanade)
 	k.tall = 500.0
@@ -25,9 +27,13 @@ func _ready() -> void:
 	var first := not nx.is_empty()
 	for e in [["menu_tv", "節目表", "episodes", 128, 246], ["menu_capsule", "抽卡", "gacha", 306, 346], ["menu_hanger", "偶像衣櫃", "wardrobe", 128, 414], ["menu_book", "卡片收藏", "album", 306, 516]]:
 		var p := f.put(f.l, e[0])
+		p.pivot_offset = p.size / 2
+		bob.append(p)
 		f.l.add_child(UI.hot(p.position.x, p.position.y, p.size.x, p.size.y + 26, func() -> void: main.go(e[2])))
 		_tag(f.l, e[1], e[3], e[4], 27)
 	var st := f.put(f.r, "menu_star")
+	st.pivot_offset = st.size / 2
+	big = st
 	_tag(f.r, ("繼續第 %d 集" if StoryManager.node_id != "" and StoryManager.ep_id == nx.id else "開始第 %d 集") % nx.no if first else "自由舞台", 1082, 506, 40)
 	if first and StoryManager.cleared.has("e01"):      # 有新的一集時，自由舞台放在旁邊
 		f.r.add_child(UI.at(UI.button("自由舞台", func() -> void: main.go("free"), Color("5b8def"), 27), 982, 590, 200, 74))
@@ -75,3 +81,8 @@ func _process(d: float) -> void:
 			hop = -1.0
 	k.position = Vector2(640, 566 + y)
 	k.dance(Au.beat(), d)
+	for i in bob.size():          # 圖示輕輕搖、麥克風跟著拍子跳
+		bob[i].rotation = sin(t * 1.6 + i * 1.4) * 0.045
+		bob[i].scale = Vector2.ONE * (1.0 + 0.02 * sin(t * 2.3 + i))
+	big.scale = Vector2.ONE * (1.0 + 0.045 * exp(-fposmod(Au.beat(), 1.0) * 4.0))
+	big.rotation = sin(t * 1.2) * 0.02

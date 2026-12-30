@@ -150,7 +150,7 @@
 @char left kanade_stage
 @char right pipo_idle fly
 嗶啵：很適合你吧！這就是星光放送卡的魔力！好，前方那台亮紅燈的攝影機，十秒後正式直播！準備好你的「出道第一句話」了嗎？
-@char left kanade_d3 shiver
+@char left kanade_e1 shiver
 小奏：咦？！現在就要想嗎？！我、我腦袋一片空白啦！
 @sfx count
 嗶啵：別慌！憑直覺來就對了！小朋友最喜歡真誠的偶像！
@@ -179,7 +179,7 @@
 @bgm backstage
 @bg backstage
 @place 攝影棚後台
-@char left kanade_stage shiver
+@char left kanade_e4 shiver
 > 直播紅燈一熄滅，小奏整個人「噗通」坐倒在軟綿綿的星星沙發上，心臟還在咚咚狂跳。
 小奏：呼……呼……結束了嗎？我、我真的唱完整首歌了嗎？
 @char right pipo_idle fly

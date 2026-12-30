@@ -95,12 +95,12 @@
 小萌：你好呀小奏！我昨天有看你的首播喔！那個緊張到快轉圈圈的樣子超萌的，害我跟小芽一直幫你按愛心！
 @char right mei_idea
 小芽：資料顯示，你昨天在副歌那一段的收視率瞬間跳了 22%。以第一次登台的新人來說，非常有潛力喔。
-@char left kanade_d4 bounce
+@char left kanade_e2 bounce
 小奏：哇啊……謝謝兩位前輩！妳們的衣服好像甜點一樣，感覺聞起來甜甜的！
 @char center moe_idle bounce
 小萌：答對了！我最喜歡草莓聖代、馬卡龍跟巧克力噴泉！
 小萌：對了對了，今天晚上六點的直播，要由我們「糖果雙子」帶著小奏一起辦「甜蜜歡迎派對特輯」喔！
-@char left kanade_d3 shiver
+@char left kanade_e1 shiver
 小奏：欸？！我可以跟前輩一起上台嗎？！可是我只會跳昨天那一點點舞步耶……
 @char right mei_idle
 小芽：別擔心，今天不是要你跳超難的舞，而是要教你最重要的一件事——「跟夥伴抓準同一個節拍」。
@@ -157,7 +157,7 @@
 @danmaku 糖果雙子跟小奏好搭！|我也想吃草莓泡泡！|三個人都好可愛～|明天也要看！|甜蜜蜜！
 @char center moe_jump jump
 小萌：耶——！大成功！小奏妳今天超棒的，後半段完全跟上我們的超快節拍了耶！
-@char left kanade_d4 bounce
+@char left kanade_e4 bounce
 小奏：都是多虧小萌前輩跟小芽前輩一直帶我！嘿嘿，我覺得自己好像又變勇敢一點點了。
 @card card_moe_01 card_mei_01
 @char right mei_idea
@@ -199,7 +199,7 @@
 小奏：明天要遇到超人氣的酷炫偶像「里歐」耶！不知道他好不好相處呢？
 @char right rion_idle bounce
 里歐：……站姿別駝背，節拍快了零點二秒。妳就是那個新人？
-@char left kanade_d3 shiver
+@char left kanade_e2 shiver
 小奏：咦？！奇怪……為什麼里歐講話的語氣，聽起來跟我們班長一模一樣啊？！
 @char right lilith_idle bounce
 莉莉絲：哼，看來這場直播會比我想像的更有趣呢。

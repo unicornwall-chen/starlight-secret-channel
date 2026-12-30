@@ -1,5 +1,5 @@
 # 全季 80 張卡片：文字與卡面都在這裡。python3 tools/build_cards.py [只重做這些卡片...]
-# 特別卡有專屬插圖時，把直式圖放到 art/special/<卡片代號>.png 再執行，就會蓋掉暫代的組合圖
+# 特別卡有專屬插圖時，把直式圖放到 art/special/<卡片代號>.jpg 再執行，就會蓋掉暫代的組合圖
 import sys,os,json,math,numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageChops,ImageEnhance
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');OUT=R+'/assets';W,H=480,640
@@ -48,7 +48,7 @@ D=[
 ('g05_waltz','e05',G,4,K4,'月光下的圓舞曲','月詠紗羅＆森野悠','給今天有點累的你，一首溫柔的晚安曲。','stage_forest',[L('yu_step',.68,-116,.82,-6),L('sara_float',.70,70,.98)],{'fx':2,'tone':'night','new':1}),
 ('card_mieru_01','e06',S,3,K3,'小惡魔節拍','琥珀蜜兒','跟不上我的速度，就把你的布丁全吃光喔！','stage_rose',[L('mieru_idle',.58)],{}),
 ('card_nagi_01','e06',S,3,K3,'冰晶鍵盤','冰室凪','話不多，但彈出來的旋律比誰都溫柔。','stage_rose',[L('nagi_idle',.58)],{}),
-('g06_typhoon','e06',G,2,KS,'大嘴鳥颱風夜','星野家客廳','窗外呼呼呼，今天只剩這一台電視還連得上。','living_room',[L('pipo_panic',1,-70,.40,-70)],{'tone':'night'}),
+('g06_typhoon','e06',G,2,KS,'大嘴鳥颱風夜','星野家客廳','窗外呼呼呼，今天只剩這一台電視還連得上。','living_room_storm',[L('pipo_panic',1,-60,.42,-70)],{}),
 ('g06_power','e06',G,2,K2,'電力只剩 12％','嗶啵','「完了完了完了！撐不過兩分鐘啦！」','stage_studio',[L('pipo_panic',1,0,.9,-110)],{'tone':'night'}),
 ('g06_milk','e06',G,2,K2,'算妳及格','冰室凪','「……草莓牛奶，很好喝。妳的清唱，也不差。」','backstage_corridor',[L('nagi_sing',.58)],{}),
 ('g06_pudding','e06',G,3,K3,'布丁警告','琥珀蜜兒','「誰、誰是大好人啦！我是小惡魔系耶！」','stage_studio',[L('mieru_jump',1,0,1,-10)],{'fx':1}),
@@ -104,7 +104,7 @@ def cover(b,dx=0):
     s=max(H/b.height,W/b.width);b=b.resize((math.ceil(b.width*s),math.ceil(b.height*s)),Image.LANCZOS);x=min(max((b.width-W)//2+dx,0),b.width-W);return b.crop((x,0,x+W,H))
 TONE={'night':((.40,.42,.66),(12,12,38)),'blue':((.72,.88,1.08),(0,14,40))}
 def picture(cid,bg,layers,o):
-    sp=f'{R}/art/special/{cid}.png'
+    sp=f'{R}/art/special/{cid}.jpg'
     if os.path.exists(sp): return cover(Image.open(sp).convert('RGB')).convert('RGBA')
     cg=bg.startswith('cg_');b=Image.open(f'{OUT}/{"cg" if cg else "bg"}/{bg}.webp').convert('RGB')
     if o.get('fit'):   # 橫式大圖要看到左右兩個人：上下補模糊底
@@ -118,7 +118,7 @@ def picture(cid,bg,layers,o):
     lt=Image.new('RGBA',(W,H),(255,255,255,0));d=ImageDraw.Draw(lt);fx=o.get('fx',0)
     for i in range(14):
         a=math.radians(-90+(i-6.5)*13);d.polygon([(W/2,H*.5),(W/2+900*math.cos(a-.045),H*.5+900*math.sin(a-.045)),(W/2+900*math.cos(a+.045),H*.5+900*math.sin(a+.045))],fill=(255,255,255,34+fx*16))
-    if bg!='living_room':b.alpha_composite(lt.filter(ImageFilter.GaussianBlur(3)));
+    if not bg.startswith('living_room'):b.alpha_composite(lt.filter(ImageFilter.GaussianBlur(3)));
     rg=np.random.default_rng(sum(map(ord,cid)))
     def stars(n,lo,hi,al):
         for _ in range(n):
@@ -137,9 +137,23 @@ def picture(cid,bg,layers,o):
         q=Image.new('RGBA',(W,H));q.paste(c,(px,py),c);b.alpha_composite(q)
     if fx>1:stars(fx,34,56,.95)
     return b
+def glitter(o,stars,cid):      # 5 星金粉、4 星銀粉：越靠近邊緣越多，臉的位置留乾淨
+    rg=np.random.default_rng(sum(map(ord,cid))+7);gold=stars==5;pal=[(255,214,92),(255,238,170),(255,190,60),(255,250,220)] if gold else [(226,236,250),(255,255,255),(196,214,240),(232,226,250)]
+    K=3;g=Image.new('RGBA',(W*K,H*K),(0,0,0,0));d=ImageDraw.Draw(g);n=0
+    while n<2600:
+        x,y=rg.random(2);q=((x-.5)/.5)**2*1.0+((y-.40)/.60)**2*.9;w=np.clip((q-.42)/.75,0,1)**1.4+.02
+        if rg.random()>w:continue
+        n+=1;z=rg.choice([1.0,1.4,1.9,2.6],p=[.45,.32,.17,.06])*K/2*1.15;c=pal[rg.integers(4)];X,Y=x*W*K,y*H*K;d.ellipse([X-z,Y-z,X+z,Y+z],fill=(*c,int(rg.integers(120,250))))
+    m=0
+    while m<36:
+        x,y=rg.random(2);q=((x-.5)/.5)**2+((y-.40)/.60)**2*.9
+        if q<.75 or rg.random()>.8:continue
+        m+=1;z=rg.uniform(5,15)*K*(1.25 if gold else 1);X,Y=x*W*K,y*H*K;t=z*.13;c=pal[3 if m%2 else 1];d.polygon([(X,Y-z),(X+t,Y-t),(X+z,Y),(X+t,Y+t),(X,Y+z),(X-t,Y+t),(X-z,Y),(X-t,Y-t)],fill=(*c,240))
+    g=g.resize((W,H),Image.LANCZOS);gl=g.filter(ImageFilter.GaussianBlur(3));o.alpha_composite(gl);o.alpha_composite(g)
 def card(cid,stars,o):
     y=np.linspace(0,1,H)[:,None];al=np.clip((y-.72)/.28,0,1)*205;o.alpha_composite(Image.fromarray(np.dstack([np.full((H,W),70),np.full((H,W),30),np.full((H,W),110),np.repeat(al,W,1)]).astype(np.uint8),'RGBA'))
-    cc=np.array({2:[(214,226,240),(150,170,200)],3:[(255,236,170),(222,160,70)],4:[(255,190,225),(205,110,220)],5:[(255,160,190),(255,230,140),(140,230,220),(170,160,255)]}[stars],float)
+    if stars>3:glitter(o,stars,cid)
+    cc=np.array({2:[(214,226,240),(150,170,200)],3:[(255,236,170),(222,160,70)],4:[(236,242,252),(170,186,222),(250,250,255),(214,170,236)],5:[(255,206,84),(255,244,190),(255,176,190),(255,226,130),(186,170,255),(255,240,170)]}[stars],float)
     t=np.linspace(0,1,W+H);p=(np.sin(t*9)*.5+.5)*(len(cc)-1);i=np.minimum(p.astype(int),len(cc)-2);r=cc[i]*(1-(p-i))[:,None]+cc[i+1]*(p-i)[:,None];gx,gy=np.meshgrid(np.arange(W),np.arange(H))
     o.alpha_composite(Image.fromarray(np.dstack([r[gx+gy],np.asarray(ImageChops.subtract(rr(0,30),rr(13,20)))]).astype(np.uint8),'RGBA'))
     for a,bb,c2 in((2,29,(255,255,255,170)),(12,20,(120,70,60,150))):
@@ -155,4 +169,4 @@ if __name__=='__main__':
         if not only or c[0] in only: card(c[0],c[3],picture(c[0],c[8],c[9],c[10]))
     with open(R+'/data/cards_db.json','w',encoding='utf-8') as f:
         f.write('{"cards":[\n'+',\n'.join(json.dumps(dict(zip(('id','ep','src','stars','kind','name','who','text'),c)),ensure_ascii=False) for c in D)+'\n]}\n')
-    print(len(D),'張；等專屬插圖：',[c[0] for c in D if c[10].get('new') and not os.path.exists(f'{R}/art/special/{c[0]}.png')])
+    print(len(D),'張；等專屬插圖：',[c[0] for c in D if c[10].get('new') and not os.path.exists(f'{R}/art/special/{c[0]}.jpg')])

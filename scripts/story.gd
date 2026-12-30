@@ -572,8 +572,8 @@ func _title(n: Dictionary) -> void:
 	var t := create_tween().set_parallel()
 	t.tween_property(k, "modulate:a", 1.0, 0.4)
 	t.tween_property(k, "position:x", size.x * 0.5 + 130, 0.7).from(size.x * 0.5 + 420).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
-	var lg := UI.pic("ui/logo")
-	UI.at(lg, size.x * 0.5 - 590, 110, 700, 180)
+	var lg := UI.logo()
+	UI.at(lg, size.x * 0.5 - 590, 110 if StoryManager.title_id == 0 else 40, 700, 180 if StoryManager.title_id == 0 else 280)
 	c.add_child(lg)
 	UI.pop(lg, 0.5)
 	var no := PanelContainer.new()
@@ -635,16 +635,52 @@ func show_card(parent: Control, c: Dictionary, is_new: bool) -> void:
 	ray.modulate.a = 0.55
 	dim.add_child(ray)
 	ray.create_tween().set_loops().tween_property(ray, "rotation", TAU, 24.0).from(0.0)
-	var k := UI.pic("cards/" + c.id)
+	# 先看到卡背飛進來，再翻到正面；4、5 星翻面前卡背會發出銀光、金光
+	var st := int(c.stars)
+	ray.self_modulate = Color("ffd860") if st == 5 else (Color("dfe8ff") if st == 4 else Color.WHITE)
+	ray.modulate.a = 0.0
+	var k := UI.pic("cards/back")
 	UI.at(k, W / 2 - 171, 56, 342, 456)
 	dim.add_child(k)
 	k.pivot_offset = k.size / 2
+	var wait := 0.3 + 0.22 * maxi(0, st - 3)
 	var t := k.create_tween()
-	t.tween_property(k, "scale", Vector2(0.02, 1.0), 0.16).from(Vector2(0.7, 0.7))
-	t.tween_property(k, "scale", Vector2(1.08, 1.08), 0.22).set_ease(Tween.EASE_OUT)
+	t.tween_property(k, "scale", Vector2.ONE, 0.32).from(Vector2(0.3, 0.3)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(k, "rotation", 0.0, 0.32).from(-0.5)
+	t.parallel().tween_property(ray, "modulate:a", 0.95 if st >= 4 else 0.55, 0.4)
+	for i in (st - 3) * 3:
+		t.tween_property(k, "rotation", 0.035 * (1 if i % 2 else -1), 0.05)
+	t.tween_property(k, "rotation", 0.0, 0.05)
+	t.tween_interval(wait - 0.1)
+	t.tween_property(k, "scale", Vector2(0.02, 1.06), 0.13)
+	t.tween_callback(func() -> void:
+		k.texture = UI.tex("cards/" + c.id)
+		k.material = UI.foil(st)
+		Au.sfx("get")
+		if st >= 4: _dust(dim, Vector2(W / 2, 284), st))
+	t.tween_property(k, "scale", Vector2(1.08, 1.08), 0.2).set_ease(Tween.EASE_OUT)
 	t.tween_property(k, "scale", Vector2.ONE, 0.12)
-	Au.sfx("get")
+	Au.sfx("flip", 0.6)
+	await t.finished
+	if not is_instance_valid(dim) or not dim.is_inside_tree():
+		return
 	dim.add_child(UI.at(UI.label("%s《%s》" % [c.kind, c.name], 40, Color.WHITE, 12, Color("7a4bd0")), W / 2 - 500, 524, 1000, 56))
 	dim.add_child(UI.at(UI.label("%s　%s" % [c.who, "新卡片！" if is_new else "已擁有，換成星塵 ＋%d" % StoryManager.DUST[int(c.stars)]], 28, Color("ffe9a8"), 8, Color("5b2f8f")), W / 2 - 500, 584, 1000, 44))
-	await _tap_wait(dim, 0.7)
+	await _tap_wait(dim, 0.4)
 	dim.queue_free()
+
+## 翻出 4、5 星時灑出的銀粉、金粉
+func _dust(p: Control, at: Vector2, st: int) -> void:
+	for i in 46:
+		var s := UI.pic("ui/ico_star")
+		var z := randf_range(8, 30)
+		UI.at(s, at.x - z / 2, at.y - z / 2, z, z)
+		s.modulate = (Color(1.0, 0.82, 0.32) if i % 3 else Color(1.0, 0.96, 0.75)) if st == 5 else (Color(0.86, 0.92, 1.0) if i % 3 else Color.WHITE)
+		p.add_child(s)
+		var v := Vector2.from_angle(randf() * TAU) * randf_range(190, 560) * Vector2(1.0, 0.7)
+		var d := randf_range(0.9, 1.7)
+		var t := s.create_tween().set_parallel()
+		t.tween_property(s, "position", s.position + v + Vector2(0, 130), d).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		t.tween_property(s, "rotation", randf_range(-5, 5), d)
+		t.tween_property(s, "modulate:a", 0.0, d * 0.5).set_delay(d * 0.5)
+		t.chain().tween_callback(s.queue_free)

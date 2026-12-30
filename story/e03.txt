@@ -38,7 +38,7 @@
 > 舞台切換成深藍與銀白色的霓虹燈光，中央站著一個修長的身影。
 @char right rion_d4 spin
 > 對方穿著電光藍的打歌服，戴著會隨節拍閃爍的星光墨鏡，正對著大鏡子獨自練習高速轉身。
-@char left kanade_d4 bounce
+@char left kanade_e2 bounce
 小奏：哇啊……好帥喔！！那個就是超人氣偶像「里歐」嗎？！
 @sfx bump
 @shake
@@ -50,7 +50,7 @@
 @char left kanade_stage
 小奏：謝、謝謝你！嗚哇，對不起！
 > 小奏抬起頭，隔著星光墨鏡對上里歐的視線，突然愣了一下。
-@char left kanade_d3
+@char left kanade_e2
 小奏：……咦？奇怪……
 @char right rion_idle shiver
 里歐：……怎麼了？我臉上有東西？
@@ -93,7 +93,7 @@
 莉莉絲：如果你們連我都追不上，新人就乖乖回後台多練半年再出來吧！
 ? 面對莉莉絲的踢館，還有站出來維護自己的里歐，小奏決定——
 - genki+2 | 「我接下挑戰！我才不是辦家家酒！」
-  @char left kanade_d8 bounce
+  @char left kanade_e3 bounce
   小奏：昨晚看到大家給我的愛心，是真的超開心的！我絕對不會退縮，我會拚盡全力唱給妳看的！
   莉莉絲：……哼，眼神倒是不差。那我就拭目以待，看妳的實力配不配得上妳的口氣。
   @char right rion_idle
@@ -111,15 +111,16 @@
 @hideall
 @bg stage_rose
 @place 大螢幕轉播・莉莉絲的獨唱
-@char center lilith_idle bounce
+@char center lilith_d1 bounce
 @sfx applause
 @danmaku 女王登場！！|太強了吧！|整個舞台都在發光！|莉莉絲大人——！|起雞皮疙瘩了……
+@char center lilith_d4 bounce
 > 紅色聚光燈下，莉莉絲的歌聲讓全場屏住呼吸。收視率瞬間狂飆至 94%！
 @hideall
 @bgm neon
 @bg backstage
 @place 後台・上場前
-@char left kanade_d3
+@char left kanade_e1
 @char right rion_idle
 小奏：哇……好、好厲害……好像真的女王一樣，整個舞台都在發光耶……
 里歐：別被她的氣勢嚇傻了。莉莉絲的強，在於完美無缺；但我們的武器，是讓觀眾跟著心跳加速的「節奏感」。
@@ -151,7 +152,7 @@
 @sfx applause
 @char center pipo_panic bounce
 嗶啵：哇啊啊啊！93 分對 94 分！只差 1 分就追平皇冠薔薇的隊長了！！簡直是奇蹟啊！
-@char left kanade_d3 shiver
+@char left kanade_e1 shiver
 小奏：嗚……就差一點點！
 @char left kanade_d5 jump
 小奏：不過剛剛唱得好過癮喔！
@@ -164,7 +165,7 @@
 @char center
 @bgm backstage
 > 目送皇冠薔薇離開後，小奏轉頭看向身旁的里歐。
-@char left kanade_d4 bounce
+@char left kanade_e4 bounce
 小奏：里歐前輩，謝謝你！要是沒有你，我剛剛一定早就慌張了！
 @char right rion_d1
 里歐：……我只是不想輸給莉莉絲而已。不過，妳在副歌那一跳，確實比我想像中厲害。
@@ -177,7 +178,7 @@
 嗶啵：等等等等！我想到一個收視率絕對會破 100% 的絕世好點子！決定了！下集就辦「星光雙人特輯」，你們兩個正式搭檔吧！
 @char right rion_d1 shiver
 里歐：啥？！跟這個走路會絆倒電線的新人組隊？！
-@char left kanade_d3 shiver
+@char left kanade_e1 shiver
 小奏：欸？！我、我會很努力不絆倒的啦！！
 @check 88 secret after
 

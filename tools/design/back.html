@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="640" viewBox="0 0 480 640">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".5" r=".72"><stop offset="0" stop-color="#ffb3dc"/><stop offset=".34" stop-color="#b98cf2"/><stop offset=".7" stop-color="#6a4bd0"/><stop offset="1" stop-color="#382a86"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bf"/><stop offset=".25" stop-color="#e9b24a"/><stop offset=".5" stop-color="#fff0b0"/><stop offset=".75" stop-color="#d9983a"/><stop offset="1" stop-color="#ffeeb0"/></linearGradient>
+<radialGradient id="med" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fffaff"/><stop offset=".55" stop-color="#f6d3f4"/><stop offset="1" stop-color="#9d7be6"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe9fb" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<clipPath id="r"><rect width="480" height="640" rx="30"/></clipPath>
+<path id="s4" d="M0-1C.12-.2.2-.12 1 0C.2.12.12.2 0 1C-.12.2-.2.12-1 0C-.2-.12-.12-.2 0-1Z"/>
+<path id="s5" d="M0-1L.27-.37.95-.31.43.14.59.81 0 .45-.59.81-.43.14-.95-.31-.27-.37Z" stroke-linejoin="round"/>
+<g id="note"><path d="M-5 9V-10L9-13V6" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="-9" cy="10" rx="5.4" ry="4.2" fill="currentColor"/><ellipse cx="5" cy="7" rx="5.4" ry="4.2" fill="currentColor"/></g>
+<g id="corner"><path d="M34 128C34 74 74 34 128 34" fill="none" stroke="url(#gold)" stroke-width="5"/><path d="M48 150C46 118 58 104 78 100C98 96 100 78 100 78C78 78 60 60 78 100M150 48C118 46 104 58 100 78" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/><use href="#s5" transform="translate(64 64) rotate(-45) scale(17)" fill="url(#gold)" stroke="#fff" stroke-width=".12"/><circle cx="48" cy="156" r="5" fill="url(#gold)"/><circle cx="156" cy="48" r="5" fill="url(#gold)"/></g>
+<g id="wing"><path d="M0 0C-22-40-66-58-112-52C-92-44-84-36-82-28C-100-30-112-24-118-16C-98-14-88-8-84 0C-96 2-104 8-106 16C-80 18-60 14-46 6C-28 18-10 12 0 0Z" fill="#fffaff" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/><path d="M-16-10C-34-26-56-32-82-28M-18-2C-40-12-60-10-84 0" fill="none" stroke="#d9b8f0" stroke-width="3"/></g>
+</defs>
+<g clip-path="url(#r)"><rect width="480" height="640" fill="url(#bg)"/><g id="rays"></g><g id="lat"></g><circle cx="240" cy="320" r="235" fill="url(#glow)" opacity=".75"/>
+<g fill="none" stroke="url(#gold)"><circle cx="240" cy="320" r="164" stroke-width="3" opacity=".9"/><circle cx="240" cy="320" r="152" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round"/></g><g id="orb"></g>
+<use href="#wing" transform="translate(152 330) scale(.98)"/><use href="#wing" transform="translate(328 330) scale(-.98 .98)"/>
+<circle cx="240" cy="320" r="104" fill="url(#med)" stroke="url(#gold)" stroke-width="10"/><circle cx="240" cy="320" r="90" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>
+<image id="br" x="138" y="212" width="204" height="212"/>
+<g id="mid"><use href="#s5" transform="translate(240 122) scale(24)" fill="url(#gold)" stroke="#fff" stroke-width=".1"/><path d="M118 122H200M280 122H362" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/><use href="#s4" transform="translate(104 122) scale(13)" fill="#fff6cf"/><use href="#s4" transform="translate(376 122) scale(13)" fill="#fff6cf"/></g><use href="#mid" transform="rotate(180 240 320)"/>
+<rect x="9" y="9" width="462" height="622" rx="24" fill="none" stroke="url(#gold)" stroke-width="13"/><rect x="24" y="24" width="432" height="592" rx="17" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/><rect x="32" y="32" width="416" height="576" rx="14" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+<use href="#corner"/><use href="#corner" transform="translate(480 0) scale(-1 1)"/><use href="#corner" transform="translate(0 640) scale(1 -1)"/><use href="#corner" transform="translate(480 640) scale(-1 -1)"/>
+<rect x="2" y="2" width="476" height="636" rx="28" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/></g></svg>
+<script>
+const N='http://www.w3.org/2000/svg',mk=(p,t,a)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e},$=i=>document.getElementById(i);
+for(let i=0;i<24;i++){const a=i*15*Math.PI/180,b=a+.062,R=620;mk($('rays'),'path',{d:`M240 320L${240+R*Math.cos(a-.062)} ${320+R*Math.sin(a-.062)}L${240+R*Math.cos(b)} ${320+R*Math.sin(b)}Z`,fill:'#fff',opacity:.10})}
+for(let y=0;y<14;y++)for(let x=0;x<11;x++){const X=x*48+(y%2?24:0),Y=y*49+2,d=Math.hypot(X-240,Y-320);if(d<172)continue;const k=(x*2+y)%4;mk($('lat'),'use',k==1?{href:'#note',transform:`translate(${X} ${Y}) scale(.72)`,style:'color:#ffe3f8',opacity:.42}:{href:k==3?'#s5':'#s4',transform:`translate(${X} ${Y}) scale(${k==3?7:6})`,fill:'#fff',opacity:k==3?.42:.5})}
+for(let i=0;i<12;i++){const a=(i*30-90)*Math.PI/180,X=240+164*Math.cos(a),Y=320+164*Math.sin(a);mk($('orb'),'circle',{cx:X,cy:Y,r:i%3?5:0,fill:'#fff3c0',stroke:'#d9983a','stroke-width':1.5});if(i%3==0)mk($('orb'),'use',{href:'#s4',transform:`translate(${X} ${Y}) scale(19)`,fill:'#fffbe0',stroke:'#e0a53f','stroke-width':.09})}
+$('br').setAttribute('href','../../assets/props/brooch.webp');
+</script></body></html>

@@ -87,6 +87,7 @@ func _ready() -> void:
 	for n in ["note_star", "note_heart", "ico_star", "ring_pink", "ring_white", "ring_blue", "burst", "ico_heart", "ico_note"]:
 		tex[n] = UI.tex("ui/" + n)
 	tex.card = UI.tex("cards/card_kanade_01")
+	tex.back = UI.tex("cards/back")
 	_build()
 	Au.stop(0.5)
 	Au.preload_music(args.song)
@@ -290,11 +291,12 @@ func _process(d: float) -> void:
 	cue_card.pivot_offset = cue_card.size / 2
 	var q := fposmod(clock, 1.5)
 	cue_card.scale = Vector2(cos(clampf((q - 0.62) / 0.55, 0.0, 1.0) * TAU), 1.0) * (1.0 - 0.09 * (exp(-pow((q - 0.12) / 0.05, 2.0)) + exp(-pow((q - 0.38) / 0.05, 2.0))))
+	cue_card.texture = tex.back if cue_card.scale.x < 0.0 else tex.card
 	big.visible = spin >= 0.0
 	if big.visible:
 		var u := clampf(spin / 0.9, 0.0, 1.0)
 		big.scale = Vector2(cos(u * TAU * 1.5), 1.0) * lerpf(0.75, 1.1, u)
-		big.self_modulate = Color(1.25, 1.2, 1.05) if big.scale.x < 0.0 else Color.WHITE
+		big.texture = tex.back if big.scale.x < 0.0 else tex.card
 		big.modulate.a = 1.0 - smoothstep(0.65, 1.0, u)
 	strip.modulate.a = move_toward(strip.modulate.a, 1.0 if now < 14.0 else 0.35, d)
 	pet.position.y = size.y - 190 + sin(clock * 3.0) * 7.0
@@ -612,7 +614,7 @@ func _draw_card() -> void:
 	track.draw_set_transform(p + Vector2(4, 8), card_v * 0.045, Vector2(k, 1.0))
 	track.draw_rect(Rect2(-54, -72, 108, 144), Color(0.25, 0.08, 0.4, 0.32))
 	track.draw_set_transform(p, clampf(card_v * 0.045, -0.35, 0.35), Vector2(k, 1.0))
-	track.draw_texture_rect(tex.card, Rect2(-57, -76, 114, 152), false, Color(1.15, 1.12, 1.0) if hot else Color.WHITE)
+	track.draw_texture_rect(tex.back if k < 0.0 else tex.card, Rect2(-57, -76, 114, 152), false, Color(1.15, 1.12, 1.0) if hot else Color.WHITE)
 	track.draw_set_transform(Vector2.ZERO)
 
 func _draw_fx() -> void:

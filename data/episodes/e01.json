@@ -861,7 +861,7 @@
   "n138": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_d3",
+   "art": "kanade_e1",
    "anim": "shiver",
    "next": "n139"
   },
@@ -1034,7 +1034,7 @@
   "n162": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_stage",
+   "art": "kanade_e4",
    "anim": "shiver",
    "next": "n163"
   },

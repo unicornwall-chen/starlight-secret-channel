@@ -553,7 +553,7 @@
   "n086": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_d4",
+   "art": "kanade_e2",
    "anim": "bounce",
    "next": "n087"
   },
@@ -585,7 +585,7 @@
   "n091": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_d3",
+   "art": "kanade_e1",
    "anim": "shiver",
    "next": "n092"
   },
@@ -937,7 +937,7 @@
   "n143": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_d4",
+   "art": "kanade_e4",
    "anim": "bounce",
    "next": "n144"
   },
@@ -1176,7 +1176,7 @@
   "n181": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_d3",
+   "art": "kanade_e2",
    "anim": "shiver",
    "next": "n182"
   },

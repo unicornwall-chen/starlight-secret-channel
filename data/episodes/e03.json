@@ -212,7 +212,7 @@
   "n034": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_d4",
+   "art": "kanade_e2",
    "anim": "bounce",
    "next": "n035"
   },
@@ -288,7 +288,7 @@
   "n046": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_d3",
+   "art": "kanade_e2",
    "anim": "",
    "next": "n047"
   },
@@ -569,7 +569,7 @@
   "n088": {
    "type": "char",
    "slot": "left",
-   "art": "kanade_d8",
+   "art": "kanade_e3",
    "anim": "bounce",
    "next": "n089"
   },
@@ -655,7 +655,7 @@
   "n102": {
    "type": "char",
    "slot": "center",
-   "art": "lilith_idle",
+   "art": "lilith_d1",
    "anim": "bounce",
    "next": "n103"
   },
@@ -677,74 +677,81 @@
    "next": "n105"
   },
   "n105": {
-   "type": "say",
-   "speaker": "",
-   "text": "紅色聚光燈下，莉莉絲的歌聲讓全場屏住呼吸。收視率瞬間狂飆至 94%！",
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_d4",
+   "anim": "bounce",
    "next": "n106"
   },
   "n106": {
-   "type": "char",
-   "slot": "all",
-   "hide": true,
+   "type": "say",
+   "speaker": "",
+   "text": "紅色聚光燈下，莉莉絲的歌聲讓全場屏住呼吸。收視率瞬間狂飆至 94%！",
    "next": "n107"
   },
   "n107": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n108"
+  },
+  "n108": {
    "type": "audio",
    "channel": "bgm",
    "audio_id": "neon",
    "vol": 1.0,
-   "next": "n108"
-  },
-  "n108": {
-   "type": "bg",
-   "bg_id": "backstage",
    "next": "n109"
   },
   "n109": {
-   "type": "place",
-   "text": "後台・上場前",
+   "type": "bg",
+   "bg_id": "backstage",
    "next": "n110"
   },
   "n110": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_d3",
-   "anim": "",
+   "type": "place",
+   "text": "後台・上場前",
    "next": "n111"
   },
   "n111": {
    "type": "char",
-   "slot": "right",
-   "art": "rion_idle",
+   "slot": "left",
+   "art": "kanade_e1",
    "anim": "",
    "next": "n112"
   },
   "n112": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "哇……好、好厲害……好像真的女王一樣，整個舞台都在發光耶……",
+   "type": "char",
+   "slot": "right",
+   "art": "rion_idle",
+   "anim": "",
    "next": "n113"
   },
   "n113": {
    "type": "say",
-   "speaker": "里歐",
-   "text": "別被她的氣勢嚇傻了。莉莉絲的強，在於完美無缺；但我們的武器，是讓觀眾跟著心跳加速的「節奏感」。",
+   "speaker": "小奏",
+   "text": "哇……好、好厲害……好像真的女王一樣，整個舞台都在發光耶……",
    "next": "n114"
   },
   "n114": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "別被她的氣勢嚇傻了。莉莉絲的強，在於完美無缺；但我們的武器，是讓觀眾跟著心跳加速的「節奏感」。",
+   "next": "n115"
+  },
+  "n115": {
    "type": "char",
    "slot": "right",
    "art": "rion_d2",
    "anim": "bounce",
-   "next": "n115"
-  },
-  "n115": {
-   "type": "say",
-   "speaker": "里歐",
-   "text": "等一下我帶頭衝主歌，妳在副歌把妳最亮眼的元氣全部放出來——做得到嗎？",
    "next": "n116"
   },
   "n116": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "等一下我帶頭衝主歌，妳在副歌把妳最亮眼的元氣全部放出來——做得到嗎？",
+   "next": "n117"
+  },
+  "n117": {
    "type": "choice",
    "prompt": "上場前最後五秒，小奏要怎麼回應里歐？",
    "options": [
@@ -753,579 +760,579 @@
      "effects": {
       "genki": 1
      },
-     "next": "n117"
+     "next": "n118"
     },
     {
      "label": "「嗯！只要跟著里歐的節拍，我一定不會輸！」",
      "effects": {
       "sync": 1
      },
-     "next": "n120"
+     "next": "n121"
     }
    ]
   },
-  "n117": {
+  "n118": {
    "type": "char",
    "slot": "left",
    "art": "kanade_d1",
    "anim": "jump",
-   "next": "n118"
+   "next": "n119"
   },
-  "n118": {
+  "n119": {
    "type": "char",
    "slot": "right",
    "art": "rion_d3",
    "anim": "jump",
-   "next": "n119"
+   "next": "n120"
   },
-  "n119": {
+  "n120": {
    "type": "say",
    "speaker": "里歐",
    "text": "好氣勢。走吧，讓大家的音量全部轉到最大！",
-   "next": "n123"
+   "next": "n124"
   },
-  "n120": {
+  "n121": {
    "type": "char",
    "slot": "left",
    "art": "kanade_d8",
    "anim": "bounce",
-   "next": "n121"
+   "next": "n122"
   },
-  "n121": {
+  "n122": {
    "type": "char",
    "slot": "right",
    "art": "rion_d4",
    "anim": "bounce",
-   "next": "n122"
-  },
-  "n122": {
-   "type": "say",
-   "speaker": "里歐",
-   "text": "……那就別眨眼，我可不會放慢速度喔。",
    "next": "n123"
   },
   "n123": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "count_go",
+   "type": "say",
+   "speaker": "里歐",
+   "text": "……那就別眨眼，我可不會放慢速度喔。",
    "next": "n124"
   },
   "n124": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count_go",
+   "next": "n125"
+  },
+  "n125": {
    "type": "live",
    "song_id": "song_03",
    "stage_id": "stage_studio",
    "difficulty": "NORMAL",
-   "next": "n125"
-  },
-  "n125": {
-   "type": "char",
-   "slot": "all",
-   "hide": true,
    "next": "n126"
   },
   "n126": {
-   "type": "bg",
-   "bg_id": "stage_studio",
+   "type": "char",
+   "slot": "all",
+   "hide": true,
    "next": "n127"
   },
   "n127": {
-   "type": "place",
-   "text": "主舞台・對決結果揭曉",
+   "type": "bg",
+   "bg_id": "stage_studio",
    "next": "n128"
   },
   "n128": {
+   "type": "place",
+   "text": "主舞台・對決結果揭曉",
+   "next": "n129"
+  },
+  "n129": {
    "type": "audio",
    "channel": "bgm",
    "audio_id": "overture",
    "vol": 0.6,
-   "next": "n129"
-  },
-  "n129": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_stage",
-   "anim": "",
    "next": "n130"
   },
   "n130": {
    "type": "char",
-   "slot": "right",
-   "art": "rion_idle",
+   "slot": "left",
+   "art": "kanade_stage",
    "anim": "",
    "next": "n131"
   },
   "n131": {
    "type": "char",
-   "slot": "center",
-   "art": "pipo_idle",
-   "anim": "fly",
+   "slot": "right",
+   "art": "rion_idle",
+   "anim": "",
    "next": "n132"
   },
   "n132": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "現場收視率 {rating}%！接下來公布觀眾投票的分數——",
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_idle",
+   "anim": "fly",
    "next": "n133"
   },
   "n133": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "count",
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "現場收視率 {rating}%！接下來公布觀眾投票的分數——",
    "next": "n134"
   },
   "n134": {
    "type": "audio",
    "channel": "sfx",
-   "audio_id": "applause",
+   "audio_id": "count",
    "next": "n135"
   },
   "n135": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "applause",
+   "next": "n136"
+  },
+  "n136": {
    "type": "char",
    "slot": "center",
    "art": "pipo_panic",
    "anim": "bounce",
-   "next": "n136"
-  },
-  "n136": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "哇啊啊啊！93 分對 94 分！只差 1 分就追平皇冠薔薇的隊長了！！簡直是奇蹟啊！",
    "next": "n137"
   },
   "n137": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_d3",
-   "anim": "shiver",
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "哇啊啊啊！93 分對 94 分！只差 1 分就追平皇冠薔薇的隊長了！！簡直是奇蹟啊！",
    "next": "n138"
   },
   "n138": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "嗚……就差一點點！",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e1",
+   "anim": "shiver",
    "next": "n139"
   },
   "n139": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嗚……就差一點點！",
+   "next": "n140"
+  },
+  "n140": {
    "type": "char",
    "slot": "left",
    "art": "kanade_d5",
    "anim": "jump",
-   "next": "n140"
-  },
-  "n140": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "不過剛剛唱得好過癮喔！",
    "next": "n141"
   },
   "n141": {
-   "type": "char",
-   "slot": "center",
-   "hide": true,
+   "type": "say",
+   "speaker": "小奏",
+   "text": "不過剛剛唱得好過癮喔！",
    "next": "n142"
   },
   "n142": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n143"
+  },
+  "n143": {
    "type": "audio",
    "channel": "bgm",
    "audio_id": "crown",
    "vol": 0.8,
-   "next": "n143"
+   "next": "n144"
   },
-  "n143": {
+  "n144": {
    "type": "char",
    "slot": "center",
    "art": "lilith_idle",
    "anim": "bounce",
-   "next": "n144"
-  },
-  "n144": {
-   "type": "say",
-   "speaker": "莉莉絲",
-   "text": "哼……勝者依然是我「紅蓮莉莉絲」。不過，念在妳勉強跟上節拍的份上，我就先不趕妳下台了。",
    "next": "n145"
   },
   "n145": {
    "type": "say",
    "speaker": "莉莉絲",
-   "text": "新人，記住今天只差 1 分的不甘心。下次再對上，我可不會只拿出七成實力。",
+   "text": "哼……勝者依然是我「紅蓮莉莉絲」。不過，念在妳勉強跟上節拍的份上，我就先不趕妳下台了。",
    "next": "n146"
   },
   "n146": {
    "type": "say",
-   "speaker": "黑桃",
-   "text": "喵哼！下次可沒這麼好運了喵！等我們皇冠薔薇三人全員合體，絕對把你們打得落花流水！",
+   "speaker": "莉莉絲",
+   "text": "新人，記住今天只差 1 分的不甘心。下次再對上，我可不會只拿出七成實力。",
    "next": "n147"
   },
   "n147": {
-   "type": "char",
-   "slot": "center",
-   "hide": true,
+   "type": "say",
+   "speaker": "黑桃",
+   "text": "喵哼！下次可沒這麼好運了喵！等我們皇冠薔薇三人全員合體，絕對把你們打得落花流水！",
    "next": "n148"
   },
   "n148": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n149"
+  },
+  "n149": {
    "type": "audio",
    "channel": "bgm",
    "audio_id": "backstage",
    "vol": 1.0,
-   "next": "n149"
-  },
-  "n149": {
-   "type": "say",
-   "speaker": "",
-   "text": "目送皇冠薔薇離開後，小奏轉頭看向身旁的里歐。",
    "next": "n150"
   },
   "n150": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_d4",
-   "anim": "bounce",
+   "type": "say",
+   "speaker": "",
+   "text": "目送皇冠薔薇離開後，小奏轉頭看向身旁的里歐。",
    "next": "n151"
   },
   "n151": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "里歐前輩，謝謝你！要是沒有你，我剛剛一定早就慌張了！",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e4",
+   "anim": "bounce",
    "next": "n152"
   },
   "n152": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "里歐前輩，謝謝你！要是沒有你，我剛剛一定早就慌張了！",
+   "next": "n153"
+  },
+  "n153": {
    "type": "char",
    "slot": "right",
    "art": "rion_d1",
    "anim": "",
-   "next": "n153"
-  },
-  "n153": {
-   "type": "say",
-   "speaker": "里歐",
-   "text": "……我只是不想輸給莉莉絲而已。不過，妳在副歌那一跳，確實比我想像中厲害。",
    "next": "n154"
   },
   "n154": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "……我只是不想輸給莉莉絲而已。不過，妳在副歌那一跳，確實比我想像中厲害。",
+   "next": "n155"
+  },
+  "n155": {
    "type": "char",
    "slot": "right",
    "art": "rion_d4",
    "anim": "",
-   "next": "n155"
-  },
-  "n155": {
-   "type": "say",
-   "speaker": "里歐",
-   "text": "……雖然最後一個轉身還是歪了五度，回去要多練。",
    "next": "n156"
   },
   "n156": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "……雖然最後一個轉身還是歪了五度，回去要多練。",
+   "next": "n157"
+  },
+  "n157": {
    "type": "char",
    "slot": "left",
    "art": "kanade_d2",
    "anim": "bounce",
-   "next": "n157"
-  },
-  "n157": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "是！遵命！",
    "next": "n158"
   },
   "n158": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "是！遵命！",
+   "next": "n159"
+  },
+  "n159": {
    "type": "card",
    "cards": [
     "card_rion_01",
     "card_lilith_01"
    ],
-   "next": "n159"
+   "next": "n160"
   },
-  "n159": {
+  "n160": {
    "type": "char",
    "slot": "center",
    "art": "pipo_idle",
    "anim": "fly",
-   "next": "n160"
-  },
-  "n160": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "等等等等！我想到一個收視率絕對會破 100% 的絕世好點子！決定了！下集就辦「星光雙人特輯」，你們兩個正式搭檔吧！",
    "next": "n161"
   },
   "n161": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "等等等等！我想到一個收視率絕對會破 100% 的絕世好點子！決定了！下集就辦「星光雙人特輯」，你們兩個正式搭檔吧！",
+   "next": "n162"
+  },
+  "n162": {
    "type": "char",
    "slot": "right",
    "art": "rion_d1",
    "anim": "shiver",
-   "next": "n162"
-  },
-  "n162": {
-   "type": "say",
-   "speaker": "里歐",
-   "text": "啥？！跟這個走路會絆倒電線的新人組隊？！",
    "next": "n163"
   },
   "n163": {
-   "type": "char",
-   "slot": "left",
-   "art": "kanade_d3",
-   "anim": "shiver",
+   "type": "say",
+   "speaker": "里歐",
+   "text": "啥？！跟這個走路會絆倒電線的新人組隊？！",
    "next": "n164"
   },
   "n164": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "欸？！我、我會很努力不絆倒的啦！！",
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e1",
+   "anim": "shiver",
    "next": "n165"
   },
   "n165": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "欸？！我、我會很努力不絆倒的啦！！",
+   "next": "n166"
+  },
+  "n166": {
    "type": "branch",
    "rule": "backstage_check",
    "min_rating": 88.0,
    "need": "",
-   "true_next": "n166",
-   "false_next": "n188"
-  },
-  "n166": {
-   "type": "label",
-   "name": "secret",
-   "next": "n167"
+   "true_next": "n167",
+   "false_next": "n189"
   },
   "n167": {
-   "type": "secret",
-   "text": "大福與黑貓的走廊相遇",
+   "type": "label",
+   "name": "secret",
    "next": "n168"
   },
   "n168": {
-   "type": "char",
-   "slot": "all",
-   "hide": true,
+   "type": "secret",
+   "text": "大福與黑貓的走廊相遇",
    "next": "n169"
   },
   "n169": {
-   "type": "bg",
-   "bg_id": "backstage_corridor",
+   "type": "char",
+   "slot": "all",
+   "hide": true,
    "next": "n170"
   },
   "n170": {
-   "type": "place",
-   "text": "後台走廊",
+   "type": "bg",
+   "bg_id": "backstage_corridor",
    "next": "n171"
   },
   "n171": {
+   "type": "place",
+   "text": "後台走廊",
+   "next": "n172"
+  },
+  "n172": {
    "type": "char",
    "slot": "right",
    "art": "spade_idle",
    "anim": "bounce",
-   "next": "n172"
-  },
-  "n172": {
-   "type": "say",
-   "speaker": "",
-   "text": "黑桃提著粉紅色紙袋，鬼鬼祟祟地路過……",
    "next": "n173"
   },
   "n173": {
    "type": "say",
-   "speaker": "黑桃",
-   "text": "……哼，這下莉莉絲一定會很開心喵。",
+   "speaker": "",
+   "text": "黑桃提著粉紅色紙袋，鬼鬼祟祟地路過……",
    "next": "n174"
   },
   "n174": {
+   "type": "say",
+   "speaker": "黑桃",
+   "text": "……哼，這下莉莉絲一定會很開心喵。",
+   "next": "n175"
+  },
+  "n175": {
    "type": "char",
    "slot": "left",
    "art": "pipo_panic",
    "anim": "fly",
-   "next": "n175"
-  },
-  "n175": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "哇啊！黑桃！你手裡拿著什麼偷偷摸摸的東西？該不會是皇冠薔薇的秘密武器吧？！",
    "next": "n176"
   },
   "n176": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "哇啊！黑桃！你手裡拿著什麼偷偷摸摸的東西？該不會是皇冠薔薇的秘密武器吧？！",
+   "next": "n177"
+  },
+  "n177": {
    "type": "char",
    "slot": "right",
    "art": "spade_angry",
    "anim": "shiver",
-   "next": "n177"
-  },
-  "n177": {
-   "type": "say",
-   "speaker": "黑桃",
-   "text": "喵啊啊啊！笨蛋大福你不要亂靠近！",
    "next": "n178"
   },
   "n178": {
-   "type": "audio",
-   "channel": "sfx",
-   "audio_id": "pop",
+   "type": "say",
+   "speaker": "黑桃",
+   "text": "喵啊啊啊！笨蛋大福你不要亂靠近！",
    "next": "n179"
   },
   "n179": {
-   "type": "prop",
-   "prop_id": "bunny",
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "pop",
    "next": "n180"
   },
   "n180": {
-   "type": "say",
-   "speaker": "",
-   "text": "紙袋不小心滑落，滾出一隻超可愛、戴著小皇冠的毛茸茸粉紅兔子布偶！",
+   "type": "prop",
+   "prop_id": "bunny",
    "next": "n181"
   },
   "n181": {
-   "type": "prop",
-   "hide": true,
+   "type": "say",
+   "speaker": "",
+   "text": "紙袋不小心滑落，滾出一隻超可愛、戴著小皇冠的毛茸茸粉紅兔子布偶！",
    "next": "n182"
   },
   "n182": {
+   "type": "prop",
+   "hide": true,
+   "next": "n183"
+  },
+  "n183": {
    "type": "char",
    "slot": "right",
    "art": "spade_blush",
    "anim": "shiver",
-   "next": "n183"
-  },
-  "n183": {
-   "type": "say",
-   "speaker": "黑桃",
-   "text": "你、你什麼都沒看到喵！！要是敢說出去，我就把你做成草莓派喵！！",
    "next": "n184"
   },
   "n184": {
-   "type": "char",
-   "slot": "right",
-   "hide": true,
+   "type": "say",
+   "speaker": "黑桃",
+   "text": "你、你什麼都沒看到喵！！要是敢說出去，我就把你做成草莓派喵！！",
    "next": "n185"
   },
   "n185": {
-   "type": "say",
-   "speaker": "",
-   "text": "黑桃搶回布偶，光速逃跑。",
+   "type": "char",
+   "slot": "right",
+   "hide": true,
    "next": "n186"
   },
   "n186": {
+   "type": "say",
+   "speaker": "",
+   "text": "黑桃搶回布偶，光速逃跑。",
+   "next": "n187"
+  },
+  "n187": {
    "type": "char",
    "slot": "left",
    "art": "pipo_idle",
    "anim": "bounce",
-   "next": "n187"
-  },
-  "n187": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "原來強敵隊長……喜歡這麼可愛的東西喔？嘿嘿嘿，這可是大新聞呢！",
    "next": "n188"
   },
   "n188": {
-   "type": "label",
-   "name": "after",
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "原來強敵隊長……喜歡這麼可愛的東西喔？嘿嘿嘿，這可是大新聞呢！",
    "next": "n189"
   },
   "n189": {
-   "type": "char",
-   "slot": "all",
-   "hide": true,
+   "type": "label",
+   "name": "after",
    "next": "n190"
   },
   "n190": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n191"
+  },
+  "n191": {
    "type": "audio",
    "channel": "bgm",
    "audio_id": "candy",
    "vol": 1.0,
-   "next": "n191"
-  },
-  "n191": {
-   "type": "bg",
-   "bg_id": "rehearsal_room",
    "next": "n192"
   },
   "n192": {
-   "type": "place",
-   "text": "下集預告",
+   "type": "bg",
+   "bg_id": "rehearsal_room",
    "next": "n193"
   },
   "n193": {
+   "type": "place",
+   "text": "下集預告",
+   "next": "n194"
+  },
+  "n194": {
    "type": "char",
    "slot": "center",
    "art": "pipo_idle",
    "anim": "fly",
-   "next": "n194"
-  },
-  "n194": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "為了打敗皇冠薔薇，小奏和里歐正式展開雙人特訓！",
    "next": "n195"
   },
   "n195": {
-   "type": "char",
-   "slot": "center",
-   "hide": true,
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "為了打敗皇冠薔薇，小奏和里歐正式展開雙人特訓！",
    "next": "n196"
   },
   "n196": {
    "type": "char",
-   "slot": "right",
-   "art": "rion_d1",
-   "anim": "bounce",
+   "slot": "center",
+   "hide": true,
    "next": "n197"
   },
   "n197": {
-   "type": "say",
-   "speaker": "里歐",
-   "text": "左腳先出！不是右腳！妳剛才踩到我的靴子第三次了！",
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d1",
+   "anim": "bounce",
    "next": "n198"
   },
   "n198": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "左腳先出！不是右腳！妳剛才踩到我的靴子第三次了！",
+   "next": "n199"
+  },
+  "n199": {
    "type": "char",
    "slot": "left",
    "art": "kanade_d3",
    "anim": "shiver",
-   "next": "n199"
-  },
-  "n199": {
-   "type": "say",
-   "speaker": "小奏",
-   "text": "對不起啦里歐！可是你轉身太快了嘛！",
    "next": "n200"
   },
   "n200": {
-   "type": "char",
-   "slot": "all",
-   "hide": true,
+   "type": "say",
+   "speaker": "小奏",
+   "text": "對不起啦里歐！可是你轉身太快了嘛！",
    "next": "n201"
   },
   "n201": {
    "type": "char",
-   "slot": "left",
-   "art": "moe_wave",
-   "anim": "bounce",
+   "slot": "all",
+   "hide": true,
    "next": "n202"
   },
   "n202": {
    "type": "char",
-   "slot": "right",
-   "art": "mei_idea",
+   "slot": "left",
+   "art": "moe_wave",
    "anim": "bounce",
    "next": "n203"
   },
   "n203": {
-   "type": "say",
-   "speaker": "小萌＆小芽",
-   "text": "吵架的時候，就讓「糖果雙子」來當你們的對手，教你們什麼叫做真正的「雙卡共鳴」吧！",
+   "type": "char",
+   "slot": "right",
+   "art": "mei_idea",
+   "anim": "bounce",
    "next": "n204"
   },
   "n204": {
+   "type": "say",
+   "speaker": "小萌＆小芽",
+   "text": "吵架的時候，就讓「糖果雙子」來當你們的對手，教你們什麼叫做真正的「雙卡共鳴」吧！",
+   "next": "n205"
+  },
+  "n205": {
    "type": "char",
    "slot": "center",
    "art": "pipo_idle",
    "anim": "fly",
-   "next": "n205"
-  },
-  "n205": {
-   "type": "say",
-   "speaker": "嗶啵",
-   "text": "下集第 4 集——《我們才不合拍！雙人特輯》，全新合體技大覺醒！敬請期待！",
    "next": "n206"
   },
   "n206": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "下集第 4 集——《我們才不合拍！雙人特輯》，全新合體技大覺醒！敬請期待！",
+   "next": "n207"
+  },
+  "n207": {
    "type": "end"
   }
  }

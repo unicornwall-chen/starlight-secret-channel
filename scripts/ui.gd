@@ -22,6 +22,50 @@ static func pic(p: String, cover := false) -> TextureRect:
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return t
 
+## 卡面：5 星有金粉、4 星有銀粉，會閃動；back＝卡背
+const GLITTER := "shader_type canvas_item;
+uniform vec3 col; uniform vec3 hi;
+float h(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float spark(vec2 uv, vec2 n, float seed, float size) {
+	vec2 g = uv * n; vec2 c = floor(g); vec2 f = fract(g) - 0.5;
+	float r = h(c + seed);
+	f -= (vec2(h(c + seed + 3.7), h(c + seed + 9.1)) - 0.5) * 0.6;
+	float tw = pow(max(0.0, sin(TIME * (1.1 + r * 2.4) + r * 40.0)), 10.0);
+	float d = exp(-dot(f, f) * size) + 0.8 * (exp(-abs(f.x) * 34.0 - abs(f.y) * 7.0) + exp(-abs(f.y) * 34.0 - abs(f.x) * 7.0));
+	return d * tw * step(0.45, r);
+}
+void fragment() {
+	vec4 t = texture(TEXTURE, UV);
+	vec2 q = (UV - vec2(0.5, 0.4)) / vec2(0.5, 0.6);
+	float w = smoothstep(0.35, 1.1, dot(q, q)) + 0.05;
+	float s = spark(UV, vec2(9.0, 12.0), 1.0, 70.0) + 0.8 * spark(UV, vec2(17.0, 22.0), 5.0, 50.0);
+	float b = UV.x + UV.y * 0.55 - fract(TIME * 0.23) * 3.2 + 0.5;
+	float band = exp(-b * b * 90.0);
+	COLOR = vec4(t.rgb + hi * s * w * 1.1 + col * band * (0.22 + 0.5 * w), t.a);
+}"
+static var _mats: Dictionary = {}
+
+static func card(id: String) -> TextureRect:
+	var t := pic("cards/" + id)
+	t.material = foil(int(StoryManager.card(id).get("stars", 0)))
+	return t
+
+static func foil(stars: int) -> ShaderMaterial:
+	if stars < 4:
+		return null
+	if not _mats.has(stars):
+		var m := ShaderMaterial.new()
+		m.shader = Shader.new()
+		m.shader.code = GLITTER
+		m.set_shader_parameter("col", Vector3(1.0, 0.78, 0.3) if stars == 5 else Vector3(0.8, 0.88, 1.0))
+		m.set_shader_parameter("hi", Vector3(1.0, 0.9, 0.55) if stars == 5 else Vector3(0.95, 0.98, 1.0))
+		_mats[stars] = m
+	return _mats[stars]
+
+## 標題字：0 是原本的《星光秘密頻道》，1～4 是新的候選
+static func logo() -> TextureRect:
+	return pic("ui/logo" + (str(StoryManager.title_id) if StoryManager.title_id > 0 else ""))
+
 static func at(c: Control, x: float, y: float, w: float, h: float) -> Control:
 	c.position = Vector2(x, y)
 	c.size = Vector2(w, h)
@@ -104,7 +148,7 @@ static func inset(c: Control) -> float:
 
 ## 選單共用的柔和背景
 static func soft(parent: Control, veil := 0.4) -> void:
-	parent.add_child(full(pic("ui/menu_bg", true)))
+	parent.add_child(load("res://scripts/alive.gd").make("ui/menu_bg", 0.6))
 	var v := ColorRect.new()
 	v.color = Color(1.0, 0.95, 1.0, veil)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
