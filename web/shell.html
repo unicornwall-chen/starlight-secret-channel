@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffe6ef">
+<title>星光秘密頻道</title>
+<meta name="description" content="放學後，撿到一張發光的卡片……變身秘密偶像，跟著節拍一起閃閃發光！">
+<meta name="apple-mobile-web-app-title" content="星光秘密頻道"><meta name="application-name" content="星光秘密頻道"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:title" content="星光秘密頻道"><meta property="og:description" content="放學後，撿到一張發光的卡片……變身秘密偶像，跟著節拍一起閃閃發光！">
+<meta property="og:url" content="https://unicornwall-chen.github.io/starlight-secret-channel/"><meta property="og:image" content="https://unicornwall-chen.github.io/starlight-secret-channel/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#ffe6ef;color:#4a2a6b;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none;font:16px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+#canvas{display:block;outline:none;touch-action:none}
+#ld,#rot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:linear-gradient(#ffd9ec,#d9d0ff);text-align:center;padding:24px}
+#ld img{width:112px;height:112px;border-radius:26px;box-shadow:0 8px 24px #7a4bd055}h1{font-size:30px;margin:0;color:#c0388a;letter-spacing:.06em}p{margin:0}
+#bar{width:min(70vw,300px);height:14px;border-radius:7px;background:#ffffffb0;overflow:hidden}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6fae,#9a7bff);border-radius:7px;transition:width .2s}
+#er{color:#a8204e;white-space:pre-wrap;max-width:30em}
+#rot{display:none;z-index:9}#rot b{font-size:26px;color:#c0388a}#rot i{width:58px;height:100px;border:6px solid #9a7bff;border-radius:14px;animation:r 2.4s ease-in-out infinite}@keyframes r{0%,25%{transform:none}60%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
+@media (prefers-reduced-motion:reduce){#rot i{animation:none;transform:rotate(90deg)}}
+</style>$GODOT_HEAD_INCLUDE</head><body>
+<canvas id="canvas" tabindex="0">這個瀏覽器不支援遊戲畫面。</canvas>
+<div id="ld"><img src="icon-192.png" alt="" width="112" height="112"><h1>星光秘密頻道</h1><div id="bar" role="progressbar" aria-label="載入進度"><i></i></div><p id="tx">載入中</p><p id="er"></p></div>
+<div id="rot"><i></i><b>請把手機轉成橫的</b><p>轉橫才能看到完整的舞台喔</p></div>
+<script src="$GODOT_URL"></script>
+<script>
+const C=$GODOT_CONFIG,M=$GODOT_THREADS_ENABLED,$=i=>document.getElementById(i),bar=$('bar').firstElementChild;
+document.addEventListener('contextmenu',e=>e.preventDefault());
+const fail=e=>{$('tx').textContent='沒有載入成功';$('er').textContent=(e&&e.message||e||'')+'\n請重新整理，或改用 Chrome、Safari 最新版。'};
+// 切到別的 App 時把聲音停掉，回來再繼續
+const AC=window.AudioContext||window.webkitAudioContext,acs=[];
+if(AC){const W=class extends AC{constructor(o){super(o);acs.push(this)}};window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W}
+document.addEventListener('visibilitychange',()=>acs.forEach(a=>document.hidden?a.suspend():a.resume()));
+for(const e of['pointerup','touchend','keydown'])addEventListener(e,()=>{if(!document.hidden)acs.forEach(a=>a.state!=='running'&&a.resume())},true);
+// 音樂由瀏覽器播放：a 起點、b 循環終點（0＝播一次）、on 第一個聲音的位置（用來校正各瀏覽器的解碼位移）
+window.BGM=(()=>{let c,want=null,now=null;const bufs=new Map(),wait=new Map();
+const ctx=()=>c||(c=new window.AudioContext({latencyHint:'interactive'}));
+const load=n=>{if(bufs.has(n)){const b=bufs.get(n);bufs.delete(n);bufs.set(n,b);return Promise.resolve(b)}
+if(!wait.has(n))wait.set(n,fetch('music/'+n+'.mp3?v=$V').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(a=>new Promise((y,x)=>ctx().decodeAudioData(a,y,x))).then(b=>{bufs.set(n,b);while(bufs.size>3)bufs.delete(bufs.keys().next().value);return b}).finally(()=>wait.delete(n)));return wait.get(n)};
+const first=b=>{const x=b.getChannelData(0),y=b.numberOfChannels>1?b.getChannelData(1):x;for(let i=0;i<x.length;i++)if(Math.abs(x[i])>.02||Math.abs(y[i])>.02)return i/b.sampleRate;return 0};
+const off=d=>{if(!now)return;const o=now;now=null;const t=c.currentTime,g=o.g.gain,v=g.value;g.cancelScheduledValues(t);g.setValueAtTime(v,t);g.linearRampToValueAtTime(0,t+d);o.s.stop(t+d+.05);o.s.onended=()=>o.g.disconnect()};
+const go=async()=>{const w=want;if(!w)return;try{const b=await load(w.n);if(want!==w)return;
+let d=first(b)-w.on;if(Math.abs(d)>.12)d=0;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;const a=w.a+d;
+if(w.b>0){s.loop=true;s.loopStart=a;s.loopEnd=Math.min(b.duration,w.b+d)}
+s.connect(g);g.connect(c.destination);off(.4);const t=c.currentTime+.06;g.gain.setValueAtTime(w.b>0?0:w.v,t);if(w.b>0)g.gain.linearRampToValueAtTime(w.v,t+.5);
+s.start(t,a+w.from);now={n:w.n,s,g,t:t-w.from}}catch(e){console.warn('BGM',w.n,e);setTimeout(()=>want===w&&go(),2500)}};
+if(AC)ctx();
+return{load(n){load(n).catch(()=>{})},ready(n){return bufs.has(n)&&c.state==='running'},play(n,a,b,on,v,from){want={n,a,b,on,v,from};go()},stop(d){want=null;off(Math.max(.02,d))},
+vol(v){if(want)want.v=v;if(now){const g=now.g.gain;g.cancelScheduledValues(c.currentTime);g.setTargetAtTime(v,c.currentTime,.08)}},
+pos(){return now?Math.max(-1,c.currentTime-now.t-(c.outputLatency||0)-(c.baseLatency||0)):-1},get now(){return now&&now.n},get state(){return c.state}}})();
+const miss=Engine.getMissingFeatures({threads:M});
+if(miss.length)fail('這台裝置缺少：'+miss.join('、'));
+else new Engine(C).startGame({onProgress:(a,b)=>{if(b>0){const p=Math.min(100,a/b*100);bar.style.width=p+'%';$('tx').textContent=p<99?`載入中 ${Math.floor(p)}%`:'快好了，準備開播'}}}).then(()=>{$('ld').remove()},fail);
+</script></body></html>

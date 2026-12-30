@@ -1,0 +1,77 @@
+# 推送到 main 後：自動試玩第 1 集 → 匯出網頁版 → 發佈到 GitHub Pages
+name: 發佈網頁版到 GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.5.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取得專案檔案
+        uses: actions/checkout@v4
+
+      - name: 取用上次下載的 Godot
+        id: godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot-kit
+          key: godot-web-${{ env.GODOT_VERSION }}
+
+      - name: 下載 Godot 與網頁匯出範本（斷線會自動重試）
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          BASE="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          GET="curl -fsSL --retry 6 --retry-all-errors --retry-delay 5"
+          mkdir -p ~/godot-kit
+          $GET -o godot.zip "$BASE/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" ~/godot-kit/godot
+          $GET -o templates.tpz "$BASE/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q -j templates.tpz "templates/web_nothreads_release.zip" "templates/web_nothreads_debug.zip" "templates/version.txt" -d ~/godot-kit/templates
+          rm -f templates.tpz godot.zip
+
+      - name: 安裝 Godot
+        run: |
+          set -e
+          cp ~/godot-kit/godot ./godot
+          TPL_DIR="$HOME/.local/share/godot/export_templates/$(cat ~/godot-kit/templates/version.txt)"
+          mkdir -p "$TPL_DIR"
+          cp ~/godot-kit/templates/* "$TPL_DIR/"
+
+      - name: 檢查劇情、自動試玩、匯出網頁版
+        run: |
+          set -e
+          python3 tools/build_story.py
+          bash tools/export_web.sh ./godot "${GITHUB_SHA::8}"
+
+      - name: 上傳網頁檔案
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 發佈到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

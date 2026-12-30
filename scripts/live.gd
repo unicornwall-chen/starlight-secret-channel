@@ -1,0 +1,622 @@
+extends Control
+## LIVE：按住卡片左右滑，在節拍上接住星光；長軌跟著波浪滑；連點兩下＝星光翻面
+
+const UI := preload("res://scripts/ui.gd")
+const FAR := 0.26                  # 遠端縮放
+const FLIP_SEC := 10.0
+const LANE_COL := [Color("ff7fb8"), Color("c79bff"), Color("6cc3ff")]
+const WORD := {"perfect": ["PERFECT", Color("ff4f9a")], "great": ["GREAT", Color("2f8fe8")], "good": ["GOOD", Color("2fa97a")], "miss": ["再接再厲", Color("8d7aa8")]}
+const TIPS := [["note_star", "左右滑動", "按住小奏的卡片\n滑到星光掉下來的軌道"], ["ico_note", "跟著波浪", "看到長長的彩色軌道\n就跟著它一起滑"], ["note_flip", "星光翻面", "副歌時快速點兩下\n收視率大加分！"]]
+
+var main: Control
+var args: Dictionary
+var song: Dictionary
+var chart: Dictionary
+var notes: Array = []              # {t, l, st:0 等待 1 接到 2 錯過}
+var holds: Array = []              # {p:[[t,l]…], ticks:[{t,l,st}], }
+var approach := 2.0
+var P := 0.5
+var now := -99.0
+var state := "tips"                # tips, count, play, pause, end
+var card := 1.0                    # 卡片所在軌道（0~2，連續）
+var target := 1.0
+var card_v := 0.0
+var earned := 0.0
+var total := 1.0
+var combo := 0
+var best_combo := 0
+var cnt := {"perfect": 0, "great": 0, "good": 0, "miss": 0}
+var gauge := 0.0                   # 翻面能量 0~1
+var flipped := -999.0               # 上次翻面時間
+var flip_used := false
+var shown := 30.0
+var last_tap := -9.0
+var clock := 0.0
+var spin := -1.0
+var hop := -1.0
+var sway := 0.0
+var fx: Array = []                 # {k, x, y, t, …}
+var said: Dictionary = {}
+var tex: Dictionary = {}
+
+var beams: Control
+var idol: TextureRect
+var track: Control
+var top: Control
+var gfill: Panel
+var rate: Label
+var combo_l: Label
+var bubble: PanelContainer
+var bubble_l: Label
+var pet: TextureRect
+var flip_btn: Button
+var tips: Control
+var bubble_until := -1.0
+
+func _ready() -> void:
+	mouse_filter = MOUSE_FILTER_STOP
+	song = StoryManager.json("res://data/charts/%s.json" % args.song)
+	chart = song.charts[args.diff]
+	P = 60.0 / song.bpm
+	approach = song.approach[args.diff]
+	for n in chart.notes:
+		notes.append({"t": n[0], "l": n[1], "st": 0})
+	for h in chart.holds:
+		var ticks: Array = []
+		var t: float = h.p[0][0]
+		while t <= h.p[-1][0] + 0.01:
+			ticks.append({"t": t, "l": path_x(h.p, t), "st": 0})
+			t += P / 2.0
+		holds.append({"p": h.p, "ticks": ticks, "on": false})
+	total = notes.size() * 1.0
+	for h in holds:
+		total += h.ticks.size() * 0.35
+	for n in ["note_star", "note_heart", "ico_star", "ring_pink", "ring_white", "ring_blue", "burst", "ico_heart", "ico_note"]:
+		tex[n] = UI.tex("ui/" + n)
+	tex.card = UI.tex("cards/card_kanade_01")
+	_build()
+	Au.stop(0.5)
+	Au.preload_music(args.song)
+	if args.mode == "story" or not StoryManager.tutorial_done:
+		_show_tips()
+	else:
+		_count()
+
+func path_x(p: Array, t: float) -> float:
+	for i in range(1, p.size()):
+		if t <= p[i][0]:
+			var k: float = clampf((t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]), 0.0, 1.0)
+			return lerpf(p[i - 1][1], p[i][1], k * k * (3.0 - 2.0 * k))
+	return p[-1][1]
+
+func _build() -> void:
+	add_child(UI.full(UI.pic("bg/" + args.stage, true)))
+	beams = UI.full(Control.new())
+	beams.mouse_filter = MOUSE_FILTER_IGNORE
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	beams.material = add
+	beams.draw.connect(_draw_beams)
+	add_child(beams)
+	idol = UI.pic("chars/kanade_stage")
+	add_child(idol)
+	track = UI.full(Control.new())
+	track.mouse_filter = MOUSE_FILTER_IGNORE
+	track.draw.connect(_draw_track)
+	add_child(track)
+	top = UI.full(Control.new())
+	top.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(top)
+	var g := UI.pic("ui/gauge")
+	g.stretch_mode = TextureRect.STRETCH_SCALE
+	top.add_child(UI.at(g, 18, 10, 380, 85))
+	gfill = Panel.new()
+	gfill.mouse_filter = MOUSE_FILTER_IGNORE
+	gfill.add_theme_stylebox_override("panel", UI.box(Color("ff6fae"), 12))
+	top.add_child(UI.at(gfill, 112, 41, 60, 24))
+	top.add_child(UI.at(UI.label("收視率", 27, Color.WHITE, 11, Color("7a4bd0")), 108, 98, 100, 50))
+	rate = UI.label("30%", 48, Color.WHITE, 16, Color("e8408c"))
+	top.add_child(UI.at(rate, 204, 92, 150, 60))
+	combo_l = UI.label("", 40, Color.WHITE, 14, Color("7a4bd0"))
+	combo_l.set_anchors_preset(PRESET_CENTER_TOP)
+	combo_l.offset_left = 230; combo_l.offset_right = 520; combo_l.offset_top = 236; combo_l.offset_bottom = 330
+	top.add_child(combo_l)
+	var pb := UI.button("暫停", _pause, Color("9a8fd8"), 24)
+	pb.set_anchors_preset(PRESET_TOP_RIGHT)
+	pb.offset_left = -128; pb.offset_right = -20; pb.offset_top = 18; pb.offset_bottom = 78
+	top.add_child(pb)
+	pet = UI.pic("chars/pipo_idle")
+	pet.set_anchors_preset(PRESET_BOTTOM_LEFT)
+	pet.offset_left = 16; pet.offset_right = 176; pet.offset_top = -190; pet.offset_bottom = -20
+	top.add_child(pet)
+	bubble = PanelContainer.new()
+	bubble.mouse_filter = MOUSE_FILTER_IGNORE
+	bubble.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.95), 22, 4, UI.PINK, 6))
+	bubble_l = UI.label("", 25)
+	bubble_l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	bubble_l.custom_minimum_size = Vector2(250, 0)
+	bubble.add_child(bubble_l)
+	bubble.set_anchors_preset(PRESET_BOTTOM_LEFT)
+	bubble.grow_vertical = GROW_DIRECTION_BEGIN
+	bubble.offset_left = 18; bubble.offset_right = 312; bubble.offset_top = -210; bubble.offset_bottom = -196
+	bubble.modulate.a = 0.0
+	top.add_child(bubble)
+	flip_btn = Button.new()
+	flip_btn.focus_mode = FOCUS_NONE
+	flip_btn.icon = UI.tex("ui/note_flip")
+	flip_btn.expand_icon = true
+	for k in ["normal", "hover", "pressed", "disabled"]:
+		flip_btn.add_theme_stylebox_override(k, UI.box(Color(1, 1, 1, 0.82), 75, 6, UI.PINK, 8))
+	flip_btn.set_anchors_preset(PRESET_BOTTOM_RIGHT)
+	flip_btn.offset_left = -172; flip_btn.offset_right = -22; flip_btn.offset_top = -176; flip_btn.offset_bottom = -26
+	flip_btn.pressed.connect(flip)
+	top.add_child(flip_btn)
+	var fl := UI.label("翻面", 26, Color.WHITE, 10, Color("d0307a"))
+	fl.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
+	fl.offset_top = -40; fl.offset_bottom = -4
+	flip_btn.add_child(fl)
+
+# ---------- 開始前 ----------
+func _show_tips() -> void:
+	tips = ColorRect.new()
+	tips.color = Color(0.17, 0.07, 0.33, 0.66)
+	add_child(UI.full(tips))
+	var b := Control.new()
+	b.set_anchors_preset(PRESET_CENTER)
+	tips.add_child(b)
+	b.add_child(UI.at(UI.label("怎麼玩？", 46, Color.WHITE, 16, Color("7a4bd0")), -300, -300, 600, 70))
+	for i in 3:
+		var p := UI.panel()
+		b.add_child(UI.at(p, -560 + i * 380, -212, 360, 370))
+		p.add_child(UI.at(UI.pic("ui/" + TIPS[i][0]), 105, 28, 150, 140))
+		p.add_child(UI.at(UI.label(TIPS[i][1], 36, UI.PINK), 10, 180, 340, 50))
+		p.add_child(UI.at(UI.label(TIPS[i][2], 25), 10, 234, 340, 110))
+		UI.pop(p, 0.3 + i * 0.12)
+	b.add_child(UI.at(UI.button("開始直播！", func() -> void:
+		if tips:
+			tips.queue_free()
+			tips = null
+			_count(), UI.PINK, 38), -170, 192, 340, 96))
+
+func _count() -> void:
+	if state == "count":
+		return
+	state = "count"
+	var w := 0.0
+	while not Au.is_ready(args.song):
+		w += get_process_delta_time()
+		if w > 0.4:
+			say("音樂準備中……", 9.0)
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	bubble_until = -1.0
+	for i in [3, 2, 1]:
+		var l := UI.label(str(i), 170, Color.WHITE, 40, UI.PINK)
+		l.set_anchors_preset(PRESET_CENTER)
+		l.offset_left = -200; l.offset_right = 200; l.offset_top = -170; l.offset_bottom = 90
+		add_child(l)
+		UI.pop(l, 0.25)
+		Au.sfx("count")
+		await get_tree().create_timer(0.62).timeout
+		if not is_inside_tree():
+			return
+		l.queue_free()
+	Au.sfx("count_go")
+	state = "play"
+	now = -0.6
+	Au.play(args.song, 1.0, 0.0)
+
+# ---------- 時間 ----------
+func _process(d: float) -> void:
+	clock += d
+	if state == "play":
+		var a := Au.pos()
+		if a >= 0.0:
+			a += StoryManager.offset_ms / 1000.0
+			now += d
+			var e := a - now
+			now = a if absf(e) > 0.12 else now + e * 0.12   # 平滑跟上音樂
+		elif now < -0.05:
+			now += d
+		_judge()
+		_talk()
+		if now > song.length - 0.4:
+			_finish()
+	var before := card
+	card = lerpf(card, target, 1.0 - exp(-d * 26.0))
+	card_v = lerpf(card_v, (card - before) / maxf(d, 0.001), 1.0 - exp(-d * 14.0))
+	sway = lerpf(sway, card - 1.0, 1.0 - exp(-d * 5.0))
+	_idol(d)
+	shown = lerpf(shown, rating(), 1.0 - exp(-d * 5.0))
+	rate.text = "%d%%" % int(round(shown))
+	gfill.size.x = 22.0 + 247.0 * clampf(shown / 100.0, 0.0, 1.0)
+	var full := gauge >= 1.0 and not flipping()
+	flip_btn.pivot_offset = flip_btn.size / 2
+	flip_btn.scale = Vector2.ONE * (1.0 + (0.09 * sin(clock * 9.0) if full else 0.0))
+	flip_btn.modulate = Color.WHITE if full else Color(0.86, 0.84, 0.94, 0.6)
+	pet.position.y = size.y - 190 + sin(clock * 3.0) * 7.0
+	bubble.modulate.a = move_toward(bubble.modulate.a, 1.0 if clock < bubble_until else 0.0, d * 6.0)
+	for i in range(fx.size() - 1, -1, -1):
+		fx[i].t += d
+		if fx[i].t > fx[i].d:
+			fx.remove_at(i)
+	beams.queue_redraw()
+	track.queue_redraw()
+
+func beat() -> float:
+	return (now - song.phase) / P
+
+func flipping() -> bool:
+	return now - flipped < FLIP_SEC and now >= flipped
+
+func rating() -> float:
+	return 30.0 + 70.0 * clampf(0.94 * earned / total + (0.06 if flip_used else 0.0), 0.0, 1.0)
+
+# ---------- 判定 ----------
+func _judge() -> void:
+	for n in notes:
+		if n.st != 0:
+			continue
+		var dt: float = now - n.t
+		if dt < -0.05:
+			break
+		var off := absf(card - n.l)
+		if off < 0.52:
+			n.st = 1
+			_hit("perfect" if dt < 0.03 and off < 0.4 else ("great" if dt < 0.1 else "good"), n.l)
+		elif dt > 0.17:
+			n.st = 2
+			_miss(n.l)
+	for h in holds:
+		h.on = false
+		if now < h.p[0][0] - 0.05 or now > h.p[-1][0] + 0.2:
+			continue
+		h.on = absf(card - path_x(h.p, now)) < 0.62
+		for k in h.ticks:
+			if k.st == 0 and now >= k.t:
+				if absf(card - path_x(h.p, now)) < 0.62:
+					k.st = 1
+					earned += 0.35
+					gauge = minf(1.0, gauge + 0.015)
+					combo += 1
+					best_combo = maxi(best_combo, combo)
+					Au.sfx("tick", 0.6)
+					_spark(card, 3)
+				elif now - k.t > 0.14:
+					k.st = 2
+	if now >= song.flip_at - 3.0 and not flip_used:
+		gauge = 1.0      # 副歌前一定集滿，每個人都能翻面
+
+func _hit(w: String, l: float) -> void:
+	cnt[w] += 1
+	earned += {"perfect": 1.0, "great": 0.9, "good": 0.75}[w]
+	combo += 1
+	best_combo = maxi(best_combo, combo)
+	var was := gauge
+	gauge = minf(1.0, gauge + 0.035)
+	if was < 1.0 and gauge >= 1.0:
+		Au.sfx("ready")
+	Au.sfx("hit%d" % (int(l) * 2 + (combo % 2)), 0.8 if flipping() else 0.6)
+	fx.append({"k": "ring", "l": l, "t": 0.0, "d": 0.45})
+	fx.append({"k": "word", "w": w, "l": l, "t": 0.0, "d": 0.6})
+	_spark(l, 8 if flipping() else 5)
+	if combo % 10 == 0:
+		hop = 0.0
+	_combo()
+
+func _miss(l: float) -> void:
+	cnt.miss += 1
+	if combo >= 5:
+		Au.sfx("miss", 0.6)
+	combo = 0
+	fx.append({"k": "word", "w": "miss", "l": l, "t": 0.0, "d": 0.6})
+	_combo()
+
+func _combo() -> void:
+	combo_l.text = "%d 連擊" % combo if combo >= 4 else ""
+	combo_l.pivot_offset = combo_l.size / 2
+	create_tween().tween_property(combo_l, "scale", Vector2.ONE, 0.16).from(Vector2(1.22, 1.22))
+
+func _spark(l: float, n: int) -> void:
+	for i in n:
+		fx.append({"k": "bit", "l": l, "a": randf() * TAU, "v": randf_range(90, 260), "z": randf_range(14, 34), "c": i % 3, "t": 0.0, "d": randf_range(0.4, 0.75)})
+
+func flip() -> void:
+	if state != "play" or gauge < 1.0 or flipping() or now < 3.0:
+		return
+	flipped = now
+	flip_used = true
+	gauge = 0.0
+	spin = 0.0
+	hop = 0.0
+	Au.sfx("flip")
+	_spark(card, 26)
+	fx.append({"k": "flash", "t": 0.0, "d": 0.4})
+	said["flip_ask"] = true
+	say("小奏：把今晚的星光，全部送給你們——！", 4.0, "kanade")
+
+# ---------- 操作 ----------
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouse:
+		_aim(e.position.x)
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		if clock - last_tap < 0.34:
+			flip()
+			last_tap = -9.0
+		else:
+			last_tap = clock
+
+func _input(e: InputEvent) -> void:
+	if e is InputEventScreenTouch and e.pressed and e.index >= 1:
+		flip()
+	elif e is InputEventKey and e.pressed and not e.echo:
+		match e.keycode:
+			KEY_LEFT, KEY_A: target = maxf(0.0, roundf(target) - 1.0)
+			KEY_RIGHT, KEY_D: target = minf(2.0, roundf(target) + 1.0)
+			KEY_SPACE, KEY_UP, KEY_W: flip()
+			KEY_ESCAPE: _pause()
+
+func _aim(x: float) -> void:
+	target = clampf((x - size.x / 2.0) / lane_w() + 1.0, 0.0, 2.0)
+
+# ---------- 台詞 ----------
+func say(t: String, d := 3.6, who := "pipo") -> void:
+	bubble_l.text = t
+	bubble.reset_size()
+	bubble.offset_top = -196 - bubble.get_combined_minimum_size().y
+	bubble_until = clock + d
+	if who == "pipo":
+		create_tween().tween_property(pet, "scale", Vector2.ONE, 0.25).from(Vector2(1.12, 0.88))
+
+func _talk() -> void:
+	var story: bool = args.mode == "story"
+	for e in [["a", 0.4, "星星掉下來囉！按住小奏的卡片，左右滑到發光的軌道上！", 5.0], ["b", holds[0].p[0][0] - 3.6, "接下來是長長的「舞步長軌」，跟著波浪滑過去！", 4.6], ["c", holds[0].p[-1][0] + 1.4, "小奏：欸？原來跟大家一起打節拍，一點都不會怕耶！", 4.0], ["flip_ask", song.flip_at - 2.2, "最閃亮的副歌來了！快速點兩下，發動「星光翻面」！", 6.0], ["z", song.end - 1.5, "太棒了！最後擺個帥氣的姿勢！", 3.0]]:
+		if not said.has(e[0]) and now >= e[1]:
+			said[e[0]] = true
+			if story or e[0] == "flip_ask":
+				say(e[2], e[3])
+	if story and not said.has("60") and rating() >= 60.0:
+		said["60"] = true
+		if clock > bubble_until - 0.5:
+			say("收視率突破 60% 啦！", 2.6)
+
+# ---------- 小奏 ----------
+func _idol(d: float) -> void:
+	var b := beat() if state == "play" and now > 0.0 else clock * 2.0
+	var f := fposmod(b, 1.0)
+	var sq := exp(-f * 5.0) * 0.022
+	var h := 400.0
+	var w := h * 0.66
+	var y := 34.0
+	if hop >= 0.0:
+		hop += d
+		y -= sin(clampf(hop / 0.5, 0.0, 1.0) * PI) * 46.0
+		if hop > 0.5: hop = -1.0
+	var sx := 1.0
+	if spin >= 0.0:
+		spin += d
+		sx = cos(clampf(spin / 0.7, 0.0, 1.0) * TAU)
+		if spin > 0.7: spin = -1.0
+	if state == "end":
+		y -= absf(sin(clock * 5.0)) * 16.0
+	idol.size = Vector2(w, h)
+	idol.pivot_offset = Vector2(w / 2, h)
+	idol.position = Vector2(size.x / 2 - w / 2 + sway * 70.0, y)
+	idol.scale = Vector2(sx * (1.0 + sq), 1.0 - sq)
+	idol.rotation = sway * 0.05 + sin(b * PI) * 0.028
+	idol.self_modulate = Color(1.12, 1.1, 1.06) if flipping() else Color.WHITE
+
+func _draw_beams() -> void:
+	var W := size.x
+	var hot := flipping()
+	for i in 6:
+		var x := W * (0.08 + i * 0.168)
+		var a := sin(clock * (1.1 + i * 0.13) + i * 1.9) * 0.34
+		var c: Color = [Color("ff6fae"), Color("7fb8ff"), Color("c08bff"), Color("ffd070"), Color("70e8d0"), Color("ff8fd0")][(i + (int(beat()) if hot else 0)) % 6]
+		var k := (0.30 if hot else 0.15) * (0.7 + 0.3 * exp(-fposmod(beat(), 1.0) * 3.0))
+		var e := Vector2(x, -20) + Vector2(sin(a), cos(a)) * 620.0
+		var n := Vector2(cos(a), -sin(a)) * 92.0
+		beams.draw_polygon(PackedVector2Array([Vector2(x - 8, -20), Vector2(x + 8, -20), e + n, e - n]), PackedColorArray([Color(c, k), Color(c, k), Color(c, 0), Color(c, 0)]))
+
+# ---------- 軌道 ----------
+func lane_w() -> float:
+	return 176.0
+
+func jy() -> float:
+	return size.y - 128.0
+
+func hy() -> float:
+	return size.y * 0.40
+
+## 深度 z（1＝剛出現，0＝判定圈）→ [畫面 y, 縮放]
+func proj(z: float) -> Vector2:
+	var s := 1.0 / (1.0 + maxf(z, -0.22) * (1.0 / FAR - 1.0))
+	return Vector2(hy() + (jy() - hy()) * (s - FAR) / (1.0 - FAR), s)
+
+func pt(l: float, z: float) -> Vector2:
+	var p := proj(z)
+	return Vector2(size.x / 2 + (l - 1.0) * lane_w() * p.y, p.x)
+
+func _draw_track() -> void:
+	var c := track
+	var hot := flipping()
+	var zs := [1.0, 0.7, 0.42, 0.2, 0.0, -0.2]
+	for l in 3:
+		var col: Color = LANE_COL[l] if not hot else Color.from_hsv(fposmod(clock * 0.25 + l * 0.17, 1.0), 0.38, 1.0)
+		for i in zs.size() - 1:
+			var a0: float = 0.72 * (1.0 - zs[i]) + (0.06 if hot else 0.0)
+			var a1: float = 0.72 * (1.0 - maxf(zs[i + 1], 0.0)) + (0.06 if hot else 0.0)
+			c.draw_polygon(PackedVector2Array([pt(l - 0.5, zs[i]), pt(l + 0.5, zs[i]), pt(l + 0.5, zs[i + 1]), pt(l - 0.5, zs[i + 1])]),
+				PackedColorArray([Color(col, a0), Color(col, a0), Color(col.lightened(0.25), a1), Color(col.lightened(0.25), a1)]))
+	for i in 4:
+		for j in zs.size() - 1:
+			var e := i == 0 or i == 3
+			c.draw_line(pt(i - 0.5, zs[j]), pt(i - 0.5, zs[j + 1]), Color(1.0, 0.86, 0.5, (1.0 - zs[j]) * 0.95 + 0.05) if e else Color(1, 1, 1, (1.0 - zs[j]) * 0.75), 5.0 if e else 2.5, true)
+	if state in ["play", "pause", "end"]:
+		var b0 := ceili((now - song.phase) / P)
+		for i in 8:
+			var z: float = (song.phase + (b0 + i) * P - now) / approach
+			if z < 1.0 and z > 0.0:
+				c.draw_line(pt(-0.5, z), pt(2.5, z), Color(1, 1, 1, 0.5 * (1.0 - z)), 2.0, true)
+	# 判定圈
+	for l in 3:
+		var p := pt(l, 0.0)
+		var on := 1.0 - clampf(absf(card - l) * 2.0, 0.0, 1.0)
+		var r := 74.0 + on * 10.0 + exp(-fposmod(beat(), 1.0) * 4.0) * 5.0
+		c.draw_set_transform(p, 0.0, Vector2(1.0, 0.5))
+		c.draw_texture_rect(tex[["ring_pink", "ring_white", "ring_blue"][l]], Rect2(-r, -r, r * 2, r * 2), false, Color(1, 1, 1, 0.8 + on * 0.2))
+		c.draw_set_transform(Vector2.ZERO)
+	for h in holds:
+		_draw_hold(h)
+	for i in range(notes.size() - 1, -1, -1):
+		var n: Dictionary = notes[i]
+		var z: float = (n.t - now) / approach
+		if n.st == 1 or z > 1.0 or z < -0.14:
+			continue
+		var p := pt(n.l, z)
+		var s := proj(z).y
+		var r := 58.0 * s
+		var a := clampf((1.0 - z) * 5.0, 0.0, 1.0) * (0.35 if n.st == 2 else 1.0)
+		c.draw_set_transform(p, 0.0, Vector2(1.0, 0.34))
+		c.draw_circle(Vector2.ZERO, r * 0.9, Color(0.3, 0.1, 0.5, 0.3 * a))
+		c.draw_set_transform(p + Vector2(0, -r * 0.62), sin(clock * 4.0 + i) * 0.12)
+		c.draw_texture_rect(tex[["note_star", "ico_star", "note_heart"][int(n.l)]], Rect2(-r, -r, r * 2, r * 2), false, Color(1, 1, 1, a))
+		c.draw_set_transform(Vector2.ZERO)
+	_draw_card()
+	_draw_fx()
+
+func _draw_hold(h: Dictionary) -> void:
+	var a: float = maxf(h.p[0][0], now - 0.02)
+	var b: float = minf(h.p[-1][0], now + approach)
+	if a >= b:
+		return
+	var L := PackedVector2Array()
+	var R := PackedVector2Array()
+	var C := PackedColorArray()
+	var n := 26
+	for i in n + 1:
+		var t := lerpf(a, b, float(i) / n)
+		var z := (t - now) / approach
+		var x := path_x(h.p, t)
+		L.append(pt(x - 0.27, z))
+		R.append(pt(x + 0.27, z))
+		C.append(Color.from_hsv(fposmod(t * 0.35 - clock * 0.3, 1.0), 0.45 if h.on else 0.36, 1.0, (0.96 if h.on else 0.8) * clampf((1.0 - z) * 4.0, 0.0, 1.0)))
+	for i in n:
+		track.draw_polygon(PackedVector2Array([L[i], R[i], R[i + 1], L[i + 1]]), PackedColorArray([C[i], C[i], C[i + 1], C[i + 1]]))
+	track.draw_polyline(L, Color(1, 1, 1, 0.95), 4.0, true)
+	track.draw_polyline(R, Color(1, 1, 1, 0.95), 4.0, true)
+	for k in h.ticks:
+		if k.st == 0 and k.t > now and k.t < now + approach:
+			var z: float = (k.t - now) / approach
+			var p := pt(k.l, z)
+			var r := 17.0 * proj(z).y
+			track.draw_texture_rect(tex.ico_star, Rect2(p - Vector2(r, r), Vector2(r, r) * 2), false, Color(1, 1, 1, 1.0 - z * 0.7))
+
+func _draw_card() -> void:
+	var p := pt(card, 0.0) + Vector2(0, 30 + sin(clock * 5.0) * 2.0)
+	var hot := flipping()
+	var k := 1.0
+	if spin >= 0.0:
+		k = cos(clampf(spin / 0.7, 0.0, 1.0) * TAU)
+	if hot or gauge >= 1.0:
+		var r := 116.0 + sin(clock * 8.0) * 6.0
+		track.draw_set_transform(p, clock * 0.9)
+		track.draw_texture_rect(tex.burst, Rect2(-r, -r, r * 2, r * 2), false, Color(1, 1, 1, 0.95 if hot else 0.6))
+	track.draw_set_transform(p + Vector2(4, 8), card_v * 0.045, Vector2(k, 1.0))
+	track.draw_rect(Rect2(-54, -72, 108, 144), Color(0.25, 0.08, 0.4, 0.32))
+	track.draw_set_transform(p, clampf(card_v * 0.045, -0.35, 0.35), Vector2(k, 1.0))
+	track.draw_texture_rect(tex.card, Rect2(-57, -76, 114, 152), false, Color(1.15, 1.12, 1.0) if hot else Color.WHITE)
+	track.draw_set_transform(Vector2.ZERO)
+
+func _draw_fx() -> void:
+	var font := get_theme_default_font()
+	for e in fx:
+		var k: float = e.t / e.d
+		match e.k:
+			"ring":
+				var r := 60.0 + 80.0 * k
+				track.draw_set_transform(pt(e.l, 0.0), 0.0, Vector2(1, 0.62))
+				track.draw_arc(Vector2.ZERO, r, 0, TAU, 40, Color(1, 1, 1, 1.0 - k), 9.0 * (1.0 - k) + 1.0, true)
+				track.draw_set_transform(Vector2.ZERO)
+			"bit":
+				var p: Vector2 = pt(e.l, 0.0) + Vector2.from_angle(e.a) * e.v * k * Vector2(1, 0.8) + Vector2(0, 160.0 * k * k - 60.0 * k)
+				var z: float = e.z * (1.0 - k * 0.5)
+				track.draw_texture_rect(tex[["ico_star", "ico_heart", "ico_note"][e.c]], Rect2(p - Vector2(z, z) / 2, Vector2(z, z)), false, Color(1, 1, 1, 1.0 - k * k))
+			"word":
+				var w: Array = WORD[e.w]
+				var s := 38
+				var p := pt(e.l, 0.0) + Vector2(-140, -84 - 34.0 * k)
+				var a := 1.0 - k * k
+				track.draw_string_outline(font, p, w[0], HORIZONTAL_ALIGNMENT_CENTER, 280, s, 14, Color(1, 1, 1, a))
+				track.draw_string(font, p, w[0], HORIZONTAL_ALIGNMENT_CENTER, 280, s, Color(w[1], a))
+			"flash":
+				track.draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.95, 1, 0.75 * (1.0 - k)))
+
+# ---------- 暫停與結算 ----------
+func _pause() -> void:
+	if state != "play":
+		return
+	state = "pause"
+	var at := maxf(0.0, now)
+	Au.stop(0.05)
+	var d := UI.dialog(self, 560, 420)
+	d[1].add_child(UI.at(UI.label("暫停中", 44), 30, 28, 500, 64))
+	d[1].add_child(UI.at(UI.button("繼續", func() -> void:
+		d[0].queue_free()
+		# 倒退 1.5 秒讓手指準備好，已經算過的音符不會重算
+		now = maxf(0.0, at - 1.5)
+		state = "play"
+		Au.play(args.song, 1.0, now), UI.PINK, 32), 110, 112, 340, 82))
+	d[1].add_child(UI.at(UI.button("重新開始", func() -> void: main.go("live", args), Color("5b8def"), 28), 110, 210, 340, 74))
+	d[1].add_child(UI.at(UI.button("離開", func() -> void: main.go("menu" if args.mode == "story" else "free"), Color("9a8fd8"), 28), 110, 300, 340, 74))
+
+func _finish() -> void:
+	if state == "end":
+		return
+	state = "end"
+	StoryManager.tutorial_done = true
+	var r := rating()
+	var res := {"rating": r, "resonance": false, "flip": flip_used}
+	StoryManager.last_live = res
+	var key: String = "%s_%s" % [args.song, args.diff]
+	var b: Dictionary = StoryManager.best.get(key, {"rating": 0.0, "combo": 0})
+	var record: bool = r > b.rating
+	StoryManager.best[key] = {"rating": maxf(r, b.rating), "combo": maxi(best_combo, int(b.combo))}
+	var gain := int(r * 2.0) + (cnt.perfect as int)
+	StoryManager.points += gain
+	StoryManager.save_game()
+	Au.stop(0.8)
+	Au.sfx("applause")
+	for i in 3:
+		_spark(i, 20)
+	await get_tree().create_timer(1.3).timeout
+	if not is_inside_tree():
+		return
+	var d := UI.dialog(self, 860, 560)
+	var p: Control = d[1]
+	p.add_child(UI.at(UI.label("直播成功！" if r >= 60.0 else "第一次也很棒！", 46, UI.PINK), 30, 18, 800, 60))
+	p.add_child(UI.at(UI.label("收視率", 30, Color("8d7aa8")), 60, 104, 380, 44))
+	var big := UI.label("0%", 116, Color("ff4f9a"), 20, Color("ffe0ee"))
+	p.add_child(UI.at(big, 40, 140, 420, 150))
+	create_tween().tween_method(func(v: float) -> void: big.text = "%d%%" % int(round(v)), 30.0, r, 1.0).set_ease(Tween.EASE_OUT)
+	if record:
+		p.add_child(UI.at(UI.label("新紀錄！", 32, Color.WHITE, 12, Color("f0a020")), 150, 288, 200, 48))
+	var y := 88
+	for w in ["perfect", "great", "good", "miss"]:
+		p.add_child(UI.at(UI.label(WORD[w][0] if w != "miss" else "MISS", 30, WORD[w][1]), 470, y, 200, 44))
+		p.add_child(UI.at(UI.label(str(cnt[w]), 32), 680, y, 120, 44))
+		y += 46
+	p.add_child(UI.at(UI.label("最高連擊", 28), 470, y + 4, 200, 44))
+	p.add_child(UI.at(UI.label(str(best_combo), 32), 680, y + 4, 120, 44))
+	p.add_child(UI.at(UI.label("獲得星光 ＋%d" % gain, 28, Color("d07a10")), 470, y + 44, 330, 40))
+	if args.mode == "story":
+		p.add_child(UI.at(UI.label("達到 85%，隱藏花絮解鎖！" if r >= 85.0 else "85% 可以解鎖隱藏花絮，要再挑戰嗎？", 26, Color("8d7aa8")), 40, 382, 780, 40))
+	p.add_child(UI.at(UI.button("再玩一次", func() -> void: main.go("live", args), Color("5b8def"), 32), 90, 424, 310, 92))
+	p.add_child(UI.at(UI.button("繼續" if args.mode == "story" else "回自由舞台", go_on, UI.PINK, 34), 450, 424, 320, 92))
+
+func go_on() -> void:
+	if args.mode == "story":
+		main.go("story", {"ep": args.ep, "node": args.node})
+	else:
+		main.go("free", {"diff": ["EASY", "NORMAL", "HARD"].find(args.diff)})

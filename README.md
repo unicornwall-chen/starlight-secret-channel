@@ -1,0 +1,31 @@
+# 星光秘密頻道 Starlight Secret Channel
+
+放學後，撿到一張發光的卡片……變身秘密偶像，跟著節拍一起閃閃發光！
+Godot 4.5.1 製作的劇情＋音樂節奏＋卡片收集遊戲。WALLDY STUDIO
+
+**網頁版：https://unicornwall-chen.github.io/starlight-secret-channel/**（手機請轉橫）
+
+## 目前進度（v0.1）
+- 第 1 集《放學後的神秘頻道！》完整可玩：劇情、2 個選項、LIVE、隱藏花絮、下集預告
+- 自由舞台：《放學後的秘密星光！》簡單／普通／困難
+- 抽卡、卡片收藏、偶像衣櫃、設定（音量、節拍校正）
+
+## 操作
+| 動作 | 手機 | 電腦 |
+|---|---|---|
+| 接星光、跟波浪 | 手指按住左右滑 | 滑鼠移動，或 ← → |
+| 星光翻面 | 快速點兩下，或按「翻面」 | 空白鍵 |
+
+## 檔案
+| 位置 | 內容 |
+|---|---|
+| `story/e01.txt` | 劇本（要改台詞改這裡），執行 `python3 tools/build_story.py` 轉成遊戲資料 |
+| `data/charts/` | 譜面，由 `tools/build_chart.py` 產生 |
+| `web/music/` | 歌曲與背景音樂 |
+| `tools/bot.gd` | 自動試玩：上傳後會先自動玩完第 1 集，走不完就不會發佈 |
+
+改完推送到 `main`，約 3 分鐘後網頁版會自動更新。
+
+## 素材
+- 圖片：Google Gemini 生成；音效：程式合成
+- 字型：[jf open 粉圓](https://github.com/justfont/open-huninn-font)（SIL OFL 1.1，授權文件在 `assets/fonts/`）
