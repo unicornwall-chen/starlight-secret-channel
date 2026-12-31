@@ -88,7 +88,7 @@ func run() -> void:
 	await shot("s_album1")
 	await go("wardrobe")
 	if shots != "":
-		StoryManager.cleared = {"e01": {"rating": 88.0, "secret": false}, "e02": {"rating": 88.0, "secret": false}, "e03": {"rating": 88.0, "secret": false}}
+		StoryManager.cleared = {"e01": {"rating": 88.0, "secret": false}, "e02": {"rating": 88.0, "secret": false}, "e03": {"rating": 88.0, "secret": false}, "e04": {"rating": 88.0, "secret": false}, "e05": {"rating": 88.0, "secret": false}, "e06": {"rating": 88.0, "secret": false}}
 		await go("wardrobe")
 		await shot("s_wardrobe3")
 		for j in [0, 7, 9]:
@@ -97,7 +97,7 @@ func run() -> void:
 			for i in 5:
 				await w(0.99)
 				await shot("d_%d_%d" % [j, i])
-		for i in 3:
+		for i in 6:
 			await go("free", {"song": "song_0%d" % (i + 1)})
 			await w(0.6)
 			await shot("s_free%d" % (i + 1))
@@ -127,6 +127,11 @@ func run() -> void:
 			await need(StoryManager.owned.has(x.id), "沒有拿到過關卡片 " + x.id)
 		if e.id == "e02":
 			await need(StoryManager.flags.candy == ["bubble", "bounce"][pick], "舞台機關沒有記住")
+		if e.id == "e05":
+			await need(StoryManager.flags.page == ["deer", "band"][pick], "畫冊選項沒有記住")
+			await need(skill < 1.0 or L.pages == 6, "畫冊沒有全部畫完")
+		if e.id == "e06":
+			await need(skill < 1.0 or L.claps == 11, "拍手沒有全部接到")
 		if e.id == "e04":
 			await need(StoryManager.flags.team == ["星光閃電", "雙星合拍"][pick], "隊名沒有記住")
 			await need(L.resonance, "雙卡共鳴沒有成功")
@@ -200,8 +205,12 @@ func play_live(c: Control) -> void:
 		c._count()
 	var fl: float = c.song.flip_at
 	var marks := [2.0, 14.0, 15.0, 19.5, 22.6, fl - 1.2, fl + 0.3, fl + 0.6, fl + 1.4, fl + 2.6, fl + 4.0, fl + 6.0, fl + 14.0]
+	if not c.claps.is_empty(): marks.append_array([5.0, 6.2, 18.2, 26.5, 44.0]); marks.sort()
 	while c.state != "end":
 		await get_tree().process_frame
+		for q in c.claps:
+			if q.st == 0 and c.now >= q.t and hash(int(q.t * 1000)) % 100 < skill * 100.0:
+				c.clap()
 		var best := 99.0
 		var lane: float = c.target
 		for h in c.holds:

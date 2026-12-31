@@ -1,0 +1,1008 @@
+{
+ "episode_id": "e06",
+ "title": "暴風雨的直播大停電！",
+ "start_node": "n001",
+ "nodes": {
+  "n001": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "theme",
+   "vol": 0.8,
+   "next": "n002"
+  },
+  "n002": {
+   "type": "title",
+   "no": 6,
+   "text": "暴風雨的直播大停電！",
+   "next": "n003"
+  },
+  "n003": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "crown",
+   "vol": 0.8,
+   "next": "n004"
+  },
+  "n004": {
+   "type": "bg",
+   "bg_id": "living_room_storm",
+   "next": "n005"
+  },
+  "n005": {
+   "type": "rain",
+   "on": true,
+   "next": "n006"
+  },
+  "n006": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "thunder",
+   "next": "n007"
+  },
+  "n007": {
+   "type": "place",
+   "text": "星野家客廳・週五傍晚 5:45",
+   "next": "n008"
+  },
+  "n008": {
+   "type": "say",
+   "speaker": "",
+   "text": "窗外狂風暴雨，樹影搖來搖去，連玻璃都被吹得喀喀作響。",
+   "next": "n009"
+  },
+  "n009": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "beep",
+   "next": "n010"
+  },
+  "n010": {
+   "type": "say",
+   "speaker": "新聞主播",
+   "text": "提醒各位觀眾，今年最強的「大嘴鳥颱風」，目前正掠過本市外海……",
+   "next": "n011"
+  },
+  "n011": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_worry",
+   "anim": "",
+   "next": "n012"
+  },
+  "n012": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哇……風好大喔。今天的直播，還能順利開始嗎？",
+   "next": "n013"
+  },
+  "n013": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "tv_buzz",
+   "next": "n014"
+  },
+  "n014": {
+   "type": "fx",
+   "fx": "shake",
+   "long": false,
+   "next": "n015"
+  },
+  "n015": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "thud",
+   "next": "n016"
+  },
+  "n016": {
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_panic",
+   "anim": "fly",
+   "next": "n017"
+  },
+  "n017": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "小奏！快點進棚！",
+   "next": "n018"
+  },
+  "n018": {
+   "type": "say",
+   "speaker": "",
+   "text": "嗶啵跌跌撞撞，從電視螢幕裡滾了出來！",
+   "next": "n019"
+  },
+  "n019": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "今天的雲端訊號塔被颱風吹得晃來晃去，全頻道只剩妳家這一區訊號還連得上！拜託妳了，小奏！",
+   "next": "n020"
+  },
+  "n020": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_brave",
+   "anim": "bounce",
+   "next": "n021"
+  },
+  "n021": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "沒問題！越是下大雨的夜晚，大家一定越想看閃亮亮的節目！",
+   "next": "n022"
+  },
+  "n022": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "我們出發吧！",
+   "next": "n023"
+  },
+  "n023": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n024"
+  },
+  "n024": {
+   "type": "rain",
+   "on": false,
+   "next": "n025"
+  },
+  "n025": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "transport",
+   "next": "n026"
+  },
+  "n026": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n027"
+  },
+  "n027": {
+   "type": "bg",
+   "bg_id": "stage_studio",
+   "next": "n028"
+  },
+  "n028": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "neon",
+   "vol": 0.8,
+   "next": "n029"
+  },
+  "n029": {
+   "type": "place",
+   "text": "雲端星光攝影棚・傍晚 5:58",
+   "next": "n030"
+  },
+  "n030": {
+   "type": "char",
+   "slot": "center",
+   "art": "kanade_d4",
+   "anim": "bounce",
+   "next": "n031"
+  },
+  "n031": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "呼——趕上了！今天的攝影棚，感覺比平常安靜好多喔……",
+   "next": "n032"
+  },
+  "n032": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_idle",
+   "anim": "bounce",
+   "next": "n033"
+  },
+  "n033": {
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_idle",
+   "anim": "",
+   "next": "n034"
+  },
+  "n034": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "clap",
+   "next": "n035"
+  },
+  "n035": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "啪、啪、啪！哎呀呀～颱風天還要一個人硬撐，真是辛苦呢～",
+   "next": "n036"
+  },
+  "n036": {
+   "type": "char",
+   "slot": "center",
+   "art": "kanade_e1",
+   "anim": "shiver",
+   "next": "n037"
+  },
+  "n037": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "蜜兒前輩、小凪前輩？！妳們怎麼會在這裡？",
+   "next": "n038"
+  },
+  "n038": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_sing",
+   "anim": "",
+   "next": "n039"
+  },
+  "n039": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "我跟小凪待在排練室太無聊，想說來看看沒有里歐罩著的小新人，今天會不會緊張到哭出來呀。",
+   "next": "n040"
+  },
+  "n040": {
+   "type": "say",
+   "speaker": "小凪",
+   "text": "……主電源只剩 12%。撐不過兩分鐘。",
+   "next": "n041"
+  },
+  "n041": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_panic",
+   "anim": "fly",
+   "next": "n042"
+  },
+  "n042": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "咦咦咦？！只剩 12%？！可、可是已經六點整了，直播紅燈亮起來了啦——！",
+   "next": "n043"
+  },
+  "n043": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "",
+   "vol": 1.0,
+   "next": "n044"
+  },
+  "n044": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "thunder",
+   "next": "n045"
+  },
+  "n045": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n046"
+  },
+  "n046": {
+   "type": "fx",
+   "fx": "shake",
+   "long": false,
+   "next": "n047"
+  },
+  "n047": {
+   "type": "say",
+   "speaker": "",
+   "text": "轟隆隆隆——！",
+   "next": "n048"
+  },
+  "n048": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "power_off",
+   "next": "n049"
+  },
+  "n049": {
+   "type": "dim",
+   "a": 0.82,
+   "next": "n050"
+  },
+  "n050": {
+   "type": "say",
+   "speaker": "",
+   "text": "喀滋！啪！整座攝影棚，陷入一片漆黑。",
+   "next": "n051"
+  },
+  "n051": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "完了完了完了！！主電源跳掉了！沒音樂、沒燈光、沒特效！",
+   "next": "n052"
+  },
+  "n052": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "收視率正在往下狂掉——80%……60%……45%……小奏，我們只好宣布停播了啦！！",
+   "next": "n053"
+  },
+  "n053": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_idle",
+   "anim": "",
+   "next": "n054"
+  },
+  "n054": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "哎呀，看來老天爺都叫妳收工囉。小凪，我們回去喝熱可可吧？",
+   "next": "n055"
+  },
+  "n055": {
+   "type": "danmaku",
+   "messages": [
+    "好黑喔……",
+    "打雷好可怕",
+    "訊號斷了嗎？",
+    "我不敢一個人",
+    "小奏還在嗎？"
+   ],
+   "next": "n056"
+  },
+  "n056": {
+   "type": "say",
+   "speaker": "",
+   "text": "螢幕的角落，小朋友們害怕打雷的彈幕，一條一條飄了過去。",
+   "next": "n057"
+  },
+  "n057": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n058"
+  },
+  "n058": {
+   "type": "dim",
+   "a": 0.0,
+   "next": "n059"
+  },
+  "n059": {
+   "type": "cg",
+   "cg_id": "cg_e06_blackout",
+   "next": "n060"
+  },
+  "n060": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "ding",
+   "next": "n061"
+  },
+  "n061": {
+   "type": "say",
+   "speaker": "",
+   "text": "小奏雙手緊緊握住胸口那張還散發著微弱光芒的星光放送卡，往前用力踏出一步！",
+   "next": "n062"
+  },
+  "n062": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "不要停播！嗶啵，把備用電池的鏡頭對準我！",
+   "next": "n063"
+  },
+  "n063": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "沒有電，但我還有嘴巴、有雙手，還有這張卡的一點點微光啊！",
+   "next": "n064"
+  },
+  "n064": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "外面雷聲這麼大，大家一定都很害怕——我才不要在這種時候，把螢幕關掉！",
+   "next": "n065"
+  },
+  "n065": {
+   "type": "choice",
+   "prompt": "在漆黑又沒有伴奏的鏡頭前，小奏決定用什麼方式打破沉默？",
+   "options": [
+    {
+     "label": "把卡片貼在胸口：「大家別怕雷聲！來，跟我一起拍手打節拍！」",
+     "effects": {
+      "genki": 2
+     },
+     "next": "n066"
+    },
+    {
+     "label": "做鬼臉：「嘿嘿，其實今天是『星光露營停電特別企劃』！」",
+     "effects": {
+      "surprise": 2
+     },
+     "next": "n069"
+    }
+   ]
+  },
+  "n066": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "clap",
+   "next": "n067"
+  },
+  "n067": {
+   "type": "danmaku",
+   "messages": [
+    "我在拍手了！",
+    "啪！啪！啪！",
+    "小奏的卡片像螢火蟲一樣好漂亮！",
+    "不怕了！"
+   ],
+   "next": "n068"
+  },
+  "n068": {
+   "type": "say",
+   "speaker": "",
+   "text": "啪、啪、啪……看不見的地方，好多好多小小的掌聲響了起來。",
+   "next": "n072"
+  },
+  "n069": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "誰怕打雷，誰就輸囉！",
+   "next": "n070"
+  },
+  "n070": {
+   "type": "danmaku",
+   "messages": [
+    "哈哈哈被嚇到了啦！",
+    "露營特輯好酷！",
+    "我也要拿手電筒照天花板！",
+    "不怕了！"
+   ],
+   "next": "n071"
+  },
+  "n071": {
+   "type": "say",
+   "speaker": "",
+   "text": "黑漆漆的彈幕裡，一下子冒出了滿滿的笑聲。",
+   "next": "n072"
+  },
+  "n072": {
+   "type": "say",
+   "speaker": "",
+   "text": "小奏閉上眼睛，在黑暗裡，清澈又溫柔地唱出了第一句——",
+   "next": "n073"
+  },
+  "n073": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "♪ 窗外的雨滴啪啦啪啦響，黑漆漆的夜裡別慌張～",
+   "next": "n074"
+  },
+  "n074": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "♪ 只要閉上眼睛數到三，小小的星火就會發光～",
+   "next": "n075"
+  },
+  "n075": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "crystal",
+   "next": "n076"
+  },
+  "n076": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n077"
+  },
+  "n077": {
+   "type": "say",
+   "speaker": "",
+   "text": "叮——！一道純淨得像水晶一樣的冰藍色琴聲，忽然在黑暗裡響起！",
+   "next": "n078"
+  },
+  "n078": {
+   "type": "bg",
+   "bg_id": "stage_studio",
+   "next": "n079"
+  },
+  "n079": {
+   "type": "dim",
+   "a": 0.55,
+   "next": "n080"
+  },
+  "n080": {
+   "type": "char",
+   "slot": "center",
+   "art": "kanade_e2",
+   "anim": "",
+   "next": "n081"
+  },
+  "n081": {
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_d1",
+   "anim": "bounce",
+   "next": "n082"
+  },
+  "n082": {
+   "type": "say",
+   "speaker": "小凪",
+   "text": "……清唱太單調了。而且，妳的音準掉了一點點。",
+   "next": "n083"
+  },
+  "n083": {
+   "type": "say",
+   "speaker": "小凪",
+   "text": "我只是順手幫妳對音。",
+   "next": "n084"
+  },
+  "n084": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_jump",
+   "anim": "jump",
+   "next": "n085"
+  },
+  "n085": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "pop",
+   "next": "n086"
+  },
+  "n086": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "唉呀呀～既然小凪都出手了，那我就用腳步，幫妳踩出超強的節拍！",
+   "next": "n087"
+  },
+  "n087": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_sing",
+   "anim": "bounce",
+   "next": "n088"
+  },
+  "n088": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "這可是皇冠薔薇限時免費大放送！敢跟不上我的速度，我就把妳的布丁全吃光！",
+   "next": "n089"
+  },
+  "n089": {
+   "type": "choice",
+   "prompt": "看見強敵組居然跳出來幫自己伴奏，小奏激動地喊——",
+   "options": [
+    {
+     "label": "「蜜兒前輩！小凪前輩！妳們兩個根本就是大好人嘛！！」",
+     "effects": {
+      "genki": 2
+     },
+     "next": "n090"
+    },
+    {
+     "label": "「太帥了！！我絕對不會輸給妳們的節拍！一起照亮全鎮吧！」",
+     "effects": {
+      "sync": 2
+     },
+     "next": "n093"
+    }
+   ]
+  },
+  "n090": {
+   "type": "char",
+   "slot": "center",
+   "art": "kanade_d5",
+   "anim": "jump",
+   "next": "n091"
+  },
+  "n091": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_idle",
+   "anim": "shiver",
+   "next": "n092"
+  },
+  "n092": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "誰、誰是大好人啦！我這是為了維護播出品質！",
+   "next": "n096"
+  },
+  "n093": {
+   "type": "char",
+   "slot": "center",
+   "art": "kanade_d1",
+   "anim": "jump",
+   "next": "n094"
+  },
+  "n094": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_jump",
+   "anim": "jump",
+   "next": "n095"
+  },
+  "n095": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "哈哈！這句話我愛聽！看招吧，高速節奏來了！",
+   "next": "n096"
+  },
+  "n096": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n097"
+  },
+  "n097": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "備用電池鏡頭，對準！雖然什麼燈都沒有……但是，「雨夜清唱特別節目」，正式開播——！",
+   "next": "n098"
+  },
+  "n098": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count_go",
+   "next": "n099"
+  },
+  "n099": {
+   "type": "live",
+   "song_id": "song_06",
+   "stage_id": "stage_studio",
+   "difficulty": "NORMAL",
+   "next": "n100"
+  },
+  "n100": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n101"
+  },
+  "n101": {
+   "type": "dim",
+   "a": 0.0,
+   "next": "n102"
+  },
+  "n102": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "backstage",
+   "vol": 1.0,
+   "next": "n103"
+  },
+  "n103": {
+   "type": "bg",
+   "bg_id": "backstage",
+   "next": "n104"
+  },
+  "n104": {
+   "type": "place",
+   "text": "攝影棚後台・直播結束",
+   "next": "n105"
+  },
+  "n105": {
+   "type": "char",
+   "slot": "center",
+   "art": "kanade_e4",
+   "anim": "bounce",
+   "next": "n106"
+  },
+  "n106": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_idle",
+   "anim": "",
+   "next": "n107"
+  },
+  "n107": {
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_idle",
+   "anim": "",
+   "next": "n108"
+  },
+  "n108": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n109"
+  },
+  "n109": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "停電竟然還能衝到 {rating}% 收視率！",
+   "next": "n110"
+  },
+  "n110": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "觀眾留言都在刷「原來皇冠薔薇的蜜兒跟小凪超溫柔的！」！",
+   "next": "n111"
+  },
+  "n111": {
+   "type": "danmaku",
+   "messages": [
+    "蜜兒好溫柔！",
+    "小凪的琴聲好美",
+    "拍手拍到手好紅！",
+    "不怕打雷了！",
+    "停電特輯再來一次！"
+   ],
+   "next": "n112"
+  },
+  "n112": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_sing",
+   "anim": "shiver",
+   "next": "n113"
+  },
+  "n113": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "喂！誰准觀眾說我溫柔的！我是高冷小惡魔系耶！",
+   "next": "n114"
+  },
+  "n114": {
+   "type": "char",
+   "slot": "center",
+   "art": "kanade_d3",
+   "anim": "bounce",
+   "next": "n115"
+  },
+  "n115": {
+   "type": "say",
+   "speaker": "",
+   "text": "小奏笑嘻嘻地，把兩盒溫熱的草莓牛奶塞到兩人手裡。",
+   "next": "n116"
+  },
+  "n116": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "今天真的超級超級謝謝妳們！",
+   "next": "n117"
+  },
+  "n117": {
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_d4",
+   "anim": "",
+   "next": "n118"
+  },
+  "n118": {
+   "type": "say",
+   "speaker": "小凪",
+   "text": "……草莓牛奶，很好喝。妳的清唱，也不差。",
+   "next": "n119"
+  },
+  "n119": {
+   "type": "say",
+   "speaker": "小凪",
+   "text": "今天算妳及格。",
+   "next": "n120"
+  },
+  "n120": {
+   "type": "card",
+   "cards": [
+    "card_mieru_01",
+    "card_nagi_01"
+   ],
+   "next": "n121"
+  },
+  "n121": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_idle",
+   "anim": "bounce",
+   "next": "n122"
+  },
+  "n122": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "哼，下禮拜正式對決，我們還是會全力把妳打趴的！",
+   "next": "n123"
+  },
+  "n123": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_jump",
+   "anim": "jump",
+   "next": "n124"
+  },
+  "n124": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "對了，妳最後那個高音拉得很漂亮喔，小新人！",
+   "next": "n125"
+  },
+  "n125": {
+   "type": "char",
+   "slot": "center",
+   "art": "kanade_d1",
+   "anim": "jump",
+   "next": "n126"
+  },
+  "n126": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嗯！我也不會輸的！",
+   "next": "n127"
+  },
+  "n127": {
+   "type": "branch",
+   "rule": "backstage_check",
+   "min_rating": 90.0,
+   "need": "",
+   "true_next": "n128",
+   "false_next": "n144"
+  },
+  "n128": {
+   "type": "label",
+   "name": "secret",
+   "next": "n129"
+  },
+  "n129": {
+   "type": "secret",
+   "text": "莉莉絲的無奈嘆息",
+   "next": "n130"
+  },
+  "n130": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n131"
+  },
+  "n131": {
+   "type": "bg",
+   "bg_id": "stage_rose",
+   "next": "n132"
+  },
+  "n132": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "crown",
+   "vol": 0.7,
+   "next": "n133"
+  },
+  "n133": {
+   "type": "place",
+   "text": "皇冠薔薇・專屬舞台",
+   "next": "n134"
+  },
+  "n134": {
+   "type": "char",
+   "slot": "left",
+   "art": "spade_angry",
+   "anim": "fly",
+   "next": "n135"
+  },
+  "n135": {
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_idle",
+   "anim": "",
+   "next": "n136"
+  },
+  "n136": {
+   "type": "say",
+   "speaker": "黑桃",
+   "text": "喵啊啊！蜜兒跟小凪居然跑去幫那個笨蛋新人伴奏了喵！",
+   "next": "n137"
+  },
+  "n137": {
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_idle",
+   "anim": "",
+   "next": "n138"
+  },
+  "n138": {
+   "type": "say",
+   "speaker": "小凪",
+   "text": "（默默舉起空掉的草莓牛奶盒）……她給了我這個。",
+   "next": "n139"
+  },
+  "n139": {
+   "type": "char",
+   "slot": "left",
+   "art": "spade_blush",
+   "anim": "shiver",
+   "next": "n140"
+  },
+  "n140": {
+   "type": "say",
+   "speaker": "黑桃",
+   "text": "一、一盒牛奶就被收買了喵？！",
+   "next": "n141"
+  },
+  "n141": {
+   "type": "say",
+   "speaker": "莉莉絲",
+   "text": "……算了。如果這種程度的危機都撐不過，就不配當我的對手了。",
+   "next": "n142"
+  },
+  "n142": {
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_d1",
+   "anim": "bounce",
+   "next": "n143"
+  },
+  "n143": {
+   "type": "say",
+   "speaker": "莉莉絲",
+   "text": "下禮拜的「夏日祭典特輯」，就換我親自上場吧。",
+   "next": "n144"
+  },
+  "n144": {
+   "type": "label",
+   "name": "after",
+   "next": "n145"
+  },
+  "n145": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n146"
+  },
+  "n146": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "school",
+   "vol": 1.0,
+   "next": "n147"
+  },
+  "n147": {
+   "type": "bg",
+   "bg_id": "festival_street",
+   "next": "n148"
+  },
+  "n148": {
+   "type": "place",
+   "text": "下集預告",
+   "next": "n149"
+  },
+  "n149": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_panic",
+   "anim": "shiver",
+   "next": "n150"
+  },
+  "n150": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "學校校慶要到了，可是頻道又要辦「夏日祭典特輯」，我快分身乏術了啦！",
+   "next": "n151"
+  },
+  "n151": {
+   "type": "char",
+   "slot": "right",
+   "art": "suzu_jump",
+   "anim": "jump",
+   "next": "n152"
+  },
+  "n152": {
+   "type": "say",
+   "speaker": "阿鈴",
+   "text": "哈哈哈！有困難的時候，就交給本小姐——星火神社的元氣巫女「神樂鈴」吧！",
+   "next": "n153"
+  },
+  "n153": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n154"
+  },
+  "n154": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "下集第 7 集——《校慶彩排與秘密約定》，祭典煙火大對決，一觸即發！",
+   "next": "n155"
+  },
+  "n155": {
+   "type": "end"
+  }
+ }
+}

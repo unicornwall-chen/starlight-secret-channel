@@ -1,0 +1,185 @@
+# 第 5 集　甜點屋與傳說中的前輩
+@id e05
+@name 甜點屋與傳說中的前輩
+@bgm theme 0.8
+@title 5
+@bgm school
+
+# ── 場景一：星星糖鬆餅屋 ──
+@bg cafe_waffle
+@place 商店街・星星糖鬆餅屋・週六下午 2:00
+@char left kanade_day jump
+@char right rion_day_smile
+@prop pancake
+小奏：哇啊啊——！班長妳快看！這座草莓鬆餅塔比我的臉還要高耶！
+@prop
+@char right rion_day_sigh
+璃音：咳、咳哼，這是因為妳這個禮拜總算每天都乖乖寫完作業，我才答應陪妳來慶祝的喔。
+@char left kanade_day_shy bounce
+小奏：嘿嘿，為了草莓，寫作業也變得沒那麼可怕了嘛！
+@cg cg_e05_strawberry
+> 吃到最後，盤子上只剩下最頂端那一顆又大又紅的「王冠大草莓」。
+> 小奏和璃音的叉子，同時停在半空中。
+小奏：咦？最後一顆耶……
+璃音：……妳先吃吧，這家店是妳找的。
+? 面對盤子上最後一顆閃閃發光的王冠大草莓，小奏決定——
+- sync+2 | 「不行！班長平常幫我訂正作業最辛苦了，這顆給妳吃！」
+  @bg cafe_waffle
+  @char left kanade_day bounce
+  @char right rion_day_blush shiver
+  璃音：……真是拿妳沒辦法。那、那我就收下了喔。
+  @char right rion_day_smile bounce
+  璃音：……嗯，超級甜！
+- genki+2 | 「嘿嘿，一人一半感情不會散！我來切兩半！」
+  @bg cafe_waffle
+  @char left kanade_day_panic shiver
+  @char right rion_day
+  @sfx bump
+  小奏：哇啊切歪了！那大的給班長，小的給我！
+  @char right rion_day_smile bounce
+  璃音：噗哧……妳連切草莓都會手滑呢。好吧，謝謝妳，小奏。
+?end
+@char left kanade_day
+> 就在兩人笑成一團時，隔壁桌傳來一陣溫柔得像大提琴一樣的輕笑聲。
+@char center sara_day
+大姊姊：呵呵，真是感情很好的兩位小女孩呢。
+大姊姊：對了，我剛剛不小心聽到妳們在聊「雙人舞台」……妳們也很喜歡唱歌嗎？
+@char left kanade_day jump
+小奏：嗯！超喜歡的！
+@char left kanade_day_worry
+小奏：雖然有時候會覺得自己還是不夠厲害，前面還有很強很強的對手，怕自己追不上……
+@char right rion_day_scold shiver
+璃音：（小聲提醒）喂，小奏，別對陌生人說太多奇怪的話……
+大姊姊：沒關係喔。夜空裡如果只有最亮的那一顆太陽，就看不到滿天星星的風景了。
+大姊姊：不需要變成別人，只要把屬於妳自己的顏色唱出來，就一定能傳到觀眾心裡。
+@char left kanade_day_brave bounce
+小奏：屬於我自己的顏色……
+大姊姊：祝妳們週末愉快，小星星們。
+@hide center
+@sfx ding
+> 大姊姊揮揮手離開了，空氣裡還留著淡淡的、像月光一樣的香味。
+
+# ── 場景二：森林繪本佈景 ──
+@hideall
+@sfx transport
+@flash
+@bg stage_forest
+@bgm storybook
+@place 雲端星光攝影棚・森林繪本佈景・傍晚 5:35
+> 整個攝影棚，今天被改造成了夢幻的童話森林！
+> 巨大的立體紙雕樹木與發光蘑菇錯落有致，舞台中央還有一本會發光的大書。
+@char left kanade_stage jump
+小奏：哇啊啊！今天的舞台變成童話森林了耶！好夢幻喔！
+@char center pipo_idle fly
+嗶啵：今天晚上六點的特別節目是「星光童話之夜」！——咦？悠悠人呢？
+@char center
+@char right yu_idle shiver
+悠悠：嗚……對、對不起，嗶啵導播……大家都是超帥氣的電音、超華麗的搖滾……
+悠悠：我的歌這麼安靜、又不會跳很快的舞，等一下上台……小朋友們會不會覺得無聊，全部轉台睡著啊……？
+@char left kanade_e2 bounce
+小奏：才不會呢！妳畫的這本畫冊超漂亮的耶！這些發光的小鹿跟松鼠都是妳畫的嗎？
+@char right yu_read
+悠悠：嗯……我平常最喜歡在圖書館畫繪本了。
+@char right yu_idle
+悠悠：可是跟皇冠薔薇比起來，我好像太不起眼了……
+@sfx harp
+@flash
+> 忽然，一陣清澈的豎琴聲，像月光一樣灑滿了整座森林——
+@char center sara_open
+@char pet pipo_panic fly
+嗶啵：哇啊啊啊！！是月詠紗羅前輩！！頻道的第一代傳說歌姬真的來啦！！
+@char left kanade_e2 jump
+小奏：欸？！妳、妳不就是剛剛在草莓鬆餅店遇到的大姊姊嗎？！
+@char center sara_idle
+紗羅：噓——這是我們之間的小秘密喔，小奏。
+@hide pet
+> 紗羅走到害羞的悠悠面前，輕輕牽起她的手。
+紗羅：悠悠，不是每個人每天放學，都有力氣跟著搖滾大喊大叫的。
+紗羅：有時候小朋友考差了、跟好朋友吵架了，或者只是覺得累了——
+@char center sara_open
+紗羅：他們最需要的，就是像妳這樣，能讓心安靜下來的「童話晚安曲」。
+@char right yu_read bounce
+悠悠：能讓心……安靜下來的歌……
+紗羅：今晚，我跟小奏都會陪妳一起上台喔。小奏，幫悠悠選一頁妳最喜歡的魔法插畫吧！
+@sfx page
+? 小奏決定把畫冊的哪一頁，變到 3D 舞台上？
+- surprise+2 | 翻開「星光飛天小鹿」那一頁！讓小鹿群跑過舞台上空！
+  @flag page deer
+  @sfx transform
+  @char right yu_step jump
+  悠悠：哇……那是我在繪本裡最喜歡的一頁！謝謝妳小奏，我現在好像沒那麼緊張了！
+- genki+2 | 翻開「合唱的小鳥與松鼠」那一頁！讓小動物們一起伴奏！
+  @flag page band
+  @sfx transform
+  @char right yu_step bounce
+  悠悠：嘿嘿，那隻打小鼓的松鼠，其實是我照著嗶啵圓滾滾的樣子畫的喔！
+  @char pet pipo_angry fly
+  嗶啵：什麼？！我竟然成了繪本主角？！等一下攝影機一定要給我大特寫！
+  @hide pet
+?end
+@char left kanade_d4
+紗羅：時間到了。深呼吸，悠悠、小奏——
+@char center sara_float
+紗羅：讓全鎮的小朋友，今晚做一場最甜美的星光好夢吧。
+@char pet pipo_idle fly
+@sfx count
+嗶啵：五、四、三、二、一！晚上六點整！「星光童話之夜」正式開播——！
+@sfx count_go
+@live song_05 stage_forest NORMAL
+
+# ── 場景三：後台 ──
+@hideall
+@bgm backstage
+@bg backstage
+@place 攝影棚後台・直播結束
+@char left kanade_e4
+@char right yu_step jump
+@char center sara_idle
+@char pet pipo_idle fly
+嗶啵：收視率 {rating}%！！彈幕被月亮跟愛心刷得滿滿的啦！
+@danmaku 好溫柔的歌……|今天考差了，聽完好多了|小鹿好漂亮！|晚安，星光頻道|紗羅前輩！！|悠悠再唱一首！
+悠悠：大家……大家真的沒有轉台耶！還說聽了覺得好安心……
+悠悠：謝謝紗羅前輩，謝謝小奏！
+@card card_yu_01 card_sara_01
+@hide pet
+@hide right
+紗羅：小奏，今年秋天，我們秘密頻道打算舉辦一場盛大的「星光感謝祭」。
+紗羅：但最近頻道附近出現了一股不穩定的天氣訊號，而且皇冠薔薇也正全力備戰。
+@char center sara_open
+紗羅：接下來，還有更嚴峻的考驗在等著妳喔。
+@char left kanade_d1 jump
+小奏：嗯！不管是什麼考驗，我都會跟大家一起闖過去的！
+@check 90 secret after
+
+# ── 隱藏花絮 ──
+@label secret
+@secret 高冷組的秘密收看
+@hideall
+@bg backstage_corridor
+@place 皇冠薔薇・休息室外的走廊
+@char right nagi_idle
+> 同一時間，走廊的小螢幕前，有人正抱著一盒草莓牛奶，看得目不轉睛。
+@char left mieru_idle bounce
+蜜兒：咦？小凪，妳怎麼在看童話圓舞曲的重播啊？
+小凪：（面無表情地吸著草莓牛奶）……畫冊裡的松鼠，很可愛。
+@char left mieru_jump jump
+蜜兒：哈哈哈哈！下禮拜好像有颱風要來耶，要不要去看看那個迷糊新人會不會嚇到哭出來呀？
+小凪：……去看看也好。
+
+# ── 下集預告 ──
+@label after
+@hideall
+@bgm crown
+@bg living_room_storm
+@place 下集預告
+@sfx thunder
+@flash
+@char left kanade_day_panic shiver
+@char center pipo_panic fly
+嗶啵：大事不妙啦！！颱風把雲端訊號塔打歪了，攝影棚大停電啦！！
+@char right mieru_idle bounce
+蜜兒：哎呀呀～連聚光燈跟伴奏都沒了，小新人，妳該不會要直接宣布停播吧？
+@char left kanade_day_brave bounce
+小奏：才不會！就算沒有電，我們還有卡片的微光跟自己的聲音！大家，跟我一起打拍子吧！
+嗶啵：下集第 6 集——《暴風雨的直播大停電！》，奇蹟的清唱舞台即將誕生！
+@end

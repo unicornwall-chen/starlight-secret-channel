@@ -14,10 +14,13 @@ var song: Dictionary
 var sel: Panel
 var title: Label
 var f: Control
+var page := 0
+var rows: Control
+var pg: Label
 
 func _ready() -> void:
 	Au.play("theme", 0.7)
-	songs = StoryManager.json("res://data/songs_db.json").songs.slice(0, 4)
+	songs = StoryManager.json("res://data/songs_db.json").songs
 	UI.soft(self, 0.3)
 	f = Frame.new()
 	add_child(f)
@@ -28,18 +31,13 @@ func _ready() -> void:
 	f.c.add_child(UI.at(rb, 430, 26, 420, 128))
 	f.c.add_child(UI.at(UI.label("自由舞台", 42, Color.WHITE, 14, Color("7a4bd0")), 460, 46, 360, 66))
 	f.put(f.l, "free_songs")
-	for i in 4:
-		var y := 250.0 + i * 91.0
-		var on := unlocked(i)
-		var made: bool = songs[i].has("stage")
-		var t := UI.label(songs[i].title if on else ("看完第 %d 集" % (i + 1) if made else "第 %d 集登場" % (i + 1)), 17, UI.INK if on else Color("a594bd"))
-		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		t.clip_text = true
-		if on and songs[i].title.length() > 8:
-			t.add_theme_font_size_override("font_size", 14)
-		f.l.add_child(UI.at(t, 191, y + 6, 140, 42))
-		if on:
-			f.l.add_child(UI.hot(52, y - 4, 284, 86, func() -> void: _song(i)))
+	rows = Control.new()
+	rows.mouse_filter = MOUSE_FILTER_IGNORE
+	f.l.add_child(rows)
+	pg = UI.label("", 22, Color.WHITE, 8, Color("7a4bd0"))
+	f.l.add_child(UI.at(pg, 150, 624, 88, 44))
+	for k in 2:
+		f.l.add_child(UI.at(UI.button(["上一頁", "下一頁"][k], func() -> void: _turn(1 if k else -1), Color("9a8fd8"), 20), 52 + k * 186, 622, 98, 50))
 	sel = Panel.new()
 	sel.add_theme_stylebox_override("panel", UI.box(Color(1, 0.5, 0.75, 0.12), 14, 5, UI.PINK))
 	sel.mouse_filter = MOUSE_FILTER_IGNORE
@@ -75,12 +73,40 @@ func _ready() -> void:
 		if songs[i].id == args.get("song", "") and unlocked(i): at = i
 	_song(at)
 
+func _turn(d: int) -> void:
+	page = posmod(page + d, ceili(songs.size() / 4.0))
+	_rows()
+
+func _rows() -> void:
+	for c in rows.get_children():
+		c.queue_free()
+	pg.text = "%d／%d" % [page + 1, ceili(songs.size() / 4.0)]
+	for r in 4:
+		var i := page * 4 + r
+		if i >= songs.size():
+			break
+		var y := 250.0 + r * 91.0
+		var on := unlocked(i)
+		var made: bool = songs[i].has("stage")
+		var no := int(str(songs[i].episode).substr(1))
+		var t := UI.label(songs[i].title if on else (("看完第 %d 集" if made else "第 %d 集登場") % no), 17, UI.INK if on else Color("a594bd"))
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		t.clip_text = true
+		if on:
+			t.add_theme_font_size_override("font_size", mini(17, int(138.0 / songs[i].title.length())))
+		rows.add_child(UI.at(t, 191, y + 6, 140, 42))
+		if on:
+			rows.add_child(UI.hot(52, y - 4, 284, 86, func() -> void: _song(i)))
+	sel.visible = songs.find(song) >> 2 == page
+	sel.position.y = 246.0 + (songs.find(song) % 4) * 91.0
+
 func unlocked(i: int) -> bool:
 	return i == 0 or songs[i].has("stage") and StoryManager.cleared.has(songs[i].episode)
 
 func _song(i: int) -> void:
 	song = songs[i]
-	sel.position.y = 246.0 + i * 91.0
+	page = i >> 2
+	_rows()
 	title.text = song.title
 	var cast: Array = song.cast
 	for j in 3:

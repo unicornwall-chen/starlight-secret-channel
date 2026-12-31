@@ -5,8 +5,8 @@ const UI := preload("res://scripts/ui.gd")
 const Summon := preload("res://scripts/summon.gd")
 const CPS := 30.0
 # 說話的人對應的立繪開頭，用來讓說話的人變亮
-const WHO := {"小奏": "kanade", "璃音": "rion", "里歐": "rion", "嗶啵": "pipo", "莉莉絲": "lilith", "？？？": "lilith", "蜜兒": "mieru", "小凪": "nagi", "黑桃": "spade", "小萌": "moe", "小芽": "mei", "阿鈴": "suzu", "悠悠": "yu", "紗羅": "sara"}
-const NAME_COL := {"小奏": Color("d64f9b"), "璃音": Color("3f74c9"), "嗶啵": Color("e0679a"), "莉莉絲": Color("b0263d"), "蜜兒": Color("d97a14"), "小凪": Color("3c93bd"), "黑桃": Color("4a4258"), "里歐": Color("2456b8"), "小萌": Color("ee5f93"), "小芽": Color("2fa98a"), "小萌＆小芽": Color("c56bc0"), "悠悠": Color("5c8a4a"), "紗羅": Color("7a5bc0"), "阿鈴": Color("cc4a2e")}
+const WHO := {"小奏": "kanade", "璃音": "rion", "里歐": "rion", "嗶啵": "pipo", "莉莉絲": "lilith", "？？？": "lilith", "蜜兒": "mieru", "小凪": "nagi", "黑桃": "spade", "小萌": "moe", "小芽": "mei", "阿鈴": "suzu", "悠悠": "yu", "紗羅": "sara", "大姊姊": "sara"}
+const NAME_COL := {"小奏": Color("d64f9b"), "璃音": Color("3f74c9"), "嗶啵": Color("e0679a"), "莉莉絲": Color("b0263d"), "蜜兒": Color("d97a14"), "小凪": Color("3c93bd"), "黑桃": Color("4a4258"), "里歐": Color("2456b8"), "小萌": Color("ee5f93"), "小芽": Color("2fa98a"), "小萌＆小芽": Color("c56bc0"), "悠悠": Color("5c8a4a"), "紗羅": Color("7a5bc0"), "阿鈴": Color("cc4a2e"), "大姊姊": Color("7a5bc0"), "新聞主播": Color("5a6b8c")}
 
 var main: Control
 var args: Dictionary
@@ -40,6 +40,8 @@ var place_label: Label
 var bar: HBoxContainer
 var auto_btn: Button
 var flash: ColorRect
+var dim: ColorRect                # 停電時整個場景變暗
+var rain: Control
 var tw: Tween
 var clock := 0.0
 
@@ -63,6 +65,17 @@ func _ready() -> void:
 		r.modulate.a = 0.0
 		layer.add_child(r)
 		slots[s] = {"rect": r, "art": "", "anim": "", "t": 0.0, "show": false}
+	rain = UI.full(Control.new())
+	rain.mouse_filter = MOUSE_FILTER_IGNORE
+	rain.visible = false
+	rain.draw.connect(_draw_rain)
+	world.add_child(rain)
+	world.move_child(rain, 2)        # 在背景前面、人物後面
+	dim = ColorRect.new()
+	dim.color = Color(0.015, 0.02, 0.08)
+	dim.modulate.a = 0.0
+	dim.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(UI.full(dim))
 	prop = UI.pic("")
 	prop.modulate.a = 0.0
 	prop.set_anchors_preset(PRESET_CENTER)
@@ -170,6 +183,8 @@ func run(id: String) -> void:
 				if n.channel == "bgm": Au.play(n.audio_id, float(n.vol))
 				else: Au.sfx(n.audio_id)
 			"fx": _fx(n)
+			"dim": create_tween().tween_property(dim, "modulate:a", float(n.a), 0.12 if float(n.a) > dim.modulate.a else 0.8)
+			"rain": rain.visible = n.on
 			"danmaku": _danmaku(n.messages)
 			"title": await _title(n)
 			"secret": await _secret(n)
@@ -245,6 +260,8 @@ func _skip() -> void:
 			"transform": _set_art(slots[n.slot], n.slot, n.art, true)
 			"place": place_label.text = n.text
 			"flag": StoryManager.flags[n.key] = n.value
+			"dim": dim.modulate.a = float(n.a)
+			"rain": rain.visible = n.on
 			"audio":
 				if n.channel == "bgm": Au.play(n.audio_id, float(n.vol))
 			"branch":
@@ -264,6 +281,8 @@ func _restore(to: String) -> void:
 			"char": _char(n, true)
 			"transform": _set_art(slots[n.slot], n.slot, n.art, true)
 			"place": place_label.text = n.text
+			"dim": dim.modulate.a = float(n.a)
+			"rain": rain.visible = n.on
 			"audio":
 				if n.channel == "bgm" and nodes[to].type != "char": Au.play(n.audio_id, float(n.vol))
 	if bg.texture == null:
@@ -303,6 +322,7 @@ func _process(d: float) -> void:
 			tap()
 	for s in slots:
 		_pose(s, slots[s], d)
+	if rain.visible: rain.queue_redraw()
 
 # ---------- 對話 ----------
 func _fill(t: String) -> String:
@@ -503,6 +523,19 @@ func _prop(n: Dictionary) -> void:
 	_burst(Vector2(size.x / 2, 230), 14)
 
 # ---------- 特效 ----------
+func _draw_rain() -> void:
+	var k := maxf(size.x / 1600.0, size.y / 900.0)      # 客廳背景圖上兩片窗戶的位置：只有窗外在下雨
+	var o := (size - Vector2(1600, 900) * k) / 2.0
+	var L := PackedVector2Array()
+	for r in [Rect2(1110, 140, 142, 315), Rect2(1280, 122, 152, 333)]:
+		for i in 34:
+			var v := 620.0 + fposmod(i * 37.7, 380.0)
+			var y: float = r.position.y + fposmod(i * 131.3 + clock * v, r.size.y - 26.0)
+			var x: float = r.position.x + 8.0 + fposmod(i * 71.9 - clock * 60.0 + 4000.0, r.size.x - 10.0)
+			L.append(o + Vector2(x, y) * k)
+			L.append(o + Vector2(x - 7.0, y + 26.0) * k)
+	rain.draw_multiline(L, Color(0.78, 0.88, 1.0, 0.5), 2.0)
+
 func _glow(c: Color, a: float, d: float) -> void:
 	flash.color = c
 	if StoryManager.soft_flash: a *= 0.35

@@ -1,0 +1,1073 @@
+{
+ "episode_id": "e05",
+ "title": "甜點屋與傳說中的前輩",
+ "start_node": "n001",
+ "nodes": {
+  "n001": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "theme",
+   "vol": 0.8,
+   "next": "n002"
+  },
+  "n002": {
+   "type": "title",
+   "no": 5,
+   "text": "甜點屋與傳說中的前輩",
+   "next": "n003"
+  },
+  "n003": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "school",
+   "vol": 1.0,
+   "next": "n004"
+  },
+  "n004": {
+   "type": "bg",
+   "bg_id": "cafe_waffle",
+   "next": "n005"
+  },
+  "n005": {
+   "type": "place",
+   "text": "商店街・星星糖鬆餅屋・週六下午 2:00",
+   "next": "n006"
+  },
+  "n006": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day",
+   "anim": "jump",
+   "next": "n007"
+  },
+  "n007": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_smile",
+   "anim": "",
+   "next": "n008"
+  },
+  "n008": {
+   "type": "prop",
+   "prop_id": "pancake",
+   "next": "n009"
+  },
+  "n009": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哇啊啊——！班長妳快看！這座草莓鬆餅塔比我的臉還要高耶！",
+   "next": "n010"
+  },
+  "n010": {
+   "type": "prop",
+   "hide": true,
+   "next": "n011"
+  },
+  "n011": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_sigh",
+   "anim": "",
+   "next": "n012"
+  },
+  "n012": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "咳、咳哼，這是因為妳這個禮拜總算每天都乖乖寫完作業，我才答應陪妳來慶祝的喔。",
+   "next": "n013"
+  },
+  "n013": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_shy",
+   "anim": "bounce",
+   "next": "n014"
+  },
+  "n014": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嘿嘿，為了草莓，寫作業也變得沒那麼可怕了嘛！",
+   "next": "n015"
+  },
+  "n015": {
+   "type": "cg",
+   "cg_id": "cg_e05_strawberry",
+   "next": "n016"
+  },
+  "n016": {
+   "type": "say",
+   "speaker": "",
+   "text": "吃到最後，盤子上只剩下最頂端那一顆又大又紅的「王冠大草莓」。",
+   "next": "n017"
+  },
+  "n017": {
+   "type": "say",
+   "speaker": "",
+   "text": "小奏和璃音的叉子，同時停在半空中。",
+   "next": "n018"
+  },
+  "n018": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "咦？最後一顆耶……",
+   "next": "n019"
+  },
+  "n019": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "……妳先吃吧，這家店是妳找的。",
+   "next": "n020"
+  },
+  "n020": {
+   "type": "choice",
+   "prompt": "面對盤子上最後一顆閃閃發光的王冠大草莓，小奏決定——",
+   "options": [
+    {
+     "label": "「不行！班長平常幫我訂正作業最辛苦了，這顆給妳吃！」",
+     "effects": {
+      "sync": 2
+     },
+     "next": "n021"
+    },
+    {
+     "label": "「嘿嘿，一人一半感情不會散！我來切兩半！」",
+     "effects": {
+      "genki": 2
+     },
+     "next": "n027"
+    }
+   ]
+  },
+  "n021": {
+   "type": "bg",
+   "bg_id": "cafe_waffle",
+   "next": "n022"
+  },
+  "n022": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day",
+   "anim": "bounce",
+   "next": "n023"
+  },
+  "n023": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_blush",
+   "anim": "shiver",
+   "next": "n024"
+  },
+  "n024": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "……真是拿妳沒辦法。那、那我就收下了喔。",
+   "next": "n025"
+  },
+  "n025": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_smile",
+   "anim": "bounce",
+   "next": "n026"
+  },
+  "n026": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "……嗯，超級甜！",
+   "next": "n034"
+  },
+  "n027": {
+   "type": "bg",
+   "bg_id": "cafe_waffle",
+   "next": "n028"
+  },
+  "n028": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_panic",
+   "anim": "shiver",
+   "next": "n029"
+  },
+  "n029": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day",
+   "anim": "",
+   "next": "n030"
+  },
+  "n030": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "bump",
+   "next": "n031"
+  },
+  "n031": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哇啊切歪了！那大的給班長，小的給我！",
+   "next": "n032"
+  },
+  "n032": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_smile",
+   "anim": "bounce",
+   "next": "n033"
+  },
+  "n033": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "噗哧……妳連切草莓都會手滑呢。好吧，謝謝妳，小奏。",
+   "next": "n034"
+  },
+  "n034": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day",
+   "anim": "",
+   "next": "n035"
+  },
+  "n035": {
+   "type": "say",
+   "speaker": "",
+   "text": "就在兩人笑成一團時，隔壁桌傳來一陣溫柔得像大提琴一樣的輕笑聲。",
+   "next": "n036"
+  },
+  "n036": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_day",
+   "anim": "",
+   "next": "n037"
+  },
+  "n037": {
+   "type": "say",
+   "speaker": "大姊姊",
+   "text": "呵呵，真是感情很好的兩位小女孩呢。",
+   "next": "n038"
+  },
+  "n038": {
+   "type": "say",
+   "speaker": "大姊姊",
+   "text": "對了，我剛剛不小心聽到妳們在聊「雙人舞台」……妳們也很喜歡唱歌嗎？",
+   "next": "n039"
+  },
+  "n039": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day",
+   "anim": "jump",
+   "next": "n040"
+  },
+  "n040": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嗯！超喜歡的！",
+   "next": "n041"
+  },
+  "n041": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_worry",
+   "anim": "",
+   "next": "n042"
+  },
+  "n042": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "雖然有時候會覺得自己還是不夠厲害，前面還有很強很強的對手，怕自己追不上……",
+   "next": "n043"
+  },
+  "n043": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_scold",
+   "anim": "shiver",
+   "next": "n044"
+  },
+  "n044": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "（小聲提醒）喂，小奏，別對陌生人說太多奇怪的話……",
+   "next": "n045"
+  },
+  "n045": {
+   "type": "say",
+   "speaker": "大姊姊",
+   "text": "沒關係喔。夜空裡如果只有最亮的那一顆太陽，就看不到滿天星星的風景了。",
+   "next": "n046"
+  },
+  "n046": {
+   "type": "say",
+   "speaker": "大姊姊",
+   "text": "不需要變成別人，只要把屬於妳自己的顏色唱出來，就一定能傳到觀眾心裡。",
+   "next": "n047"
+  },
+  "n047": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_brave",
+   "anim": "bounce",
+   "next": "n048"
+  },
+  "n048": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "屬於我自己的顏色……",
+   "next": "n049"
+  },
+  "n049": {
+   "type": "say",
+   "speaker": "大姊姊",
+   "text": "祝妳們週末愉快，小星星們。",
+   "next": "n050"
+  },
+  "n050": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n051"
+  },
+  "n051": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "ding",
+   "next": "n052"
+  },
+  "n052": {
+   "type": "say",
+   "speaker": "",
+   "text": "大姊姊揮揮手離開了，空氣裡還留著淡淡的、像月光一樣的香味。",
+   "next": "n053"
+  },
+  "n053": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n054"
+  },
+  "n054": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "transport",
+   "next": "n055"
+  },
+  "n055": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n056"
+  },
+  "n056": {
+   "type": "bg",
+   "bg_id": "stage_forest",
+   "next": "n057"
+  },
+  "n057": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "storybook",
+   "vol": 1.0,
+   "next": "n058"
+  },
+  "n058": {
+   "type": "place",
+   "text": "雲端星光攝影棚・森林繪本佈景・傍晚 5:35",
+   "next": "n059"
+  },
+  "n059": {
+   "type": "say",
+   "speaker": "",
+   "text": "整個攝影棚，今天被改造成了夢幻的童話森林！",
+   "next": "n060"
+  },
+  "n060": {
+   "type": "say",
+   "speaker": "",
+   "text": "巨大的立體紙雕樹木與發光蘑菇錯落有致，舞台中央還有一本會發光的大書。",
+   "next": "n061"
+  },
+  "n061": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_stage",
+   "anim": "jump",
+   "next": "n062"
+  },
+  "n062": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "哇啊啊！今天的舞台變成童話森林了耶！好夢幻喔！",
+   "next": "n063"
+  },
+  "n063": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n064"
+  },
+  "n064": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "今天晚上六點的特別節目是「星光童話之夜」！——咦？悠悠人呢？",
+   "next": "n065"
+  },
+  "n065": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n066"
+  },
+  "n066": {
+   "type": "char",
+   "slot": "right",
+   "art": "yu_idle",
+   "anim": "shiver",
+   "next": "n067"
+  },
+  "n067": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "嗚……對、對不起，嗶啵導播……大家都是超帥氣的電音、超華麗的搖滾……",
+   "next": "n068"
+  },
+  "n068": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "我的歌這麼安靜、又不會跳很快的舞，等一下上台……小朋友們會不會覺得無聊，全部轉台睡著啊……？",
+   "next": "n069"
+  },
+  "n069": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e2",
+   "anim": "bounce",
+   "next": "n070"
+  },
+  "n070": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "才不會呢！妳畫的這本畫冊超漂亮的耶！這些發光的小鹿跟松鼠都是妳畫的嗎？",
+   "next": "n071"
+  },
+  "n071": {
+   "type": "char",
+   "slot": "right",
+   "art": "yu_read",
+   "anim": "",
+   "next": "n072"
+  },
+  "n072": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "嗯……我平常最喜歡在圖書館畫繪本了。",
+   "next": "n073"
+  },
+  "n073": {
+   "type": "char",
+   "slot": "right",
+   "art": "yu_idle",
+   "anim": "",
+   "next": "n074"
+  },
+  "n074": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "可是跟皇冠薔薇比起來，我好像太不起眼了……",
+   "next": "n075"
+  },
+  "n075": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "harp",
+   "next": "n076"
+  },
+  "n076": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n077"
+  },
+  "n077": {
+   "type": "say",
+   "speaker": "",
+   "text": "忽然，一陣清澈的豎琴聲，像月光一樣灑滿了整座森林——",
+   "next": "n078"
+  },
+  "n078": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_open",
+   "anim": "",
+   "next": "n079"
+  },
+  "n079": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_panic",
+   "anim": "fly",
+   "next": "n080"
+  },
+  "n080": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "哇啊啊啊！！是月詠紗羅前輩！！頻道的第一代傳說歌姬真的來啦！！",
+   "next": "n081"
+  },
+  "n081": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e2",
+   "anim": "jump",
+   "next": "n082"
+  },
+  "n082": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "欸？！妳、妳不就是剛剛在草莓鬆餅店遇到的大姊姊嗎？！",
+   "next": "n083"
+  },
+  "n083": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_idle",
+   "anim": "",
+   "next": "n084"
+  },
+  "n084": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "噓——這是我們之間的小秘密喔，小奏。",
+   "next": "n085"
+  },
+  "n085": {
+   "type": "char",
+   "slot": "pet",
+   "hide": true,
+   "next": "n086"
+  },
+  "n086": {
+   "type": "say",
+   "speaker": "",
+   "text": "紗羅走到害羞的悠悠面前，輕輕牽起她的手。",
+   "next": "n087"
+  },
+  "n087": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "悠悠，不是每個人每天放學，都有力氣跟著搖滾大喊大叫的。",
+   "next": "n088"
+  },
+  "n088": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "有時候小朋友考差了、跟好朋友吵架了，或者只是覺得累了——",
+   "next": "n089"
+  },
+  "n089": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_open",
+   "anim": "",
+   "next": "n090"
+  },
+  "n090": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "他們最需要的，就是像妳這樣，能讓心安靜下來的「童話晚安曲」。",
+   "next": "n091"
+  },
+  "n091": {
+   "type": "char",
+   "slot": "right",
+   "art": "yu_read",
+   "anim": "bounce",
+   "next": "n092"
+  },
+  "n092": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "能讓心……安靜下來的歌……",
+   "next": "n093"
+  },
+  "n093": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "今晚，我跟小奏都會陪妳一起上台喔。小奏，幫悠悠選一頁妳最喜歡的魔法插畫吧！",
+   "next": "n094"
+  },
+  "n094": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "page",
+   "next": "n095"
+  },
+  "n095": {
+   "type": "choice",
+   "prompt": "小奏決定把畫冊的哪一頁，變到 3D 舞台上？",
+   "options": [
+    {
+     "label": "翻開「星光飛天小鹿」那一頁！讓小鹿群跑過舞台上空！",
+     "effects": {
+      "surprise": 2
+     },
+     "next": "n096"
+    },
+    {
+     "label": "翻開「合唱的小鳥與松鼠」那一頁！讓小動物們一起伴奏！",
+     "effects": {
+      "genki": 2
+     },
+     "next": "n100"
+    }
+   ]
+  },
+  "n096": {
+   "type": "flag",
+   "key": "page",
+   "value": "deer",
+   "next": "n097"
+  },
+  "n097": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "transform",
+   "next": "n098"
+  },
+  "n098": {
+   "type": "char",
+   "slot": "right",
+   "art": "yu_step",
+   "anim": "jump",
+   "next": "n099"
+  },
+  "n099": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "哇……那是我在繪本裡最喜歡的一頁！謝謝妳小奏，我現在好像沒那麼緊張了！",
+   "next": "n107"
+  },
+  "n100": {
+   "type": "flag",
+   "key": "page",
+   "value": "band",
+   "next": "n101"
+  },
+  "n101": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "transform",
+   "next": "n102"
+  },
+  "n102": {
+   "type": "char",
+   "slot": "right",
+   "art": "yu_step",
+   "anim": "bounce",
+   "next": "n103"
+  },
+  "n103": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "嘿嘿，那隻打小鼓的松鼠，其實是我照著嗶啵圓滾滾的樣子畫的喔！",
+   "next": "n104"
+  },
+  "n104": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_angry",
+   "anim": "fly",
+   "next": "n105"
+  },
+  "n105": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "什麼？！我竟然成了繪本主角？！等一下攝影機一定要給我大特寫！",
+   "next": "n106"
+  },
+  "n106": {
+   "type": "char",
+   "slot": "pet",
+   "hide": true,
+   "next": "n107"
+  },
+  "n107": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d4",
+   "anim": "",
+   "next": "n108"
+  },
+  "n108": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "時間到了。深呼吸，悠悠、小奏——",
+   "next": "n109"
+  },
+  "n109": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_float",
+   "anim": "",
+   "next": "n110"
+  },
+  "n110": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "讓全鎮的小朋友，今晚做一場最甜美的星光好夢吧。",
+   "next": "n111"
+  },
+  "n111": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n112"
+  },
+  "n112": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count",
+   "next": "n113"
+  },
+  "n113": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "五、四、三、二、一！晚上六點整！「星光童話之夜」正式開播——！",
+   "next": "n114"
+  },
+  "n114": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count_go",
+   "next": "n115"
+  },
+  "n115": {
+   "type": "live",
+   "song_id": "song_05",
+   "stage_id": "stage_forest",
+   "difficulty": "NORMAL",
+   "next": "n116"
+  },
+  "n116": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n117"
+  },
+  "n117": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "backstage",
+   "vol": 1.0,
+   "next": "n118"
+  },
+  "n118": {
+   "type": "bg",
+   "bg_id": "backstage",
+   "next": "n119"
+  },
+  "n119": {
+   "type": "place",
+   "text": "攝影棚後台・直播結束",
+   "next": "n120"
+  },
+  "n120": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e4",
+   "anim": "",
+   "next": "n121"
+  },
+  "n121": {
+   "type": "char",
+   "slot": "right",
+   "art": "yu_step",
+   "anim": "jump",
+   "next": "n122"
+  },
+  "n122": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_idle",
+   "anim": "",
+   "next": "n123"
+  },
+  "n123": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n124"
+  },
+  "n124": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "收視率 {rating}%！！彈幕被月亮跟愛心刷得滿滿的啦！",
+   "next": "n125"
+  },
+  "n125": {
+   "type": "danmaku",
+   "messages": [
+    "好溫柔的歌……",
+    "今天考差了，聽完好多了",
+    "小鹿好漂亮！",
+    "晚安，星光頻道",
+    "紗羅前輩！！",
+    "悠悠再唱一首！"
+   ],
+   "next": "n126"
+  },
+  "n126": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "大家……大家真的沒有轉台耶！還說聽了覺得好安心……",
+   "next": "n127"
+  },
+  "n127": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "謝謝紗羅前輩，謝謝小奏！",
+   "next": "n128"
+  },
+  "n128": {
+   "type": "card",
+   "cards": [
+    "card_yu_01",
+    "card_sara_01"
+   ],
+   "next": "n129"
+  },
+  "n129": {
+   "type": "char",
+   "slot": "pet",
+   "hide": true,
+   "next": "n130"
+  },
+  "n130": {
+   "type": "char",
+   "slot": "right",
+   "hide": true,
+   "next": "n131"
+  },
+  "n131": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "小奏，今年秋天，我們秘密頻道打算舉辦一場盛大的「星光感謝祭」。",
+   "next": "n132"
+  },
+  "n132": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "但最近頻道附近出現了一股不穩定的天氣訊號，而且皇冠薔薇也正全力備戰。",
+   "next": "n133"
+  },
+  "n133": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_open",
+   "anim": "",
+   "next": "n134"
+  },
+  "n134": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "接下來，還有更嚴峻的考驗在等著妳喔。",
+   "next": "n135"
+  },
+  "n135": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d1",
+   "anim": "jump",
+   "next": "n136"
+  },
+  "n136": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嗯！不管是什麼考驗，我都會跟大家一起闖過去的！",
+   "next": "n137"
+  },
+  "n137": {
+   "type": "branch",
+   "rule": "backstage_check",
+   "min_rating": 90.0,
+   "need": "",
+   "true_next": "n138",
+   "false_next": "n151"
+  },
+  "n138": {
+   "type": "label",
+   "name": "secret",
+   "next": "n139"
+  },
+  "n139": {
+   "type": "secret",
+   "text": "高冷組的秘密收看",
+   "next": "n140"
+  },
+  "n140": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n141"
+  },
+  "n141": {
+   "type": "bg",
+   "bg_id": "backstage_corridor",
+   "next": "n142"
+  },
+  "n142": {
+   "type": "place",
+   "text": "皇冠薔薇・休息室外的走廊",
+   "next": "n143"
+  },
+  "n143": {
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_idle",
+   "anim": "",
+   "next": "n144"
+  },
+  "n144": {
+   "type": "say",
+   "speaker": "",
+   "text": "同一時間，走廊的小螢幕前，有人正抱著一盒草莓牛奶，看得目不轉睛。",
+   "next": "n145"
+  },
+  "n145": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_idle",
+   "anim": "bounce",
+   "next": "n146"
+  },
+  "n146": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "咦？小凪，妳怎麼在看童話圓舞曲的重播啊？",
+   "next": "n147"
+  },
+  "n147": {
+   "type": "say",
+   "speaker": "小凪",
+   "text": "（面無表情地吸著草莓牛奶）……畫冊裡的松鼠，很可愛。",
+   "next": "n148"
+  },
+  "n148": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_jump",
+   "anim": "jump",
+   "next": "n149"
+  },
+  "n149": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "哈哈哈哈！下禮拜好像有颱風要來耶，要不要去看看那個迷糊新人會不會嚇到哭出來呀？",
+   "next": "n150"
+  },
+  "n150": {
+   "type": "say",
+   "speaker": "小凪",
+   "text": "……去看看也好。",
+   "next": "n151"
+  },
+  "n151": {
+   "type": "label",
+   "name": "after",
+   "next": "n152"
+  },
+  "n152": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n153"
+  },
+  "n153": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "crown",
+   "vol": 1.0,
+   "next": "n154"
+  },
+  "n154": {
+   "type": "bg",
+   "bg_id": "living_room_storm",
+   "next": "n155"
+  },
+  "n155": {
+   "type": "place",
+   "text": "下集預告",
+   "next": "n156"
+  },
+  "n156": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "thunder",
+   "next": "n157"
+  },
+  "n157": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n158"
+  },
+  "n158": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_panic",
+   "anim": "shiver",
+   "next": "n159"
+  },
+  "n159": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_panic",
+   "anim": "fly",
+   "next": "n160"
+  },
+  "n160": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "大事不妙啦！！颱風把雲端訊號塔打歪了，攝影棚大停電啦！！",
+   "next": "n161"
+  },
+  "n161": {
+   "type": "char",
+   "slot": "right",
+   "art": "mieru_idle",
+   "anim": "bounce",
+   "next": "n162"
+  },
+  "n162": {
+   "type": "say",
+   "speaker": "蜜兒",
+   "text": "哎呀呀～連聚光燈跟伴奏都沒了，小新人，妳該不會要直接宣布停播吧？",
+   "next": "n163"
+  },
+  "n163": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_brave",
+   "anim": "bounce",
+   "next": "n164"
+  },
+  "n164": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "才不會！就算沒有電，我們還有卡片的微光跟自己的聲音！大家，跟我一起打拍子吧！",
+   "next": "n165"
+  },
+  "n165": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "下集第 6 集——《暴風雨的直播大停電！》，奇蹟的清唱舞台即將誕生！",
+   "next": "n166"
+  },
+  "n166": {
+   "type": "end"
+  }
+ }
+}
