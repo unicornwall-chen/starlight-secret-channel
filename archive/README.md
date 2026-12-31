@@ -9,4 +9,4 @@
 | 粉彩風格（節目表、抽卡、收藏、衣櫃、設定、對話框、自由舞台 `free.gd`） | 原本的程式與圖片都還在 | `scripts/ui.gd` 的 `WALL` 改成 `false` |
 | 舊開頭畫面（小奏跳上舞台、流星、彩紙、標題切換按鈕） | `title_v07.gd` | 複製回 `scripts/title.gd` |
 
-整套 v0.7 也有存檔標籤：`git checkout v0.7-all-designs`
+整套 v0.7（定案前的完整版本）在歷史紀錄 `055aabb`：https://github.com/unicornwall-chen/starlight-secret-channel/tree/055aabb4f3f49d65a30ade37839cea5662a9305f
