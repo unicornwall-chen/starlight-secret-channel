@@ -62,8 +62,8 @@ func run() -> void:
 		await go("menu")
 		main.cur._poke()
 		await shot("s_menu%d" % i)
-	StoryManager.menu_style = 0
-	StoryManager.title_id = 0
+	StoryManager.menu_style = 2
+	StoryManager.title_id = 3
 	StoryManager.points = 3300
 	await go("gacha")
 	main.cur.pull(1, 300)

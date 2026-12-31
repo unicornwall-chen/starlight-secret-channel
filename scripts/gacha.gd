@@ -35,13 +35,15 @@ func _ready() -> void:
 		s.position = Vector2((size.x - 1280.0 * k) / 2.0, size.y - 720.0 * k)
 	resized.connect(fit)
 	fit.call()
-	s.add_child(UI.at(UI.pic("ui/gacha", true), 0, 0, 1280, 720))
+	var gp := UI.pic("ui/gacha", true)
+	if UI.WALL: gp.modulate = Color(0.80, 0.76, 0.90)
+	s.add_child(UI.at(gp, 0, 0, 1280, 720))
 	for e in [[562, "抽 1 張", "300 星光", 1, 300, Color("4a7fe0")], [723, "抽 10 張", "2700 星光", 10, 2700, Color("e0478c")]]:
 		var left: bool = e[3] == 1
 		var x: float = e[0] - 226.0 if left else e[0] + 52.0
 		var p := Panel.new()
 		p.mouse_filter = MOUSE_FILTER_IGNORE
-		p.add_theme_stylebox_override("panel", UI.box(e[5], 26, 4, Color("ffe9a8"), 8))
+		p.add_theme_stylebox_override("panel", UI.box(e[5], 6 if UI.WALL else 26, 3 if UI.WALL else 4, Color("ffe9a8"), 8))
 		s.add_child(UI.at(p, x, 584, 174, 84))
 		p.add_child(UI.at(UI.label(e[1], 30, Color.WHITE, 8, e[5].darkened(0.4)), 0, 4, 174, 42))
 		p.add_child(UI.at(UI.label(e[2], 24, Color("fff3c0"), 7, e[5].darkened(0.4)), 0, 42, 174, 36))
@@ -52,7 +54,11 @@ func _ready() -> void:
 	var f := Frame.new()
 	add_child(f)
 	UI.back(self, func() -> void: main.go("menu"))
-	for e in [["menu_coin", 656], ["menu_dust", 856]]:
+	if UI.WALL:
+		UI.head(self, "抽卡", "CARD DRAW", UI.YEL)
+		pts = UI.chip(f.tr_, "star", "", 936.0)
+		dust = UI.chip(f.tr_, "gem", "", 1100.0)
+	for e in ([] if UI.WALL else [["menu_coin", 656], ["menu_dust", 856]]):
 		var t := f.put(f.tr_, e[0])
 		t.position.x += 200.0
 		var l := UI.label("", 28)

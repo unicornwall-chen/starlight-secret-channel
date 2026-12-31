@@ -18,8 +18,8 @@ var node_id := ""
 var volume := {"music": 0.8, "sfx": 0.9}
 var offset_ms := 0
 var tutorial_done := false
-var title_id := 0
-var menu_style := 0
+var title_id := 3                      # 定案：放學後的星光約定（0～8，見 archive/README.md）
+var menu_style := 2                    # 定案：節目牆（0 夢幻彩虹 1 演唱會海報 2 節目牆 3 星光舞台）
 var soft_flash := false                # 設定：閃光柔和一點
 var last_live: Dictionary = {}        # 最近一次 LIVE 結果 {rating, resonance, flip}
 
@@ -181,7 +181,7 @@ func save_game() -> void:
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"v": 2, "dry": dry, "choices": choices, "flags": flags, "cleared": cleared, "points": points, "stardust": stardust, "owned": owned, "fresh": fresh,
-			"best": best, "ep_id": ep_id, "node_id": node_id, "volume": volume, "offset_ms": offset_ms, "tutorial_done": tutorial_done, "title_id": title_id, "menu_style": menu_style, "soft_flash": soft_flash, "last_live": last_live}))
+			"best": best, "ep_id": ep_id, "node_id": node_id, "volume": volume, "offset_ms": offset_ms, "tutorial_done": tutorial_done, "soft_flash": soft_flash, "last_live": last_live}))
 
 func load_game() -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
@@ -200,9 +200,7 @@ func load_game() -> bool:
 	ep_id = str(d.get("ep_id", "e01"))
 	node_id = str(d.get("node_id", ""))
 	tutorial_done = bool(d.get("tutorial_done", false))
-	title_id = clampi(int(d.get("title_id", 0)), 0, 8)
 	soft_flash = bool(d.get("soft_flash", false))
-	menu_style = clampi(int(d.get("menu_style", 0)), 0, 3)
 	flags.merge({"candy": "bubble", "team": "星光閃電"})
 	if int(d.get("v", 1)) < 2:
 		_refund()

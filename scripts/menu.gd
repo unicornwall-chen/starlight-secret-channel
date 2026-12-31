@@ -13,7 +13,6 @@ var hop := -1.0
 var bob: Array = []
 var big: TextureRect
 
-const NAMES := ["夢幻彩虹", "演唱會海報", "節目牆", "星光舞台"]
 const NAVY := Color("0c0a24")
 const GOLD := Color("ffd27a")
 const ITEMS := [["episodes", "節目表", "PROGRAM", "tv"], ["free", "自由舞台", "FREE LIVE", "mic"], ["gacha", "抽卡", "CARD DRAW", "gacha"], ["album", "卡片收藏", "COLLECTION", "album"], ["wardrobe", "偶像衣櫃", "WARDROBE", "hanger"]]
@@ -30,13 +29,6 @@ func _ready() -> void:
 	nx = StoryManager.next_ep()
 	first = not nx.is_empty()
 	[_cute, _poster, _wall, _stage][StoryManager.menu_style].call()
-	var chip := UI.button("版型 %d／4　%s" % [StoryManager.menu_style + 1, NAMES[StoryManager.menu_style]], func() -> void:
-		StoryManager.menu_style = (StoryManager.menu_style + 1) % 4
-		StoryManager.save_game()
-		main.go("menu"), Color("6a55b8"), 21)
-	chip.set_anchors_preset(PRESET_TOP_RIGHT)
-	chip.offset_left = -270 - UI.inset(self); chip.offset_right = -18 - UI.inset(self); chip.offset_top = 96; chip.offset_bottom = 148
-	add_child(chip)
 	if StoryManager.notice != "":
 		var w := UI.dialog(self, 720, 380)
 		w[1].add_child(UI.at(UI.label(StoryManager.notice, 32), 30, 40, 660, 190))
@@ -158,11 +150,7 @@ func _poster() -> void:
 
 ## 3. 節目牆：像電視台的監看螢幕，一格一個功能
 func _wall() -> void:
-	add_child(Alive.make("bg/stage_studio", 0.4))
-	_shade(func(c: Control) -> void:
-		c.draw_rect(Rect2(Vector2.ZERO, c.size), Color(0.035, 0.035, 0.11, 0.90))
-		for i in int(c.size.x / 46) + 1: c.draw_line(Vector2(i * 46, 0), Vector2(i * 46, c.size.y), Color(0.45, 0.6, 1.0, 0.055), 1.0)
-		for i in int(c.size.y / 46) + 1: c.draw_line(Vector2(0, i * 46), Vector2(c.size.x, i * 46), Color(0.45, 0.6, 1.0, 0.055), 1.0))
+	UI.wall(self)
 	var m := UI.inset(self)
 	var grid := Control.new()
 	grid.mouse_filter = MOUSE_FILTER_IGNORE
@@ -181,12 +169,22 @@ func _wall() -> void:
 	tl.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
 	tl.offset_left = 26; tl.offset_top = -58; tl.offset_bottom = -16
 	big.add_child(tl)
+	var play := UI.button(("繼續播放　▶" if StoryManager.node_id != "" and StoryManager.ep_id == nx.id else "開始播放　▶") if first else "登上舞台　▶", _main, UI.YEL, 26)
+	play.set_anchors_preset(PRESET_BOTTOM_RIGHT)
+	play.offset_left = -236; play.offset_right = -22; play.offset_top = -92; play.offset_bottom = -26
+	big.add_child(play)
+	pulse.append(play)
 	var pics := {"free": "bg/stage_symphony", "gacha": "ui/gacha", "album": "cards/card_kanade_01", "wardrobe": "bg/backstage", "episodes": "bg/stage_candy"}
 	var acc := {"free": Color("4fc3ff"), "gacha": GOLD, "album": Color("b18cff"), "wardrobe": Color("ff8fc8"), "episodes": Color("6fe0b0")}
 	var L := [["episodes", 0.56, 0.0, 0.775, 0.49], ["free", 0.785, 0.0, 1.0, 0.49], ["gacha", 0.56, 0.51, 0.775, 1.0], ["album", 0.785, 0.51, 1.0, 0.75], ["wardrobe", 0.785, 0.77, 1.0, 1.0]]
 	for e in L:
 		var it: Array = ITEMS.filter(func(x: Array) -> bool: return x[0] == e[0])[0]
-		_tile(grid, e.slice(1), pics[e[0]], it[1], it[2], func() -> void: main.go(e[0]), acc[e[0]], 34)
+		var tile := _tile(grid, e.slice(1), pics[e[0]], it[1], it[2], func() -> void: main.go(e[0]), acc[e[0]], 34)
+		if e[0] == "album" and StoryManager.fresh.size() > 0:
+			var nw := UI.tag("NEW", UI.RED, 0, 0, 17)
+			nw.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT)
+			nw.offset_left = -62; nw.offset_right = 0; nw.offset_bottom = 31
+			tile.add_child(nw)
 	var bar := ColorRect.new()
 	bar.color = Color("ff4f6f")
 	bar.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)

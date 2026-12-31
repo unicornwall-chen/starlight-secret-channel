@@ -230,7 +230,7 @@ func _build() -> void:
 	top.add_child(pet)
 	bubble = PanelContainer.new()
 	bubble.mouse_filter = MOUSE_FILTER_IGNORE
-	bubble.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.95), 22, 4, UI.PINK, 6))
+	bubble.add_theme_stylebox_override("panel", UI.box(Color(0.055, 0.05, 0.16, 0.92), 8, 3, UI.RED, 6) if UI.WALL else UI.box(Color(1, 1, 1, 0.95), 22, 4, UI.PINK, 6))
 	bubble_l = UI.label("", 25)
 	bubble_l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	bubble_l.custom_minimum_size = Vector2(250, 0)

@@ -1,4 +1,4 @@
-; 《星光秘密頻道》Godot 4.5
+; 《放學後的星光約定》Godot 4.5（config/name 是舊名，不能改：瀏覽器的存檔位置跟著它走，改了玩家進度會不見）
 config_version=5
 
 [application]

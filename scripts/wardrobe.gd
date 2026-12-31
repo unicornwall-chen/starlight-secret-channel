@@ -28,7 +28,8 @@ var t := 0.0
 
 func _ready() -> void:
 	Au.play("theme", 0.7)
-	add_child(UI.full(UI.pic("bg/rehearsal_room", true)))
+	if UI.WALL: UI.wall(self, "bg/rehearsal_room", 0.70)
+	else: add_child(UI.full(UI.pic("bg/rehearsal_room", true)))
 	art = UI.pic("")
 	art.set_anchors_preset(PRESET_CENTER)
 	art.offset_left = -330; art.offset_right = 130; art.offset_top = -300; art.offset_bottom = 350
@@ -36,10 +37,13 @@ func _ready() -> void:
 	star = Dancer.new()
 	star.tall = 640.0
 	add_child(star)
-	var h := UI.label("偶像衣櫃", 46, Color.WHITE, 16, Color("7a4bd0"))
-	h.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
-	h.offset_top = 14; h.offset_bottom = 84
-	add_child(h)
+	if UI.WALL:
+		UI.head(self, "偶像衣櫃", "WARDROBE", UI.ROSE)
+	else:
+		var h := UI.label("偶像衣櫃", 46, Color.WHITE, 16, Color("7a4bd0"))
+		h.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
+		h.offset_top = 14; h.offset_bottom = 84
+		add_child(h)
 	UI.back(self, func() -> void: main.go("menu"))
 	info = Control.new()
 	info.set_anchors_preset(PRESET_CENTER)

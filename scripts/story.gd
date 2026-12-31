@@ -30,6 +30,8 @@ var slots: Dictionary = {}       # left/center/right（人）、pet/pet2（飛�
 var prop: TextureRect
 var danmaku: Control
 var dbox: Control
+var frame: Control               # 節目牆風格的對話框
+var accent := Color("6a6f9c")
 var name_plate: PanelContainer
 var name_label: Label
 var text: RichTextLabel
@@ -108,23 +110,33 @@ func _build_box() -> void:
 	dbox.set_anchors_preset(PRESET_CENTER_BOTTOM)
 	dbox.offset_left = -600; dbox.offset_right = 600; dbox.offset_top = -224; dbox.offset_bottom = -6
 	add_child(dbox)
-	var f := UI.pic("ui/dialog")
-	f.stretch_mode = TextureRect.STRETCH_SCALE
-	dbox.add_child(UI.full(f))
+	if UI.WALL:
+		var f := UI.full(Control.new())
+		f.mouse_filter = MOUSE_FILTER_IGNORE
+		f.draw.connect(func() -> void:
+			f.draw_style_box(UI.box(Color(0.045, 0.04, 0.14, 0.93), 8, 2, Color(1, 1, 1, 0.34), 10), Rect2(0, 14, f.size.x, f.size.y - 20))
+			f.draw_rect(Rect2(0, 14, 9, f.size.y - 20), accent))
+		frame = f
+		dbox.add_child(f)
+	else:
+		var f := UI.pic("ui/dialog")
+		f.stretch_mode = TextureRect.STRETCH_SCALE
+		dbox.add_child(UI.full(f))
 	text = RichTextLabel.new()
 	text.bbcode_enabled = true
 	text.scroll_active = false
 	text.mouse_filter = MOUSE_FILTER_IGNORE
 	text.add_theme_font_size_override("normal_font_size", 31)
-	text.add_theme_color_override("default_color", UI.INK)
+	text.add_theme_color_override("default_color", UI.ink(UI.INK))
+	if UI.WALL: text.add_theme_font_override("normal_font", UI.body())
 	text.add_theme_constant_override("line_separation", 5)
-	UI.at(text, 98, 54, 1004, 134)
+	UI.at(text, 50 if UI.WALL else 98, 54, 1100 if UI.WALL else 1004, 134)
 	dbox.add_child(text)
 	name_plate = PanelContainer.new()
 	name_plate.mouse_filter = MOUSE_FILTER_IGNORE
 	name_label = UI.label("", 27, Color.WHITE)
 	name_plate.add_child(name_label)
-	name_plate.position = Vector2(118, -14)
+	name_plate.position = Vector2(34, -10) if UI.WALL else Vector2(118, -14)
 	dbox.add_child(name_plate)
 	nxt = UI.pic("ui/ico_star")
 	UI.at(nxt, 1078, 158, 38, 38)
@@ -138,7 +150,7 @@ func _build_box() -> void:
 	add_child(choices)
 	place = PanelContainer.new()
 	place.mouse_filter = MOUSE_FILTER_IGNORE
-	place.add_theme_stylebox_override("panel", UI.box(Color(0.29, 0.16, 0.42, 0.72), 22, 3, Color(1, 1, 1, 0.7)))
+	place.add_theme_stylebox_override("panel", UI.box(Color(UI.NAVY, 0.80), 4, 2, Color(1, 1, 1, 0.3)) if UI.WALL else UI.box(Color(0.29, 0.16, 0.42, 0.72), 22, 3, Color(1, 1, 1, 0.7)))
 	place_label = UI.label("", 24, Color.WHITE)
 	place.add_child(place_label)
 	place.position = Vector2(22, 20)
@@ -333,12 +345,14 @@ func _say(n: Dictionary) -> void:
 	var who: String = n.speaker
 	dbox.modulate.a = 1.0
 	name_plate.visible = who != ""
+	accent = NAME_COL.get(who, Color("8c78b8")) if who != "" else Color("6a6f9c")
+	if frame: frame.queue_redraw()
 	if who != "":
 		name_label.text = who
-		name_plate.add_theme_stylebox_override("panel", UI.box(NAME_COL.get(who, Color("8c78b8")), 18, 4, Color.WHITE, 5))
+		name_plate.add_theme_stylebox_override("panel", UI.box(NAME_COL.get(who, Color("8c78b8")), 4 if UI.WALL else 18, 0 if UI.WALL else 4, Color.WHITE, 5))
 		name_plate.reset_size()
 	text.text = _fill(n.text)
-	text.add_theme_color_override("default_color", UI.INK if who != "" else Color("6c5a8c"))
+	text.add_theme_color_override("default_color", UI.ink(UI.INK) if who != "" else (Color("c3c9f2") if UI.WALL else Color("6c5a8c")))
 	var keys: Array = Array(who.split("＆")).map(func(x: String) -> String: return WHO.get(x, "-"))
 	var mine := func(a: String) -> bool: return keys.any(func(x: String) -> bool: return a.begins_with(x))
 	var found := false
@@ -369,6 +383,8 @@ func _choice(n: Dictionary) -> void:
 	wait_tap = false
 	dbox.modulate.a = 1.0
 	name_plate.visible = false
+	accent = Color("ffd27a")
+	if frame: frame.queue_redraw()
 	text.visible_ratio = 1.0
 	text.text = n.prompt
 	Au.sfx("ding", 0.6)

@@ -4,6 +4,8 @@ extends Control
 const SCREENS := {"title": preload("res://scripts/title.gd"), "menu": preload("res://scripts/menu.gd"), "episodes": preload("res://scripts/episodes.gd"), "story": preload("res://scripts/story.gd"),
 	"live": preload("res://scripts/live.gd"), "free": preload("res://scripts/free.gd"), "gacha": preload("res://scripts/gacha.gd"), "album": preload("res://scripts/album.gd"),
 	"wardrobe": preload("res://scripts/wardrobe.gd"), "settings": preload("res://scripts/settings.gd")}
+const UI := preload("res://scripts/ui.gd")
+const FreeWall := preload("res://scripts/free_wall.gd")
 const Splash := preload("res://scripts/walldy_splash.gd")
 
 var cur: Control
@@ -13,8 +15,9 @@ var veil: ColorRect
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("ffe6ef"))
+	get_window().title = "放學後的星光約定"     # 專案內部名稱不能改：瀏覽器的存檔位置跟著它走
 	veil = ColorRect.new()
-	veil.color = Color("fff0fb")
+	veil.color = Color("0c0a24")
 	veil.z_index = 100
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	veil.modulate.a = 0.0
@@ -45,7 +48,7 @@ func go(n: String, args := {}) -> void:
 		cur.queue_free()
 		await get_tree().process_frame
 	cur_name = n
-	cur = SCREENS[n].new()
+	cur = FreeWall.new() if n == "free" and UI.WALL else SCREENS[n].new()
 	cur.set("main", self)
 	cur.set("args", args)
 	cur.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

@@ -6,11 +6,14 @@ var args: Dictionary
 func _ready() -> void:
 	Au.play("theme", 0.7)
 	UI.soft(self)
-	var h := UI.label("第一季節目表", 46, Color.WHITE, 16, Color("7a4bd0"))
-	h.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
-	h.offset_top = 14; h.offset_bottom = 84
-	add_child(h)
 	UI.back(self, func() -> void: main.go("menu"))
+	if UI.WALL:
+		UI.head(self, "第一季節目表", "PROGRAM", UI.MINT)
+	else:
+		var h := UI.label("第一季節目表", 46, Color.WHITE, 16, Color("7a4bd0"))
+		h.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
+		h.offset_top = 14; h.offset_bottom = 84
+		add_child(h)
 	var sc := ScrollContainer.new()
 	sc.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	sc.offset_top = 96
@@ -27,7 +30,7 @@ func _ready() -> void:
 	var i := 0
 	for e in StoryManager.json("res://data/episodes_index.json").episodes:
 		i += 1
-		g.add_child(_item(i, e))
+		g.add_child(_wall_item(i, e) if UI.WALL else _item(i, e))
 	var pad := Control.new()
 	pad.custom_minimum_size = Vector2(0, 26)
 	g.add_child(pad)
@@ -47,6 +50,40 @@ func _ready() -> void:
 			d[1].add_child(UI.at(UI.button("好耶！", d[0].queue_free, Color("9a8fd8")), 90, 266, 220, 80))
 			d[1].add_child(UI.at(UI.button("看第 %d 集" % nx.no, func() -> void: main.go("story", {"ep": nx.id, "node": ""})), 350, 266, 280, 80))
 		Au.sfx("get")
+
+## 節目牆版：整格都是場景圖，字壓在圖上
+func _wall_item(no: int, e: Dictionary) -> Control:
+	var made: bool = e.get("ready", false)
+	var open: bool = made and StoryManager.playable(e.id)
+	var c: Dictionary = StoryManager.cleared.get(e.id, {})
+	var mid: bool = StoryManager.ep_id == e.id and StoryManager.node_id != "" and open
+	var p := Control.new()
+	p.custom_minimum_size = Vector2(594, 208)
+	p.clip_contents = true
+	var th := UI.pic("bg/" + e.bg, true)
+	th.modulate = Color(0.9, 0.9, 1.0) if open else Color(0.30, 0.30, 0.46)
+	p.add_child(UI.full(th))
+	var col: Color = UI.RED if open and not c else (UI.MINT if open else Color("6a6f9c"))
+	UI.shade(p, col, 0.1)
+	p.add_child(UI.tag("第 %d 集" % no, col, 0, 0, 18))
+	if open and not c: p.add_child(UI.tag("ON AIR", UI.YEL, 92, 0, 18))
+	var t := UI.label(e.title, 27, Color.WHITE)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	t.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	p.add_child(UI.at(t, 20, 78, 560, 48))
+	if not open:
+		var w := UI.label("看完第 %d 集就能播放" % (no - 1) if made else "製作中，敬請期待", 22, Color("b9bfe8"))
+		w.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		p.add_child(UI.at(w, 20, 136, 400, 46))
+		return p
+	p.add_child(UI.at(UI.button("繼續看" if mid else ("再看一次" if c else "播放　▶"), func() -> void: main.go("story", {"ep": e.id, "node": StoryManager.node_id if mid else ""}), UI.PINK if not c or mid else Color("5b8def"), 24), 20, 134, 168, 56))
+	if mid:
+		p.add_child(UI.at(UI.button("重頭", func() -> void: main.go("story", {"ep": e.id, "node": ""}), Color("9a8fd8"), 22), 200, 134, 116, 56))
+	if c:
+		var r := UI.label("最高收視率 %d%%%s" % [int(round(c.rating)), "　花絮已解鎖" if c.get("secret", false) else ""], 22, UI.YEL)
+		r.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		p.add_child(UI.at(r, 250 if not mid else 326, 138, 326 if not mid else 250, 48))
+	return p
 
 func _item(no: int, e: Dictionary) -> Control:
 	var made: bool = e.get("ready", false)

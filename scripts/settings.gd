@@ -33,7 +33,7 @@ func _ready() -> void:
 		StoryManager.soft_flash = not StoryManager.soft_flash
 		fl.text = "閃光：柔和" if StoryManager.soft_flash else "閃光：一般", Color("e08a3c"), 24)
 	p.add_child(UI.at(fl, 289, 420, 222, 66))
-	p.add_child(UI.at(UI.label("WALLDY STUDIO　v0.7", 21, Color("a594bd")), 0, 516, 800, 40))
+	p.add_child(UI.at(UI.label("WALLDY STUDIO　v0.8", 21, Color("a594bd")), 0, 516, 800, 40))
 
 func _row(p: Control, y: float, t: String, a: float, b: float, v: float, cb: Callable) -> void:
 	p.add_child(UI.at(UI.label(t, 30), 40, y, 170, 60))
@@ -48,8 +48,8 @@ func _row(p: Control, y: float, t: String, a: float, b: float, v: float, cb: Cal
 	im.resize(54, 54, Image.INTERPOLATE_LANCZOS)
 	var g := ImageTexture.create_from_image(im)
 	for k in ["grabber", "grabber_highlight"]: s.add_theme_icon_override(k, g)
-	var bar := UI.box(Color("e6daf2"), 10); bar.content_margin_top = 9; bar.content_margin_bottom = 9
-	var fil := UI.box(UI.PINK, 10); fil.content_margin_top = 9; fil.content_margin_bottom = 9
+	var bar := UI.box(Color(1, 1, 1, 0.20) if UI.WALL else Color("e6daf2"), 10); bar.content_margin_top = 9; bar.content_margin_bottom = 9
+	var fil := UI.box(UI.RED if UI.WALL else UI.PINK, 10); fil.content_margin_top = 9; fil.content_margin_bottom = 9
 	s.add_theme_stylebox_override("slider", bar)
 	for k in ["grabber_area", "grabber_area_highlight"]: s.add_theme_stylebox_override(k, fil)
 	p.add_child(UI.at(s, 220, y, 420, 60))

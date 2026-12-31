@@ -8,10 +8,14 @@ var dust: Label
 func _ready() -> void:
 	Au.play("theme", 0.7)
 	UI.soft(self)
-	var h := UI.label("卡片收藏　%d／%d" % [StoryManager.count(), StoryManager.cards().size()], 46, Color.WHITE, 16, Color("7a4bd0"))
-	h.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
-	h.offset_top = 14; h.offset_bottom = 84
-	add_child(h)
+	var ht := "卡片收藏　%d／%d" % [StoryManager.count(), StoryManager.cards().size()]
+	if UI.WALL:
+		UI.head(self, ht, "COLLECTION", UI.VIO)
+	else:
+		var h := UI.label(ht, 46, Color.WHITE, 16, Color("7a4bd0"))
+		h.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
+		h.offset_top = 14; h.offset_bottom = 84
+		add_child(h)
 	dust = UI.label("", 27, Color.WHITE, 10, Color("7a4bd0"))
 	dust.set_anchors_preset(PRESET_TOP_RIGHT)
 	dust.offset_left = -290; dust.offset_right = -30; dust.offset_top = 24; dust.offset_bottom = 76
@@ -41,12 +45,20 @@ func _ready() -> void:
 	pad.custom_minimum_size.y = 30
 	v.add_child(pad)
 
+func _slab(open: bool) -> StyleBoxFlat:
+	if not UI.WALL:
+		return UI.box(Color(1, 1, 1, 0.82 if open else 0.45), 26, 4, UI.GOLD if open else Color(1, 1, 1, 0.7))
+	var s := UI.box(Color(0.10, 0.10, 0.27, 0.86 if open else 0.5), 4)
+	s.border_width_left = 7
+	s.border_color = UI.VIO if open else Color("4a4d78")
+	return s
+
 func _section(no: int, e: Dictionary) -> Control:
 	var open: bool = StoryManager.opened(e.id) or no == 1
 	var cs := StoryManager.of(e.id)
 	var have := cs.filter(func(c: Dictionary) -> bool: return StoryManager.owned.has(c.id)).size()
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.82 if open else 0.45), 26, 4, UI.GOLD if open else Color(1, 1, 1, 0.7)))
+	p.add_theme_stylebox_override("panel", _slab(open))
 	p.mouse_filter = MOUSE_FILTER_PASS
 	p.custom_minimum_size.x = 1140
 	var v := VBoxContainer.new()
@@ -68,7 +80,7 @@ func _section(no: int, e: Dictionary) -> Control:
 func _season() -> Control:
 	var c: Dictionary = StoryManager.of("all")[0]
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UI.box(Color(1, 1, 1, 0.82), 26, 4, UI.GOLD))
+	p.add_theme_stylebox_override("panel", _slab(true))
 	p.mouse_filter = MOUSE_FILTER_PASS
 	p.custom_minimum_size.x = 1140
 	var h := HBoxContainer.new()
