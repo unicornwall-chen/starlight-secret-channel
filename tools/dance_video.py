@@ -9,13 +9,17 @@ from scipy import ndimage as nd
 from concurrent.futures import ProcessPoolExecutor
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');FPS=30
 def key(path,clean=False):
-    c=np.asarray(Image.open(path).convert('RGB'),np.float32)
-    bg=np.median(np.concatenate([c[:,:60].reshape(-1,3),c[:,-60:].reshape(-1,3)]),0);full=bg[1]-max(bg[0],bg[2])
-    g=c[...,1]-np.maximum(c[...,0],c[...,2]);a=1-np.clip((g-full*.06)/(full*.82),0,1)
-    e=np.clip(a,.12,1)[...,None];f=np.clip((c-(1-e)*bg)/e,0,255)
-    f[...,1]=np.minimum(f[...,1],np.maximum(f[...,0],f[...,2])+4)                     # 綠色反光
-    zone=nd.distance_transform_edt(a>.5);cap=(f[...,0]+f[...,2])/2*1.03+3;z1=np.clip((6-zone)/3,0,1)*(f[...,2]>f[...,0]-25)
-    f[...,1]=np.where(f[...,1]>cap,f[...,1]*(1-z1)+cap*z1,f[...,1])                   # 頭髮邊緣的青綠色
+    c=np.asarray(Image.open(path).convert('RGB'),np.float32);bg=np.median(np.concatenate([c[:,:60].reshape(-1,3),c[:,-60:].reshape(-1,3)]),0)
+    if bg[1]<min(bg[0],bg[2]):     # 洋紅底：紅藍同時過高的部分就是背景
+        full=min(bg[0],bg[2])-bg[1];g=np.minimum(c[...,0],c[...,2])-c[...,1];a=1-np.clip((g-full*.10)/(full*.78),0,1);e=np.clip(a,.12,1)[...,None];f=np.clip((c-(1-e)*bg)/e,0,255)
+        zone=nd.distance_transform_edt(a>.5);over=np.maximum(0,np.minimum(f[...,0],f[...,2])-f[...,1]-6)*np.clip((7-zone)/3,0,1);f[...,0]-=over;f[...,2]-=over
+    else:
+        bg=np.median(np.concatenate([c[:,:60].reshape(-1,3),c[:,-60:].reshape(-1,3)]),0);full=bg[1]-max(bg[0],bg[2])
+        g=c[...,1]-np.maximum(c[...,0],c[...,2]);a=1-np.clip((g-full*.06)/(full*.82),0,1)
+        e=np.clip(a,.12,1)[...,None];f=np.clip((c-(1-e)*bg)/e,0,255)
+        f[...,1]=np.minimum(f[...,1],np.maximum(f[...,0],f[...,2])+4)                     # 綠色反光
+        zone=nd.distance_transform_edt(a>.5);cap=(f[...,0]+f[...,2])/2*1.03+3;z1=np.clip((6-zone)/3,0,1)*(f[...,2]>f[...,0]-25)
+        f[...,1]=np.where(f[...,1]>cap,f[...,1]*(1-z1)+cap*z1,f[...,1])                   # 頭髮邊緣的青綠色
     a=np.clip((a-.16)/.76,0,1);t=.9 if clean else .35;core=nd.binary_opening(a>t,iterations=2) if clean else a>t
     l,k=nd.label(core);z=nd.sum(core,l,range(1,k+1));keep=nd.binary_dilation(np.isin(l,[q+1 for q,v in enumerate(z) if v>z.max()*(.5 if clean else .01)]),iterations=7 if clean else 3);a=a*keep
     solid=a>.9;ix=nd.distance_transform_edt(~solid,return_distances=False,return_indices=True);nr=f[tuple(ix)];w=np.clip((a-.3)/.6,0,1)[...,None];f=f*w+nr*(1-w)
