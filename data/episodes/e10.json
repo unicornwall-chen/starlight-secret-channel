@@ -1,0 +1,1295 @@
+{
+ "episode_id": "e10",
+ "title": "照亮全城的星光感謝祭！",
+ "start_node": "n001",
+ "nodes": {
+  "n001": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "theme",
+   "vol": 0.9,
+   "next": "n002"
+  },
+  "n002": {
+   "type": "title",
+   "no": 10,
+   "text": "照亮全城的星光感謝祭！",
+   "next": "n003"
+  },
+  "n003": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "overture",
+   "vol": 0.8,
+   "next": "n004"
+  },
+  "n004": {
+   "type": "bg",
+   "bg_id": "stage_dome",
+   "next": "n005"
+  },
+  "n005": {
+   "type": "place",
+   "text": "漂浮在銀河中央的水晶巨蛋・傍晚 5:45",
+   "next": "n006"
+  },
+  "n006": {
+   "type": "say",
+   "speaker": "",
+   "text": "今天的攝影棚，升格成了漂浮在銀河中央的透明水晶巨蛋！",
+   "next": "n007"
+  },
+  "n007": {
+   "type": "bg",
+   "bg_id": "backstage",
+   "next": "n008"
+  },
+  "n008": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "backstage",
+   "vol": 0.9,
+   "next": "n009"
+  },
+  "n009": {
+   "type": "place",
+   "text": "水晶巨蛋・後台",
+   "next": "n010"
+  },
+  "n010": {
+   "type": "char",
+   "slot": "left",
+   "art": "pipo_daifuku",
+   "anim": "",
+   "next": "n011"
+  },
+  "n011": {
+   "type": "char",
+   "slot": "right",
+   "art": "spade_idle",
+   "anim": "",
+   "next": "n012"
+  },
+  "n012": {
+   "type": "prop",
+   "prop_id": "daifuku",
+   "next": "n013"
+  },
+  "n013": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "嗯……這顆草莓大福，一半給你。",
+   "next": "n014"
+  },
+  "n014": {
+   "type": "say",
+   "speaker": "黑桃",
+   "text": "……喵。今天就先休戰喵。好吃喵。",
+   "next": "n015"
+  },
+  "n015": {
+   "type": "prop",
+   "hide": true,
+   "next": "n016"
+  },
+  "n016": {
+   "type": "say",
+   "speaker": "",
+   "text": "嗶啵和黑桃，破天荒地坐在一起吃點心。",
+   "next": "n017"
+  },
+  "n017": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n018"
+  },
+  "n018": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d4",
+   "anim": "shiver",
+   "next": "n019"
+  },
+  "n019": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "怎、怎麼辦，我的手一直抖……璃音，我的蝴蝶結有沒有歪掉？",
+   "next": "n020"
+  },
+  "n020": {
+   "type": "char",
+   "slot": "right",
+   "art": "rself_d4",
+   "anim": "bounce",
+   "next": "n021"
+  },
+  "n021": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "沒有歪。歪掉的是妳的鞋子——妳左右腳穿反了啦，搭檔。",
+   "next": "n022"
+  },
+  "n022": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d2",
+   "anim": "jump",
+   "next": "n023"
+  },
+  "n023": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "欸欸欸？！……啊，真的！噗、哈哈哈哈！",
+   "next": "n024"
+  },
+  "n024": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n025"
+  },
+  "n025": {
+   "type": "char",
+   "slot": "left",
+   "art": "moe_wave",
+   "anim": "bounce",
+   "next": "n026"
+  },
+  "n026": {
+   "type": "char",
+   "slot": "right",
+   "art": "mei_idea",
+   "anim": "bounce",
+   "next": "n027"
+  },
+  "n027": {
+   "type": "say",
+   "speaker": "小萌＆小芽",
+   "text": "小奏——！等一下要一起把泡泡噴到天花板上喔！",
+   "next": "n028"
+  },
+  "n028": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n029"
+  },
+  "n029": {
+   "type": "char",
+   "slot": "left",
+   "art": "yu_idle",
+   "anim": "",
+   "next": "n030"
+  },
+  "n030": {
+   "type": "char",
+   "slot": "right",
+   "art": "suzu_jump",
+   "anim": "jump",
+   "next": "n031"
+  },
+  "n031": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "緊張的時候，就想像台下坐著一群小鹿……",
+   "next": "n032"
+  },
+  "n032": {
+   "type": "say",
+   "speaker": "阿鈴",
+   "text": "然後用力——嘿咻！就不緊張啦！",
+   "next": "n033"
+  },
+  "n033": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n034"
+  },
+  "n034": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_idle",
+   "anim": "",
+   "next": "n035"
+  },
+  "n035": {
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_idle",
+   "anim": "",
+   "next": "n036"
+  },
+  "n036": {
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_idle",
+   "anim": "",
+   "next": "n037"
+  },
+  "n037": {
+   "type": "say",
+   "speaker": "莉莉絲",
+   "text": "星野奏。今晚，我們會用百分之兩百的力氣打敗妳們。",
+   "next": "n038"
+  },
+  "n038": {
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_d1",
+   "anim": "",
+   "next": "n039"
+  },
+  "n039": {
+   "type": "say",
+   "speaker": "莉莉絲",
+   "text": "所以……別給我手下留情。",
+   "next": "n040"
+  },
+  "n040": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n041"
+  },
+  "n041": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d4",
+   "anim": "bounce",
+   "next": "n042"
+  },
+  "n042": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "……嗯！一言為定！",
+   "next": "n043"
+  },
+  "n043": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n044"
+  },
+  "n044": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "harp",
+   "next": "n045"
+  },
+  "n045": {
+   "type": "bg",
+   "bg_id": "stage_dome",
+   "next": "n046"
+  },
+  "n046": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_open",
+   "anim": "",
+   "next": "n047"
+  },
+  "n047": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "「星光秘密頻道・第一季星光感謝祭」，正式開幕！",
+   "next": "n048"
+  },
+  "n048": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "applause",
+   "next": "n049"
+  },
+  "n049": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n050"
+  },
+  "n050": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n051"
+  },
+  "n051": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "candy",
+   "vol": 1.0,
+   "next": "n052"
+  },
+  "n052": {
+   "type": "bg",
+   "bg_id": "stage_candy",
+   "next": "n053"
+  },
+  "n053": {
+   "type": "place",
+   "text": "第一棒・泡泡遊樂園",
+   "next": "n054"
+  },
+  "n054": {
+   "type": "char",
+   "slot": "left",
+   "art": "moe_jump",
+   "anim": "jump",
+   "next": "n055"
+  },
+  "n055": {
+   "type": "char",
+   "slot": "right",
+   "art": "mei_jump",
+   "anim": "jump",
+   "next": "n056"
+  },
+  "n056": {
+   "type": "say",
+   "speaker": "小萌＆小芽",
+   "text": "第一棒！泡泡遊樂園，開門囉——！",
+   "next": "n057"
+  },
+  "n057": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n058"
+  },
+  "n058": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "storybook",
+   "vol": 1.0,
+   "next": "n059"
+  },
+  "n059": {
+   "type": "bg",
+   "bg_id": "stage_forest",
+   "next": "n060"
+  },
+  "n060": {
+   "type": "place",
+   "text": "第二棒・星光小鹿繪本圓舞曲",
+   "next": "n061"
+  },
+  "n061": {
+   "type": "char",
+   "slot": "center",
+   "art": "yu_step",
+   "anim": "bounce",
+   "next": "n062"
+  },
+  "n062": {
+   "type": "say",
+   "speaker": "悠悠",
+   "text": "第二棒……翻開這一頁，小鹿們就會跳到你家的窗前。",
+   "next": "n063"
+  },
+  "n063": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n064"
+  },
+  "n064": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "overture",
+   "vol": 1.0,
+   "next": "n065"
+  },
+  "n065": {
+   "type": "bg",
+   "bg_id": "stage_shrine",
+   "next": "n066"
+  },
+  "n066": {
+   "type": "place",
+   "text": "第三棒・浮空大太鼓",
+   "next": "n067"
+  },
+  "n067": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "don",
+   "next": "n068"
+  },
+  "n068": {
+   "type": "char",
+   "slot": "center",
+   "art": "suzu_beat",
+   "anim": "bounce",
+   "next": "n069"
+  },
+  "n069": {
+   "type": "fx",
+   "fx": "shake",
+   "long": false,
+   "next": "n070"
+  },
+  "n070": {
+   "type": "say",
+   "speaker": "阿鈴",
+   "text": "第三棒！咚！咚！咚咚咚——紅金煙火，升空！！",
+   "next": "n071"
+  },
+  "n071": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "fw_boom",
+   "next": "n072"
+  },
+  "n072": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n073"
+  },
+  "n073": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n074"
+  },
+  "n074": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n075"
+  },
+  "n075": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "暖場結束！收視率……直衝 96%！！",
+   "next": "n076"
+  },
+  "n076": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n077"
+  },
+  "n077": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "crown",
+   "vol": 1.0,
+   "next": "n078"
+  },
+  "n078": {
+   "type": "bg",
+   "bg_id": "stage_dome",
+   "next": "n079"
+  },
+  "n079": {
+   "type": "place",
+   "text": "中央舞台・皇冠高台 對 星光高台",
+   "next": "n080"
+  },
+  "n080": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_sing",
+   "anim": "",
+   "next": "n081"
+  },
+  "n081": {
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_d4",
+   "anim": "bounce",
+   "next": "n082"
+  },
+  "n082": {
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_d1",
+   "anim": "",
+   "next": "n083"
+  },
+  "n083": {
+   "type": "say",
+   "speaker": "",
+   "text": "左邊，是黑金緋紅的「皇冠高台」。莉莉絲、蜜兒、小凪，三人完全體降臨！",
+   "next": "n084"
+  },
+  "n084": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n085"
+  },
+  "n085": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d1",
+   "anim": "bounce",
+   "next": "n086"
+  },
+  "n086": {
+   "type": "char",
+   "slot": "right",
+   "art": "rself_d2",
+   "anim": "bounce",
+   "next": "n087"
+  },
+  "n087": {
+   "type": "say",
+   "speaker": "",
+   "text": "右邊，是藍粉交織的「星光高台」。小奏和璃音，肩並著肩。",
+   "next": "n088"
+  },
+  "n088": {
+   "type": "char",
+   "slot": "right",
+   "hide": true,
+   "next": "n089"
+  },
+  "n089": {
+   "type": "choice",
+   "prompt": "輪到小奏說話了。她握緊麥克風——",
+   "options": [
+    {
+     "label": "「謝謝大家一直陪著愛結巴的我！今晚，我要把最棒的元氣傳到全城每個角落！」",
+     "effects": {
+      "genki": 3
+     },
+     "next": "n090"
+    },
+    {
+     "label": "「不管對手有多強，只要跟最棒的搭檔在一起，就能唱出超越想像的奇蹟！」",
+     "effects": {
+      "sync": 3
+     },
+     "next": "n092"
+    },
+    {
+     "label": "「莉莉絲前輩，我們可是準備了連妳都會嚇一跳的超級大絕招喔！接招吧！」",
+     "effects": {
+      "surprise": 3
+     },
+     "next": "n094"
+    }
+   ]
+  },
+  "n090": {
+   "type": "flag",
+   "key": "final",
+   "value": "genki",
+   "next": "n091"
+  },
+  "n091": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d3",
+   "anim": "jump",
+   "next": "n096"
+  },
+  "n092": {
+   "type": "flag",
+   "key": "final",
+   "value": "sync",
+   "next": "n093"
+  },
+  "n093": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d4",
+   "anim": "bounce",
+   "next": "n096"
+  },
+  "n094": {
+   "type": "flag",
+   "key": "final",
+   "value": "surprise",
+   "next": "n095"
+  },
+  "n095": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d1",
+   "anim": "jump",
+   "next": "n096"
+  },
+  "n096": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "applause",
+   "next": "n097"
+  },
+  "n097": {
+   "type": "char",
+   "slot": "right",
+   "art": "lilith_d3",
+   "anim": "bounce",
+   "next": "n098"
+  },
+  "n098": {
+   "type": "say",
+   "speaker": "莉莉絲",
+   "text": "……很好。那就讓全城都看看，誰才是今晚最亮的那顆星！",
+   "next": "n099"
+  },
+  "n099": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count_go",
+   "next": "n100"
+  },
+  "n100": {
+   "type": "live",
+   "song_id": "song_10",
+   "stage_id": "stage_dome",
+   "difficulty": "NORMAL",
+   "next": "n101"
+  },
+  "n101": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n102"
+  },
+  "n102": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "backstage",
+   "vol": 1.0,
+   "next": "n103"
+  },
+  "n103": {
+   "type": "bg",
+   "bg_id": "stage_dome",
+   "next": "n104"
+  },
+  "n104": {
+   "type": "place",
+   "text": "中央舞台・收視率 ∞ MAX",
+   "next": "n105"
+  },
+  "n105": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n106"
+  },
+  "n106": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "∞ MAX！！兩邊同時爆表！！史上最華麗的平手！！",
+   "next": "n107"
+  },
+  "n107": {
+   "type": "danmaku",
+   "messages": [
+    "∞ MAX！！",
+    "彩虹橋太美了",
+    "兩隊都是第一名！",
+    "我把全家都叫來看了",
+    "不要結束啊",
+    "星光秘密頻道最棒！"
+   ],
+   "next": "n108"
+  },
+  "n108": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n109"
+  },
+  "n109": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d2",
+   "anim": "",
+   "next": "n110"
+  },
+  "n110": {
+   "type": "char",
+   "slot": "right",
+   "art": "lilith_d1",
+   "anim": "",
+   "next": "n111"
+  },
+  "n111": {
+   "type": "say",
+   "speaker": "",
+   "text": "莉莉絲走過彩虹橋，主動伸出了手。",
+   "next": "n112"
+  },
+  "n112": {
+   "type": "say",
+   "speaker": "莉莉絲",
+   "text": "我承認了，星野奏。妳們確實是配得上「星光秘密頻道」的頂尖偶像。",
+   "next": "n113"
+  },
+  "n113": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d3",
+   "anim": "jump",
+   "next": "n114"
+  },
+  "n114": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "clap",
+   "next": "n115"
+  },
+  "n115": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "莉莉絲前輩……！謝謝妳！！",
+   "next": "n116"
+  },
+  "n116": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n117"
+  },
+  "n117": {
+   "type": "lineup",
+   "on": true,
+   "next": "n118"
+  },
+  "n118": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "harp",
+   "next": "n119"
+  },
+  "n119": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "十位偶像，十道光芒，一起唱響我們的壓軸大合唱吧！",
+   "next": "n120"
+  },
+  "n120": {
+   "type": "say",
+   "speaker": "全員",
+   "text": "好——！！",
+   "next": "n121"
+  },
+  "n121": {
+   "type": "lineup",
+   "on": false,
+   "next": "n122"
+  },
+  "n122": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count_go",
+   "next": "n123"
+  },
+  "n123": {
+   "type": "live",
+   "song_id": "song_11",
+   "stage_id": "stage_dome",
+   "difficulty": "NORMAL",
+   "next": "n124"
+  },
+  "n124": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n125"
+  },
+  "n125": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "",
+   "vol": 1.0,
+   "next": "n126"
+  },
+  "n126": {
+   "type": "bg",
+   "bg_id": "stage_dome",
+   "next": "n127"
+  },
+  "n127": {
+   "type": "place",
+   "text": "水晶巨蛋・星空下",
+   "next": "n128"
+  },
+  "n128": {
+   "type": "lineup",
+   "on": true,
+   "next": "n129"
+  },
+  "n129": {
+   "type": "say",
+   "speaker": "",
+   "text": "巨蛋的屋頂完全打開了。十道不同顏色的星光衝上小鎮的夜空，化作全城都看得見的流星雨。",
+   "next": "n130"
+  },
+  "n130": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "applause",
+   "next": "n131"
+  },
+  "n131": {
+   "type": "say",
+   "speaker": "全員",
+   "text": "照亮全城的星光，永遠不會落幕——謝謝大家！！",
+   "next": "n132"
+  },
+  "n132": {
+   "type": "lineup",
+   "on": false,
+   "next": "n133"
+  },
+  "n133": {
+   "type": "card",
+   "cards": [
+    "card_twin_ssr",
+    "card_all_ssr"
+   ],
+   "next": "n134"
+  },
+  "n134": {
+   "type": "branch",
+   "rule": "s1_ending",
+   "route_a_next": "n135",
+   "route_b_next": "n159"
+  },
+  "n135": {
+   "type": "label",
+   "name": "enda",
+   "next": "n136"
+  },
+  "n136": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n137"
+  },
+  "n137": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "ending_a",
+   "vol": 0.9,
+   "next": "n138"
+  },
+  "n138": {
+   "type": "bg",
+   "bg_id": "street_sunset",
+   "next": "n139"
+  },
+  "n139": {
+   "type": "place",
+   "text": "隔天傍晚・夕陽商店街",
+   "next": "n140"
+  },
+  "n140": {
+   "type": "say",
+   "speaker": "",
+   "text": "隔天傍晚，兩個人拿著草莓冰淇淋，走在夕陽下的商店街。",
+   "next": "n141"
+  },
+  "n141": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day",
+   "anim": "bounce",
+   "next": "n142"
+  },
+  "n142": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "璃音璃音！今天早自習唸課文，我——",
+   "next": "n143"
+  },
+  "n143": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_smile",
+   "anim": "",
+   "next": "n144"
+  },
+  "n144": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "一次都沒有結巴。我有聽到喔，從第一個字到最後一個字。",
+   "next": "n145"
+  },
+  "n145": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_day_brave",
+   "anim": "jump",
+   "next": "n146"
+  },
+  "n146": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嘿嘿……因為我想像台下都是螢光棒！",
+   "next": "n147"
+  },
+  "n147": {
+   "type": "say",
+   "speaker": "",
+   "text": "走著走著，她們停在一個轉角。那是小奏第一次撿到卡片的地方。",
+   "next": "n148"
+  },
+  "n148": {
+   "type": "prop",
+   "prop_id": "star_card",
+   "next": "n149"
+  },
+  "n149": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "ding",
+   "next": "n150"
+  },
+  "n150": {
+   "type": "say",
+   "speaker": "",
+   "text": "兩張卡片舉起來，輕輕碰在一起。叮——",
+   "next": "n151"
+  },
+  "n151": {
+   "type": "prop",
+   "hide": true,
+   "next": "n152"
+  },
+  "n152": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "不管以後還會遇到什麼挑戰，我們都要一直當「星光雙星」喔！",
+   "next": "n153"
+  },
+  "n153": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_day_blush",
+   "anim": "bounce",
+   "next": "n154"
+  },
+  "n154": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "當然囉，我的大明星。明天放學後，舞台上見！",
+   "next": "n155"
+  },
+  "n155": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n156"
+  },
+  "n156": {
+   "type": "cg",
+   "cg_id": "cg_e10_twin",
+   "next": "n157"
+  },
+  "n157": {
+   "type": "fin",
+   "text": "結局Ａ　雙星閃耀",
+   "sub": "放學後的下一個約定",
+   "next": "n158"
+  },
+  "n158": {
+   "type": "goto",
+   "next": "n185"
+  },
+  "n159": {
+   "type": "label",
+   "name": "endb",
+   "next": "n160"
+  },
+  "n160": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n161"
+  },
+  "n161": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "ending_b",
+   "vol": 0.9,
+   "next": "n162"
+  },
+  "n162": {
+   "type": "bg",
+   "bg_id": "stage_symphony",
+   "next": "n163"
+  },
+  "n163": {
+   "type": "place",
+   "text": "散場後的星空交響大廳",
+   "next": "n164"
+  },
+  "n164": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_idle",
+   "anim": "",
+   "next": "n165"
+  },
+  "n165": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "小奏、璃音。最後，我想告訴妳們一個秘密。",
+   "next": "n166"
+  },
+  "n166": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "幾年前，有一個不敢開口唱歌的害羞女孩。有一天晚上，她對著電視機許了願望……",
+   "next": "n167"
+  },
+  "n167": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n168"
+  },
+  "n168": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "然後，她得到了第一張星光卡，還有一隻圓滾滾的小搭檔。",
+   "next": "n169"
+  },
+  "n169": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d4",
+   "anim": "",
+   "next": "n170"
+  },
+  "n170": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "那個女孩……就是紗羅前輩？！",
+   "next": "n171"
+  },
+  "n171": {
+   "type": "char",
+   "slot": "right",
+   "art": "rself_d1",
+   "anim": "",
+   "next": "n172"
+  },
+  "n172": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "所以嗶啵，你從一開始就知道……！",
+   "next": "n173"
+  },
+  "n173": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "嘿嘿……因為要保密嘛！",
+   "next": "n174"
+  },
+  "n174": {
+   "type": "prop",
+   "prop_id": "brooch",
+   "next": "n175"
+  },
+  "n175": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "crystal",
+   "next": "n176"
+  },
+  "n176": {
+   "type": "say",
+   "speaker": "",
+   "text": "紗羅取下胸前的「金色星辰胸針」。胸針化作一道光芒，輕輕印在兩個人的卡片上。",
+   "next": "n177"
+  },
+  "n177": {
+   "type": "prop",
+   "hide": true,
+   "next": "n178"
+  },
+  "n178": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n179"
+  },
+  "n179": {
+   "type": "fx",
+   "fx": "flash",
+   "long": true,
+   "next": "n180"
+  },
+  "n180": {
+   "type": "cg",
+   "cg_id": "cg_e10_heritage",
+   "next": "n181"
+  },
+  "n181": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "這座舞台的魔法，已經正式傳承到妳們手上了。",
+   "next": "n182"
+  },
+  "n182": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "今後，就換妳們去認識更多世界各地熱愛音樂的朋友吧！",
+   "next": "n183"
+  },
+  "n183": {
+   "type": "fin",
+   "text": "結局Ｂ　星光傳承",
+   "sub": "第一代守護者的秘密",
+   "next": "n184"
+  },
+  "n184": {
+   "type": "goto",
+   "next": "n185"
+  },
+  "n185": {
+   "type": "label",
+   "name": "egg",
+   "next": "n186"
+  },
+  "n186": {
+   "type": "secret",
+   "text": "片尾彩蛋",
+   "sub": "深夜的星野家，電視機又自己亮了……",
+   "next": "n187"
+  },
+  "n187": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n188"
+  },
+  "n188": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "",
+   "vol": 1.0,
+   "next": "n189"
+  },
+  "n189": {
+   "type": "cg",
+   "cg_id": "cg_e10_invite",
+   "next": "n190"
+  },
+  "n190": {
+   "type": "place",
+   "text": "深夜・星野家的客廳",
+   "next": "n191"
+  },
+  "n191": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "tv_buzz",
+   "next": "n192"
+  },
+  "n192": {
+   "type": "say",
+   "speaker": "",
+   "text": "滋啦——！已經關掉的電視機，自己亮了起來！",
+   "next": "n193"
+  },
+  "n193": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "s2_alert",
+   "next": "n194"
+  },
+  "n194": {
+   "type": "prop",
+   "prop_id": "invite",
+   "next": "n195"
+  },
+  "n195": {
+   "type": "say",
+   "speaker": "",
+   "text": "一封印著「全國電視台聯播網」徽章的立體邀請函，從螢幕裡彈了出來！",
+   "next": "n196"
+  },
+  "n196": {
+   "type": "prop",
+   "hide": true,
+   "next": "n197"
+  },
+  "n197": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "neon",
+   "vol": 0.9,
+   "next": "n198"
+  },
+  "n198": {
+   "type": "say",
+   "speaker": "",
+   "text": "螢幕裡，戴著水晶耳機的神秘總製作人打了個響指，兩個大企劃浮現在半空中——",
+   "next": "n199"
+  },
+  "n199": {
+   "type": "say",
+   "speaker": "神秘總製作人",
+   "text": "《全國星光盃・頂尖偶像選秀大賽》！還有——《黃金檔收視率保衛戰・奇蹟主題大企劃》！",
+   "next": "n200"
+  },
+  "n200": {
+   "type": "say",
+   "speaker": "神秘總製作人",
+   "text": "「星光秘密頻道」的各位，妳們……敢來挑戰嗎？",
+   "next": "n201"
+  },
+  "n201": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n202"
+  },
+  "n202": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "theme",
+   "vol": 0.9,
+   "next": "n203"
+  },
+  "n203": {
+   "type": "bg",
+   "bg_id": "stage_dome",
+   "next": "n204"
+  },
+  "n204": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d3",
+   "anim": "jump",
+   "next": "n205"
+  },
+  "n205": {
+   "type": "char",
+   "slot": "right",
+   "art": "rself_d3",
+   "anim": "jump",
+   "next": "n206"
+  },
+  "n206": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "好耶！！不管是全國大賽還是超級企劃，我們十個人一定會一起闖過去的！",
+   "next": "n207"
+  },
+  "n207": {
+   "type": "fin",
+   "text": "第一季　完",
+   "sub": "謝謝你，每天放學後都來陪我們",
+   "next": "n208"
+  },
+  "n208": {
+   "type": "end"
+  }
+ }
+}

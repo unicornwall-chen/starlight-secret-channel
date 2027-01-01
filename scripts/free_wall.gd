@@ -16,6 +16,7 @@ var pg: Label
 var screen: Control
 var bg: TextureRect
 var ks: Array = []
+var crew: Array = []                # 螢幕上跳舞的人 [角色, 位置]
 var title: Label
 var style: Label
 var marks: Array = []
@@ -131,10 +132,14 @@ func _song(i: int) -> void:
 	title.text = song.title
 	style.text = song.get("style", "")
 	bg.texture = UI.tex("bg/" + song.stage)
+	crew = song.cast.map(func(c: Array) -> Array: return [c[0], c[1]])
+	if song.has("show"):                 # 人太多的歌，螢幕上只放三位代表
+		crew = []
+		for j in 3: crew.append([song.show[j], (j - 1) * 215.0])
 	for j in 3:
-		ks[j].visible = j < song.cast.size()
+		ks[j].visible = j < crew.size()
 		if ks[j].visible:
-			ks[j].setup(Dancer.SETS[song.cast[j][0]])
+			ks[j].setup(Dancer.SETS[crew[j][0]])
 	_rows()
 	_pick(diff)
 	Au.preload_music(song.id)
@@ -149,11 +154,11 @@ func _pick(i: int) -> void:
 
 func _process(d: float) -> void:
 	var H := screen.size.y
-	var n: int = song.cast.size()
+	var n: int = crew.size()
 	for i in ks.size():
 		if ks[i].visible:
 			ks[i].tall = H * (0.86 if n == 1 else (0.80 if n == 2 else 0.72))
-			ks[i].position = Vector2(screen.size.x / 2 + float(song.cast[i][1]) * H / 560.0 * (1.15 if n == 2 else 0.92), H * 0.93)
+			ks[i].position = Vector2(screen.size.x / 2 + float(crew[i][1]) * H / 560.0 * (1.15 if n == 2 else 0.92), H * 0.93)
 			ks[i].dance(Au.beat() + i * 2.0, d)
 	go_btn.pivot_offset = go_btn.size / 2
 	go_btn.scale = Vector2.ONE * (1.0 + 0.025 * exp(-fposmod(Au.beat(), 1.0) * 4.0))

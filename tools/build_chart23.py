@@ -1,4 +1,4 @@
-# 第 2～7 集的譜面：python3 tools/build_chart23.py <剪好的歌曲資料夾>（要有 song_02_mono.npy、song_02_b.json、song_03_mono.npy，44100Hz）
+# 第 2～10 集的譜面：python3 tools/build_chart23.py <剪好的歌曲資料夾>（要有 song_02_mono.npy、song_02_b.json、song_03_mono.npy，44100Hz）
 import sys,json,os,numpy as np,librosa
 D=sys.argv[1];R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');S=lambda t:round(float(t),3)
 def onset(f):
@@ -73,3 +73,27 @@ j=json.load(open(D+'/song_07_b.json'));b=np.array(j['beats']);on=onset(D+'/song_
 make('song_07','星火夏日祭・太鼓與搖滾！',on,b,round(60/float(np.median(np.diff(b))),2),[('i',v-4,v),('v',v,bk),('p',bk,ch-2),('c',ch,en-2),('e',en-2,en)],
  [(v+6,[(0,1),(2,0),(4,1),(6,2),(8,1)],1),(v+28,[(0,2),(3,0),(6,2)],0),(bk+8,[(0,0),(2,1),(4,2),(6,1)],1),(ch+12,DU,2),(ch+42,DU,2)],
  ch,en,j['length'],dict(EASY='E',NORMAL='M',HARD='H'),dict(EASY=2.5,NORMAL=2.0,HARD=1.55),.04,{'beats':[S(x) for x in b]},rolls=[(24,6),(48,6),(80,6),(ch+28,6),(ch+56,6)])
+
+# 第 8 集：奇蹟覺醒。65 秒起樂團安靜下來，左右快速搖晃卡片（miracle）；79 秒全曲爆發，卡片覺醒
+def load8(n):
+    j=json.load(open(f'{D}/{n}_b.json'));return j,np.array(j['beats']),onset(f'{D}/{n}_mono.npy')
+j,b,on=load8('song_08');ch,en=184,232
+make('song_08','星辰交響・奇蹟覺醒之夜',on,b,140.03,[('i',4,16),('v',16,52),('p',52,88),('c',88,148),('e',148,152),('c',ch,en-4),('e',en-4,en)],
+ [(20,[(0,1),(2,0),(4,1),(6,2),(8,1)],1),(48,[(0,0),(3,2),(6,0)],0),(72,[(0,2),(2,1),(4,0),(6,1)],1),(104,DU,2),(134,DU,2),(151,[(0,1),(3,0),(6,1)],1),(ch+16,[(0,0),(2,1),(4,2),(6,1),(8,0)],1)],
+ ch,en,j['length'],dict(EASY='E',NORMAL='M',HARD='M'),dict(EASY=2.4,NORMAL=1.9,HARD=1.45),.04,{'beats':[S(x) for x in b],'mode':'miracle','miracle':[S(b[159]),S(b[182])]})
+# 第 9 集：邊跑邊接星星，作業本衝過來就點一下跳過去（claps）；副歌擊掌（共鳴）
+j,b,on=load8('song_09');ch,en=112,164
+make('song_09','奔跑吧！真實的我們',on,b,120.01,[('i',4,12),('v',12,24),('q',24,80),('i',82,92),('q',92,108),('c',ch,en-2),('e',en-2,en)],
+ [(40,[(0,1),(2,0),(4,1),(6,2)],1),(66,[(0,2),(3,0),(6,2)],0),(83,[(0,0),(2,1),(4,2),(6,1)],1),(ch+12,DU,2),(ch+26,[(0,0),(2,1),(4,2),(6,1)],0),(ch+40,DU,2)],
+ ch,en,j['length'],dict(EASY='E',NORMAL='M',HARD='H'),dict(EASY=2.5,NORMAL=2.0,HARD=1.55),.04,{'beats':[S(x) for x in b],'mode':'run','run':S(b[48])})
+# 第 10 集（上）：光芒拔河，前三回合比誰接得多（duel）；中間蓄力連點，最後兩邊的光交織成彩虹橋
+j,b,on=load8('song_10');ch,en=108,156
+make('song_10','皇冠與星光・全力交鋒！',on,b,120.0,[('i',4,12),('c',12,44),('c',44,76),('c',ch,en-2),('e',en-2,en)],
+ [(24,[(0,1),(2,0),(4,1),(6,2)],1),(54,[(0,2),(2,0),(4,2),(6,1)],0),(78,[(0,0),(2,1),(4,2),(6,1)],1),(97,DU,2),(ch+14,[(0,0),(2,1),(4,2),(6,1)],1),(ch+36,DU,2)],
+ ch,en,j['length'],dict(EASY='E',NORMAL='M',HARD='H'),dict(EASY=2.5,NORMAL=2.0,HARD=1.55),.04,{'beats':[S(x) for x in b],'mode':'duel','roll_skin':'star','duel':[[S(b[x]-.2),S(b[y]-.2)] for x,y in((12,44),(44,77),(ch,132))]},rolls=[(87,8)])
+# 第 10 集（下）：十個人接力唱（relay），最後點畫面把星光送給全城（流星）
+j,b,on=load8('song_11');ch,en=56,192
+W10=['moe','mei','yu','suzu','mieru','nagi','sara','lilith','rself','kself'];Q=[4,17,30,43,56,69,82,95,108,121,135]
+make('song_11','照亮全城的星光！',on,b,140.2,[('v',4,52),('p',52,56),('c',56,134),('i',138,164),('e',188,192)],
+ [(20,[(0,1),(2,0),(4,1),(6,2)],1),(46,[(0,0),(3,2),(6,1)],1),(74,[(0,2),(2,1),(4,0),(6,1)],0),(100,DU,2),(126,[(0,0),(2,1),(4,2),(6,1)],1),(146,[(0,1),(3,0),(6,1),(9,2),(12,1)],1)],
+ ch,en,j['length'],dict(EASY='E',NORMAL='M',HARD='M'),dict(EASY=2.4,NORMAL=1.9,HARD=1.45),.04,{'beats':[S(x) for x in b],'mode':'relay','roll_skin':'meteor','relay':[[w,S(b[Q[i]]-.2),S(b[Q[i+1]]-.2)] for i,w in enumerate(W10)],'sky':S(b[136])},rolls=[(168,16)])

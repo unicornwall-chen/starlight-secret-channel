@@ -1,0 +1,163 @@
+# 第 9 集　濾鏡失靈？！你的聲音好耳熟！
+@id e09
+@name 濾鏡失靈？！你的聲音好耳熟！
+@bgm theme 0.8
+@title 9
+
+# ── 場景一：後台走廊 ──
+@bgm backstage
+@bg backstage_corridor
+@place 後台走廊・感謝祭前一天・下午 4:40
+@char left kanade_d4 bounce
+小奏：今天提早進棚了！先來偷偷練習轉圈——咦？
+@char right lilith_idle
+@prop bunny
+> 走廊的角落，莉莉絲盤腿坐在地板上，緊緊抱著一隻毛茸茸的粉紅皇冠大兔子布偶，正在充電。
+@sfx bump
+@prop
+@char right lilith_d2 jump
+莉莉絲：（滿臉通紅，把布偶藏到背後）星、星野奏？！妳剛才什麼都沒看到，對不對？！
+@char pet spade_blush fly
+黑桃：喵啊啊啊！！女王形象徹底崩壞了啦喵！！
+@char left kanade_e2
+小奏：沒有崩壞啦！我反而覺得莉莉絲前輩好厲害，昨天跳完 99.9%，今天又一個人偷偷練了五十遍轉身！
+@char left kanade_e4
+小奏：原來妳不是討厭我們，是因為妳比誰都更愛這個舞台呀。
+@char right lilith_idle
+莉莉絲：……少自作聰明了。總之兔子布偶的事，給我保密到死！
+@char right lilith_d1 bounce
+莉莉絲：明天感謝祭，一起跳出最棒的舞台吧。
+
+# ── 場景二：總彩排 ──
+@hideall
+@bgm neon 0.9
+@bg stage_studio
+@place 雲端星光攝影棚・主舞台總彩排・下午 5:15
+@char left kanade_d2 bounce
+@char right rion_d2 bounce
+里歐：最後一段副歌，擊掌觸發共鳴。跟上了嗎？
+小奏：沒問題！三、二、一——
+@char left kanade_d3 jump
+@char right rion_d3 jump
+> 兩個人的手掌，在空中碰在一起的瞬間——
+@bgm
+@sfx tv_buzz
+@glitch
+> 滋啦——啪滋！！
+@sfx power_off
+@dim 0.7
+> 星光濾鏡的核心保險絲，跳電了。三秒鐘。
+@dim 0
+@hideall
+@flash long
+@cg cg_e09_reveal
+@sfx freeze
+> 白光掃過。濾鏡消失了，墨鏡也消失了。兩個人保持著擊掌的姿勢，大眼瞪小眼。
+小奏：……白、白鳥班長？！！！！
+璃音：……星、星野奏？！！！！
+@bg stage_studio
+@bgm school 0.9
+@sfx bump
+@shake
+@char left kanade_day_panic jump
+@char right rion_day_scold jump
+> 濾鏡一停，連舞台裝都變回了制服。兩個人同時往後跳了三大步！
+小奏：超酷超帥的電音天才「里歐」，竟然是每天催我交數學作業的白鳥班長？！
+@char right rion_day_blush shiver
+璃音：（抱頭蹲地，滿臉通紅）嗚哇啊啊啊！！不要看我！！
+璃音：我平常在舞台上還一直對妳講那麼多耍帥的台詞……啊啊啊我想挖個地洞鑽進去！！
+? 看著蹲在地上的班長，小奏——
+- sync+3 | 「噗哧」笑出來，伸手擊掌：「原來我的最強搭檔就是班長！難怪我一直覺得你超可靠！」
+  @char left kanade_day jump
+  @sfx clap
+  @char right rion_day_smile
+  璃音：……笨蛋小奏。那以後在學校，還是得幫我保密喔，搭檔。
+- surprise+3 | 雙手插腰裝嚴肅：「好啊白鳥班長！以後妳再罵我忘記交作業，我就在班上模仿里歐耍帥喔！」
+  @char left kanade_day_brave bounce
+  @char right rion_day_scold shiver
+  璃音：喂！！星野奏妳敢！！……算了，遇到妳我真的每次都沒輒。
+  @char right rion_day_smile
+  璃音：不過能跟妳當搭檔，其實還挺開心的。
+?end
+@bgm storybook 0.7
+@char pet pipo_panic fly
+嗶啵：不、不好了！秘密曝光以後，兩張卡片的光芒……正在慢慢變暗！
+@prop star_card
+@sfx freeze
+> 卡片的光，一閃一閃，像快要睡著的星星。
+@prop
+@char left kanade_day_brave bounce
+> 小奏深深吸一口氣，拉起了璃音的手。
+小奏：就算沒有濾鏡、就算知道對方平常會結巴、會碎念，我們依然是全宇宙最合拍的好朋友跟好搭檔啊！
+小奏：璃音，我們用最真實的心情，再唱一遍！
+? 小奏看著璃音的眼睛說——
+- genki+2 | 「明天放學後的星光，我們一起拿第一名吧，璃音！」
+  @char left kanade_day jump
+  @sfx ding
+- sync+2 | 「這次不管我往左跳還是往右跳，妳都會接住我對吧，班長大人！」
+  @char left kanade_day jump
+  @sfx ding
+?end
+@hide pet
+@sfx transform
+@transform left kself_d4
+@transform right rion_self
+> 兩張卡片，同時亮了起來！這一次，是沒有濾鏡、屬於她們自己的舞台裝。
+@char right rself_d4 bounce
+> 璃音摘下墨鏡，收進口袋，露出本季最燦爛的真實笑容。
+璃音：當然！讓這個攝影棚看看，「星野奏」和「白鳥璃音」真正的合奏！
+@sfx count_go
+@live song_09 stage_studio NORMAL
+
+# ── 場景三：全體集結 ──
+@hideall
+@bgm backstage
+@bg stage_studio
+@place 攝影棚大廳・總彩排結束
+@char left kself_d3
+@char right rself_d2
+@char pet pipo_idle fly
+嗶啵：{rating}%！！濾鏡明明還沒修好，收視率卻比平常更高了耶！！
+@danmaku 這才是真正的你們！|聲音好好聽|兩個人好像認識很久了|好想跟她們當朋友|雙星！！|笑得好開心喔
+@char left kself_d4 bounce
+小奏：因為……是真正的友情嘛！嘿嘿！
+@card card_reveal_01 card_lilith_02
+@hideall
+@bgm overture 0.8
+@lineup on
+@sfx applause
+> 紗羅、糖果雙子、阿鈴、悠悠與皇冠薔薇，全都跑上了舞台。十個人，第一次站在一起！
+紗羅：明天晚上六點，「照亮全城的星光感謝祭」，正式開播！
+全員：耶——！！！
+@lineup off
+@check 90 secret after
+
+# ── 隱藏花絮 ──
+@label secret
+@secret 隔天早上的五年二班教室
+@hideall
+@bg classroom
+@bgm school 0.8
+@place 五年二班教室・隔天早上
+@sfx school_bell
+@char right rion_day
+璃音：星野奏，今天的國語習作交了沒？
+@char left kanade_day bounce
+小奏：交了交了！班長……嘿嘿，里歐♪
+@char right rion_day_blush shiver
+@sfx bump
+璃音：（臉紅，輕敲小奏的頭）說好在學校不准叫那個名字的！
+@char right rion_day_smile
+璃音：……今晚見，我的搭檔。
+
+# ── 下集預告 ──
+@label after
+@hideall
+@bgm theme 0.9
+@bg stage_dome
+@place 下集預告
+@char left kself_d1
+@char right rself_d2
+@char pet pipo_idle fly
+嗶啵：下集第一季大結局・第 10 集——《照亮全城的星光感謝祭！》，絕對不能錯過！
+@end

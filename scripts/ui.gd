@@ -80,7 +80,9 @@ static func sans() -> Font:
 	return f
 
 static func serif() -> Font:
-	return load("res://assets/fonts/menu_serif.otf")
+	var f: FontFile = load("res://assets/fonts/menu_serif.otf")
+	if f.fallbacks.is_empty(): f.fallbacks = [body()]
+	return f
 
 ## 標題字：0 是原本的《星光秘密頻道》，1～8 是候選
 static func logo() -> TextureRect:
@@ -88,7 +90,9 @@ static func logo() -> TextureRect:
 
 ## 內文用的粗體（大字用 sans）
 static func body() -> Font:
-	return load("res://assets/fonts/menu_body.otf")
+	var f: FontFile = load("res://assets/fonts/menu_body.otf")
+	if f.fallbacks.is_empty(): f.fallbacks = [load("res://assets/fonts/huninn.ttf")]     # 「凪」只有圓體有
+	return f
 
 ## 粉彩版的深色字，放到深色底上要變亮
 static func ink(c: Color) -> Color:

@@ -43,13 +43,24 @@ func _ready() -> void:
 		var nx: Dictionary = StoryManager.next_ep()
 		d[1].add_child(UI.at(UI.label("第 %d 集　播出成功！" % n, 42, UI.PINK), 30, 36, 660, 60))
 		d[1].add_child(UI.at(UI.label("最高收視率 %d%%" % int(round(c.rating)), 44), 30, 108, 660, 64))
-		d[1].add_child(UI.at(UI.label("隱藏花絮　已解鎖" if c.secret else "收視率達 85% 就能看到隱藏花絮喔", 28, Color("8d7aa8")), 30, 184, 660, 48))
+		d[1].add_child(UI.at(UI.label(_note(args.done, c), 28, Color("8d7aa8")), 30, 184, 660, 48))
 		if nx.is_empty():
 			d[1].add_child(UI.at(UI.button("好耶！", d[0].queue_free), 235, 266, 250, 80))
 		else:
 			d[1].add_child(UI.at(UI.button("好耶！", d[0].queue_free, Color("9a8fd8")), 90, 266, 220, 80))
 			d[1].add_child(UI.at(UI.button("看第 %d 集" % nx.no, func() -> void: main.go("story", {"ep": nx.id, "node": ""})), 350, 266, 280, 80))
 		Au.sfx("get")
+
+func _note(id: String, c: Dictionary) -> String:
+	if id == "e10":
+		var n := str(StoryManager.flags.get("endings", "")).length()
+		return "兩個結局都看到了，你是最棒的觀眾！" if n >= 2 else "看到的結局　1／2　再看一次就會播另一個"
+	if c.secret:
+		return "隱藏花絮　已解鎖"
+	var goal := 85.0
+	for x in StoryManager.json("res://data/episodes/%s.json" % id).nodes.values():
+		if x.get("min_rating", 0.0) > 0.0: goal = x.min_rating
+	return "收視率達 %d%% 就能看到隱藏花絮喔" % int(goal)
 
 ## 節目牆版：整格都是場景圖，字壓在圖上
 func _wall_item(no: int, e: Dictionary) -> Control:

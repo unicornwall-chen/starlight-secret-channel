@@ -194,7 +194,7 @@ func _show(i: int) -> void:
 	if e.kind == "song":
 		for s in StoryManager.json("res://data/songs_db.json").songs:
 			if s.id == e.id:
-				for c in s.cast: who.append(str(c[0]))
+				who = s.get("show", s.cast.map(func(c: Array) -> String: return c[0]))
 	xs = who
 	for j in 3:
 		ks[j].visible = j < who.size()

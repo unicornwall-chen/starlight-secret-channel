@@ -104,8 +104,15 @@ func run() -> void:
 			for i in 5:
 				await w(0.99)
 				await shot("d_%d_%d" % [j, i])
-		for i in 6:
-			await go("free", {"song": "song_0%d" % (i + 1)})
+		for k in ["e08", "e09", "e10"]: StoryManager.cleared[k] = {"rating": 96.0, "secret": true}
+		await go("menu")
+		await shot("s_menu_all")
+		await go("music")
+		main.cur._play_id("song_11")
+		await w(1.5)
+		await shot("s_music11")
+		for i in 11:
+			await go("free", {"song": "song_%02d" % (i + 1)})
 			await w(0.6)
 			await shot("s_free%d" % (i + 1))
 		await go("episodes")
@@ -118,7 +125,7 @@ func run() -> void:
 	await need(not StoryManager.playable("e02"), "還沒看第 1 集就能播第 2 集")
 	for e in eps:
 		if only != "" and e.id != only:
-			StoryManager.clear_episode(e.id, 90.0, true)
+			StoryManager.clear_episode(e.id, 90.0, not OS.get_cmdline_user_args().has("--plain"))
 			continue
 		await go("menu")
 		await shot("s_menu_" + e.id)
@@ -139,6 +146,14 @@ func run() -> void:
 		if e.id == "e05":
 			await need(StoryManager.flags.page == ["deer", "band"][pick], "畫冊選項沒有記住")
 			await need(skill < 1.0 or L.pages == 6, "畫冊沒有全部畫完")
+		if e.id == "e08":
+			await need(skill < 1.0 or L.miracle, "奇蹟沒有覺醒")
+		if e.id == "e09":
+			await need(skill < 1.0 or L.claps == 7, "作業本沒有全部跳過")
+		if e.id == "e10":
+			await need(skill < 1.0 or L.won == 10, "接力沒有全部點亮")
+			await need(StoryManager.flags.endings.length() == 1, "結局沒有記住")
+			print("BOT 看到結局 ", StoryManager.flags.endings, "　花絮 ", StoryManager.secrets(), "　收集 ", StoryManager.count())
 		if e.id == "e06":
 			await need(skill < 1.0 or L.claps == 11, "拍手沒有全部接到")
 		if e.id == "e04":
@@ -215,12 +230,19 @@ func play_live(c: Control) -> void:
 	var fl: float = c.song.flip_at
 	var marks := [2.0, 14.0, 15.0, 19.5, 22.6, fl - 1.2, fl + 0.3, fl + 0.6, fl + 1.4, fl + 2.6, fl + 4.0, fl + 6.0, fl + 14.0]
 	if not c.rolls.is_empty(): marks.append_array([13.0, 15.7, 53.3, 54.2, 75.5]); marks.sort()
+	if c.fin:
+		marks.append_array([8.0, 31.0, 36.0, 41.0, 61.0, 66.0, 70.5, 73.0, 76.5, 79.5, 81.2, 84.0]); marks.sort()
 	if not c.claps.is_empty(): marks.append_array([5.0, 6.2, 18.2, 26.5, 44.0]); marks.sort()
 	while c.state != "end":
 		await get_tree().process_frame
 		for q in c.rolls:
 			if q.st == 0 and c.now >= q.a and c.now >= q.a + q.hit * (q.b - q.a) / (q.n + 1.0) / minf(1.0, skill * 1.3):
 				c.clap()
+		if c.fin and c.fin.st == 1:                     # 奇蹟覺醒：左右快搖
+			c.target = 2.0 if int(c.now * (8.0 if skill >= 1.0 else 3.0)) % 2 else 0.0
+			if marks.size() > 0 and c.now >= marks[0]:
+				await shot("l_%s_%s_%04d" % [c.args.song, c.args.diff, int(marks.pop_front() * 100)])
+			continue
 		for q in c.claps:
 			if q.st == 0 and c.now >= q.t and hash(int(q.t * 1000)) % 100 < skill * 100.0:
 				c.clap()

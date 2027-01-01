@@ -1,0 +1,157 @@
+# 第 8 集　紗羅前輩的閃耀考驗
+@id e08
+@name 紗羅前輩的閃耀考驗
+@bgm theme 0.8
+@title 8
+
+# ── 場景一：中央主舞台 ──
+@bgm crown
+@bg stage_rose
+@place 雲端星光攝影棚・中央主舞台・傍晚 5:20
+@char left mieru_sing
+@char center lilith_d4 bounce
+@char right nagi_d1
+> 皇冠薔薇三人完全體的壓軸彩排，開始了。
+@sfx resonance
+@flash
+> 三重共鳴啟動——測試收視率一路往上衝，直衝 99.9%！
+@char pet spade_smug fly
+黑桃：喵哈哈哈哈！99.9%！你們一百年也追不上喵！
+@hideall
+@char left kanade_e1 shiver
+小奏：好……好厲害……好像連空氣都在聽她們的話一樣……
+@char right rion_idle
+里歐：單靠我們原本的「雙卡共鳴」，最高也只能衝到 95% 左右。
+小奏：那、那剩下的 4.9%……要怎麼辦？
+@sfx harp
+@char center sara_idle
+紗羅：我就猜到，妳們會站在這裡煩惱。
+@prop star_card
+@sfx crystal
+> 紗羅前輩的手上，拿著一張散發七彩微光的透明卡片。
+紗羅：要翻過 99.9% 這道高牆，必須喚醒星光放送卡的最終秘密——「星光翻面・奇蹟覺醒」。
+@prop
+紗羅：今晚六點由我親自擔任考官。如果能讓卡片覺醒，感謝祭主舞台的挑戰權就交給你們。
+@char left kanade_e3 bounce
+小奏：奇蹟覺醒……！我、我要試試看！
+@hide center
+? 距離開播，只剩最後三十分鐘——
+- sync+2 | 「我要跟里歐一起去排練室特訓！把我們的『雙卡共鳴』練到連閉著眼睛都能合拍！」
+  @hideall
+  @bg rehearsal_room
+  @bgm funk 0.8
+  @place 排練室
+  @char left kanade_d2 bounce
+  @char right rion_d2
+  里歐：左、右、轉圈——停！……喝一口吧，妳的腳步快半拍了。
+  @char left kanade_e2
+  > 里歐遞過來一瓶運動飲料。兩個人一遍又一遍地練習，直到卡片微微發熱。
+  小奏：里歐，你看！卡片……變得暖暖的！
+- surprise+2 | 「我想找嗶啵一起研究卡片的秘密！搞清楚卡片為什麼會選中我！」
+  @hideall
+  @bg backstage
+  @bgm storybook 0.8
+  @place 後台休息室
+  @char left kanade_e1
+  @char right pipo_idle fly
+  小奏：嗶啵，那天傍晚……卡片為什麼會飛到我面前呢？
+  嗶啵：卡片只會飛向明明很害羞、心裡卻藏著最想讓人微笑的歌聲的孩子！
+  @char left kanade_e4 bounce
+  小奏：想讓人微笑的……歌聲……
+?end
+
+# ── 場景二：星空交響大廳 ──
+@hideall
+@sfx transport
+@flash
+@bg stage_symphony
+@bgm overture 0.7
+@place 星空交響大廳・傍晚 6:00
+@char center sara_open
+紗羅：小奏、里歐，準備好把你們心裡最真實的光芒，唱給我聽了嗎？
+@hide center
+@char left kanade_e3
+@char right rion_d1
+里歐：隨時可以。
+@prop star_card
+? 小奏把卡片貼在胸口，輕輕許下願望——
+- genki+2 | 「拜託了卡片！我想跟大家一起站上感謝祭的舞台，把元氣傳給全城的小朋友！」
+  @prop
+  @char left kanade_d1 jump
+  @sfx ding
+  里歐：……很像妳會許的願望。那就一起送出去吧。
+- sync+2 | 「我不怕輸，也不怕出糗了！我只想在這裡，跟最好的搭檔痛快唱完這首歌！」
+  @prop
+  @char left kanade_d4 bounce
+  @sfx ding
+  里歐：……最好的搭檔，是嗎。好，我接下了。
+?end
+@char pet pipo_idle fly
+@sfx count
+嗶啵：考驗直播，倒數！五、四、三、二、一！
+@sfx count_go
+@live song_08 stage_symphony NORMAL
+
+# ── 場景三：考驗通過 ──
+@hideall
+@bgm backstage
+@bg stage_symphony
+@place 星空交響大廳・考驗通過
+@char left kanade_e4
+@char right rion_d4
+@char pet pipo_idle fly
+嗶啵：{rating}%！！收視率爆表啦！！奇蹟覺醒成功了！！
+@danmaku 翅膀！！小奏長翅膀了！！|我起雞皮疙瘩了|最漂亮的光！|哭了啦|奇蹟覺醒！！|里歐也好帥！
+@char left kanade_d3 jump
+小奏：剛剛那個光……是我的聲音嗎……？
+@char right rion_d1 bounce
+里歐：是妳的。從頭到尾，都是妳自己的光。
+@card card_crown_01 card_kanade_ssr
+@hide pet
+@char center lilith_idle
+莉莉絲：……好吧，我承認妳有資格在「星光感謝祭」上，當我們皇冠薔薇的正式對手。
+@char center lilith_d2
+莉莉絲：明天就是總彩排，等著瞧吧！
+@hideall
+@bgm
+> 誰也沒有注意到——
+@sfx tv_buzz
+@glitch
+@dim 0.45
+> 攝影棚最上方的「星光濾鏡核心裝置」，因為巨大的能量衝擊，閃了一下紫紅色的警告微光……
+@dim 0
+@check 95 secret after miracle
+
+# ── 隱藏花絮 ──
+@label secret
+@secret 紗羅前輩的神秘簡訊|要奇蹟覺醒，而且收視率 95% 以上才看得到
+@hideall
+@bg backstage_corridor
+@bgm storybook 0.7
+@place 深夜的後台走廊
+@char center sara_idle
+@sfx s2_alert
+@prop invite
+> 紗羅的手機亮了起來。「全國星光選秀大賽」，還有「電視台聯播特輯」……兩封加密的邀請函。
+@char center sara_open
+@prop
+紗羅：等感謝祭結束後，再把這個大驚喜告訴大家吧。
+
+# ── 下集預告 ──
+@label after
+@hideall
+@bgm crown
+@bg stage_studio
+@place 下集預告
+@char center pipo_panic fly
+嗶啵：大事不妙啦！舞台上的「星光濾鏡」突然接觸不良，閃了一下！
+@sfx tv_buzz
+@glitch
+@hide center
+@char left kself_d1 shiver
+@char right rion_self shiver
+小奏：欸？！里歐你的墨鏡消失了……白、白鳥班長？！！
+璃音：星、星野奏？！！
+@char pet pipo_panic fly
+嗶啵：下集第 9 集——《濾鏡失靈？！你的聲音好耳熟！》，第一季最大秘密，全面曝光！
+@end

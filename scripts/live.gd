@@ -3,6 +3,7 @@ extends Control
 
 const UI := preload("res://scripts/ui.gd")
 const Dancer := preload("res://scripts/dancer.gd")
+const Modes := preload("res://scripts/live_modes.gd")
 const FAR := 0.26                  # 遠端縮放
 const FLIP_SEC := 10.0
 const LANE_COL := [Color("ff7fb8"), Color("c79bff"), Color("6cc3ff")]
@@ -11,6 +12,11 @@ const TIPS4 := [["star", "里歐來了！", "共鳴時間會出現兩張卡片\n
 const TIPS5 := [["page_deer", "星空畫冊", "接住掉下來的星星\n畫冊就會一筆一筆畫出來"], ["ico_star", "畫完一頁", "接到越多，線條越完整\n收視率大加分！"], ["page_rabbit", "跳上舞台", "畫好的小動物\n會跳出畫冊跑上舞台！"]]
 const TIPS7 := [["taiko", "太鼓連打", "大太鼓出現時\n快速連點畫面任何地方"], ["ico_star", "點燃煙火", "點滿一圈\n煙火就會衝上天空！"], ["cards/card_lilith_01", "共鳴煙火", "副歌時兩張卡片\n一起滑到中間！"]]
 const TIPS6 := [["clap", "一起拍手", "小手滑到圈圈時\n點一下畫面任何地方"], ["ico_star", "點亮黑夜", "接到越多，電力越滿\n舞台會慢慢亮起來"], ["note_flip", "電力恢復！", "副歌時快速點兩下\n全場大放光明！"]]
+const TIPS8 := [["cards/card_kanade_ssr", "奇蹟覺醒", "樂團安靜下來的時候\n就是喚醒卡片的時刻"], ["ico_note", "左右快搖", "手指左右快速滑動\n把能量集滿！"], ["wing", "星光光翼", "覺醒之後長出光翼\n幫你接住更多星星"]]
+const TIPS9 := [["notebook", "跳過作業本", "作業本衝過來時\n點一下畫面跳過去"], ["ico_star", "邊跑邊接", "從走廊跑到商店街\n再一路衝上舞台！"], ["burst", "雙星擊掌", "副歌時兩張卡片\n一起滑到中間擊掌"]]
+const TIPS10 := [["crown", "光芒對決", "紅色是皇冠、藍色是星光\n接到越多，推得越遠"], ["ico_star", "大絕招", "大星星出現時\n快速連點蓄力！"], ["burst", "雙星共鳴", "兩張卡片一起\n滑到中間！"]]
+const TIPS11 := [["ico_star", "星光接力", "十個人輪流唱\n接住星星，點亮每個人"], ["burst", "全員集合", "一個接一個上台\n最後十人一起跳！"], ["ico_heart", "送出流星", "最後快速點畫面\n把星光送給全城！"]]
+const TIPSET := {"duo_tip": ["新玩法：雙卡共鳴", TIPS4], "book_tip": ["新玩法：星空畫冊", TIPS5], "clap_tip": ["新玩法：停電清唱", TIPS6], "drum_tip": ["新玩法：太鼓連打", TIPS7], "miracle_tip": ["新玩法：奇蹟覺醒", TIPS8], "run_tip": ["新玩法：放學衝刺", TIPS9], "duel_tip": ["決戰：光芒對決", TIPS10], "relay_tip": ["壓軸：星光接力", TIPS11]}
 const NIGHT := "shader_type canvas_item;
 uniform float dark = 0.0; uniform vec2 res = vec2(1280.0, 720.0);
 uniform vec4 l0; uniform vec4 l1; uniform vec4 l2; uniform vec4 l3;
@@ -60,6 +66,7 @@ var cast: Array = []                # [{n, x}]，和小奏一起跳舞的夥伴
 var info: Dictionary
 var flair := ""                     # 第 2 集選的舞台機關：bubble 泡泡、bounce 彈跳地板
 var bub_t := 0.0
+var fin: Node = null                # 第 8～10 集的專屬玩法（live_modes.gd）
 var mate := 1.0                     # 里歐的卡片位置（雙卡共鳴時才出現）
 var mate_a := 0.0
 var duo: Dictionary = {}            # 現在這一段共鳴
@@ -137,7 +144,14 @@ func _ready() -> void:
 		for g in song.pages:
 			pages.append({"k": g[0], "a": g[1], "b": g[2], "name": K[g[0]].name, "line": K[g[0]].line, "n": notes.filter(func(n: Dictionary) -> bool: return n.t >= g[1] and n.t < g[2]).size(), "hit": 0, "st": 0, "at": 0.0})
 			tex[g[0]] = UI.tex("ui/page_" + g[0])
-	total = notes.size() + claps.size() + pages.size() * 3.0 + rolls.size() * 4.0
+	if song.has("mode"):
+		fin = Modes.new()
+		fin.v = self
+		fin.mode = song.mode
+		add_child(fin)
+		if not claps.is_empty(): tex.clap = UI.tex("ui/clap")
+		fin.setup()
+	total = (fin.points() if fin else 0.0) + notes.size() + claps.size() + pages.size() * 3.0 + rolls.size() * 4.0
 	for h in holds:
 		total += h.ticks.size() * 0.35 + (3.0 if h.duo else 0.0)
 	for n in ["note_star", "note_heart", "ico_star", "ring_pink", "ring_white", "ring_blue", "burst", "ico_heart", "ico_note"]:
@@ -145,8 +159,8 @@ func _ready() -> void:
 	if not rolls.is_empty():
 		tex.taiko = UI.tex("ui/taiko")
 		FW = StoryManager.json("res://data/fireworks.json")
-	if not claps.is_empty(): tex.clap = UI.tex("ui/clap")
-	tex.card = UI.tex("cards/card_kanade_01")
+	if not claps.is_empty() and not tex.has("clap"): tex.clap = UI.tex("ui/clap")
+	tex.card = UI.tex("cards/" + str(info.get("card", "card_kanade_01")))
 	tex.back = UI.tex("cards/back")
 	tex.mate = UI.tex("cards/" + str(info.get("mate", "card_rion_01")))
 	_build()
@@ -158,6 +172,7 @@ func _ready() -> void:
 		_count()
 
 func _tip_key() -> String:
+	if fin: return fin.mode + "_tip"
 	return "drum_tip" if not rolls.is_empty() else "duo_tip" if has_duo else ("book_tip" if not pages.is_empty() else ("clap_tip" if dark else ("drum_tip" if not rolls.is_empty() else "")))
 
 func path_x(p: Array, t: float) -> float:
@@ -169,6 +184,7 @@ func path_x(p: Array, t: float) -> float:
 
 func _build() -> void:
 	add_child(UI.full(UI.pic("bg/" + args.stage, true)))
+	if fin: fin.build_back()
 	beams = UI.full(Control.new())
 	beams.mouse_filter = MOUSE_FILTER_IGNORE
 	var add := CanvasItemMaterial.new()
@@ -176,18 +192,20 @@ func _build() -> void:
 	beams.material = add
 	beams.draw.connect(_draw_beams)
 	add_child(beams)
-	if not pages.is_empty() or not rolls.is_empty():
+	if not pages.is_empty() or not rolls.is_empty() or fin:
 		sky = UI.full(Control.new())
 		sky.mouse_filter = MOUSE_FILTER_IGNORE
 		sky.draw.connect(_draw_fireworks if pages.is_empty() else _draw_sky)
+		if fin: sky.draw.connect(func() -> void: fin.draw_sky(sky))
 		add_child(sky)
 	for c in info.get("cast", [["kanade", 0]]):
 		var k := Dancer.new()
 		k.setup(Dancer.SETS[c[0]])
 		add_child(k)
-		if c.size() > 2: k.modulate.a = 0.0
-		cast.append({"n": k, "x": float(c[1]), "main": c[0] == "kanade", "id": c[0], "in": float(c[2]) if c.size() > 2 else -99.0})
-		if c[0] == "kanade":
+		if c.size() > 2 and c[2] > 0.0: k.modulate.a = 0.0
+		var lead: bool = c[0] in ["kanade", "kself"]
+		cast.append({"n": k, "x": float(c[1]), "main": lead, "id": c[0], "in": float(c[2]) if c.size() > 2 else -99.0, "z": float(c[3]) if c.size() > 3 else 1.0, "dy": float(c[4]) if c.size() > 4 else 0.0})
+		if lead:
 			idol = k
 	move_child(idol, -1)
 	if dark:
@@ -230,6 +248,7 @@ func _build() -> void:
 		combo_l.set_anchors_preset(PRESET_TOP_LEFT)
 		UI.at(combo_l, 20, 360, 250, 52)
 		combo_l.add_theme_font_size_override("font_size", 34)
+	if fin: fin.build_hud()
 	if dark:
 		power_l = UI.label("電力 12%", 32, Color.WHITE, 12, Color("2f62b8"))
 		top.add_child(UI.at(power_l, 104, 152, 230, 48))
@@ -245,7 +264,7 @@ func _build() -> void:
 	bubble.mouse_filter = MOUSE_FILTER_IGNORE
 	bubble.add_theme_stylebox_override("panel", UI.box(Color(0.055, 0.05, 0.16, 0.92), 8, 3, UI.RED, 6) if UI.WALL else UI.box(Color(1, 1, 1, 0.95), 22, 4, UI.PINK, 6))
 	bubble_l = UI.label("", 25)
-	bubble_l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	bubble_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bubble_l.custom_minimum_size = Vector2(250, 0)
 	bubble.add_child(bubble_l)
 	bubble.set_anchors_preset(PRESET_BOTTOM_LEFT)
@@ -306,9 +325,9 @@ func _show_tips() -> void:
 	b.set_anchors_preset(PRESET_CENTER)
 	tips.add_child(b)
 	var key := _tip_key()
-	var T: Array = {"duo_tip": TIPS4, "book_tip": TIPS5, "clap_tip": TIPS6, "drum_tip": TIPS7}.get(key, TIPS)
+	var T: Array = TIPSET[key][1] if key != "" else TIPS
 	if key != "": StoryManager.flags[key] = true
-	b.add_child(UI.at(UI.label({"duo_tip": "新玩法：雙卡共鳴", "book_tip": "新玩法：星空畫冊", "clap_tip": "新玩法：停電清唱", "drum_tip": "新玩法：太鼓連打"}.get(key, "怎麼玩？"), 46, Color.WHITE, 16, Color("7a4bd0")), -300, -300, 600, 70))
+	b.add_child(UI.at(UI.label(TIPSET[key][0] if key != "" else "怎麼玩？", 46, Color.WHITE, 16, Color("7a4bd0")), -300, -300, 600, 70))
 	for i in 3:
 		var p := UI.panel()
 		b.add_child(UI.at(p, -560 + i * 380, -212, 360, 370))
@@ -380,13 +399,14 @@ func _process(d: float) -> void:
 	if not pages.is_empty(): _book(d)
 	if dark: _night(d)
 	if not rolls.is_empty(): _fireworks(d)
+	if fin: fin.step(d)
 	card_v = lerpf(card_v, (card - before) / maxf(d, 0.001), 1.0 - exp(-d * 14.0))
 	sway = lerpf(sway, card - 1.0, 1.0 - exp(-d * 5.0))
 	_idol(d)
 	shown = lerpf(shown, rating(), 1.0 - exp(-d * 5.0))
 	rate.text = "%d%%" % int(round(shown))
 	gfill.size.x = 22.0 + 247.0 * clampf(shown / 100.0, 0.0, 1.0)
-	var full := gauge >= 1.0 and not flipping()
+	var full := gauge >= 1.0 and not flipping() and _roll().is_empty()
 	flip_btn.pivot_offset = flip_btn.size / 2
 	flip_btn.scale = Vector2.ONE * (1.0 + (0.09 * sin(clock * 9.0) if full else 0.0))
 	flip_btn.modulate = Color.WHITE if full else Color(0.86, 0.84, 0.94, 0.6)
@@ -414,7 +434,7 @@ func _process(d: float) -> void:
 
 ## 停電時翻面能量先留著，等副歌電力恢復再用（才不會跟拍手的點擊搞混）
 func _cap() -> float:
-	return 0.97 if dark and now < song.flip_at - 3.0 else 1.0
+	return 0.97 if (not claps.is_empty() and now < song.flip_at - 3.0 or fin and fin.mode == "miracle") else 1.0
 
 func beat() -> float:
 	if not song.has("beats"):
@@ -429,7 +449,7 @@ func beat_time(b: int) -> float:
 	return song.beats[clampi(b, 0, song.beats.size() - 1)]
 
 func flipping() -> bool:
-	return now - flipped < FLIP_SEC and now >= flipped
+	return now >= flipped and (now - flipped < FLIP_SEC or fin != null and fin.awake())
 
 func rating() -> float:
 	return 30.0 + 70.0 * clampf(0.94 * earned / total + (0.06 if flip_used else 0.0), 0.0, 1.0)
@@ -443,7 +463,7 @@ func _judge() -> void:
 		if dt < -0.05:
 			break
 		var off := absf(card - n.l)
-		if off < 0.52:
+		if off < (0.8 if fin and fin.awake() else 0.52):        # 覺醒後的光翼會幫忙接
 			n.st = 1
 			_hit("perfect" if dt < 0.03 and off < 0.4 else ("great" if dt < 0.1 else "good"), n.l)
 		elif dt > 0.17:
@@ -452,7 +472,7 @@ func _judge() -> void:
 	for r in rolls:
 		if r.st == 0 and now > r.b + 0.12:
 			r.st = 2
-			if r.hit > 0:
+			if r.hit > 0 and not fin:
 				_launch("ring", 0.62)
 				say("差一點點！下一發再敲快一點！", 2.4)
 	for c in claps:
@@ -479,7 +499,7 @@ func _judge() -> void:
 					_spark(card, 3)
 				elif now - k.t > 0.14:
 					k.st = 2
-	if now >= song.flip_at - 3.0 and not flip_used:
+	if now >= song.flip_at - 3.0 and not flip_used and not (fin and fin.mode == "miracle"):
 		gauge = 1.0      # 副歌前一定集滿，每個人都能翻面
 
 ## 太鼓連打：大太鼓在場的時候，點哪裡都算敲一下
@@ -496,7 +516,11 @@ func _drum() -> bool:
 	clap_at = clock
 	drum_at = clock
 	drum_n += 1
-	Au.sfx("ka" if drum_n % 3 == 0 else "don", 0.95, 1.0 if drum_n % 3 == 1 else 1.08)
+	if song.has("roll_skin"):
+		Au.sfx("hit%d" % (drum_n % 6), 0.85, 1.0 + 0.02 * (drum_n % 8))
+		if fin.mode == "relay": fin.send()
+	else:
+		Au.sfx("ka" if drum_n % 3 == 0 else "don", 0.95, 1.0 if drum_n % 3 == 1 else 1.08)
 	Input.vibrate_handheld(18)
 	if r.st == 0:
 		r.hit += 1
@@ -509,6 +533,9 @@ func _drum() -> bool:
 			fw_ok += 1
 			gauge = minf(_cap(), gauge + 0.15)
 			hop = 0.0
+			if fin:
+				fin.roll_done()
+				return true
 			var kind: String = StoryManager.flags.get("fw", "star")
 			_launch(kind, 1.0)
 			if r == rolls[-1]:
@@ -575,8 +602,12 @@ func clap() -> bool:
 			clap_ok += 1
 			pre_ok += 1
 			clap_at = clock
-			Au.sfx("clap", 0.9)
-			Au.sfx("claps", 0.35)
+			if fin:                                  # 跳過作業本
+				hop = 0.0
+				Au.sfx("pop", 0.9, 1.15)
+			else:
+				Au.sfx("clap", 0.9)
+				Au.sfx("claps", 0.35)
 			Input.vibrate_handheld(30)
 			_hit("perfect" if dt < 0.13 else "great", 1.0, true)
 			fx.append({"k": "clap", "t": 0.0, "d": 0.55})
@@ -755,7 +786,7 @@ func _resonate(h: Dictionary) -> void:
 	fx.append({"k": "reso", "t": 0.0, "d": 1.5})
 	fx.append({"k": "flash", "t": 0.0, "d": 0.3})
 	_spark(1.0, 40)
-	if not rolls.is_empty():                 # 第 7 集：共鳴會把煙火一起引爆
+	if not rolls.is_empty() and not fin:     # 第 7 集：共鳴會把煙火一起引爆
 		_launch(StoryManager.flags.get("fw", "star"), 1.0)
 		_launch(StoryManager.flags.get("fw", "star"), 1.0, 0.12)
 	var RS: Array = info.get("reso_say", [])
@@ -770,6 +801,7 @@ func _hit(w: String, l: float, silent := false) -> void:
 		pre_ok += 1
 	if page_i >= 0 and pages[page_i].st == 0:
 		pages[page_i].hit += 1
+	if fin and not silent: fin.hit()
 	earned += {"perfect": 1.0, "great": 0.9, "good": 0.75}[w]
 	combo += 1
 	best_combo = maxi(best_combo, combo)
@@ -803,7 +835,7 @@ func _spark(l: float, n: int) -> void:
 		fx.append({"k": "bit", "l": l, "a": randf() * TAU, "v": randf_range(90, 260), "z": randf_range(14, 34), "c": i % 3, "t": 0.0, "d": randf_range(0.4, 0.75)})
 
 func flip() -> void:
-	if state != "play" or gauge < 1.0 or flipping() or now < 3.0:
+	if state != "play" or gauge < 1.0 or flipping() or now < 3.0 or fin and fin.mode == "miracle":
 		return
 	flipped = now
 	flip_used = true
@@ -823,13 +855,17 @@ func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouse and not (fingers.size() >= 2 and not duo.is_empty()):
 		_aim(e.position.x)
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-		if clock - clap_at < 0.1:
+		if clock - clap_at < 0.1 or _tap_soon():   # 手機上「滑鼠」事件比觸控早到，要先看是不是在連打
 			last_tap = -9.0      # 這一下是拍手，不算翻面的連點
 		elif clock - last_tap < 0.34:
 			flip()
 			last_tap = -9.0
 		else:
 			last_tap = clock
+
+## 現在這一下是不是要給連打、拍手用的
+func _tap_soon() -> bool:
+	return not _roll().is_empty() or claps.any(func(c: Dictionary) -> bool: return c.st == 0 and absf(now - c.t) < 0.27)
 
 func _input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch or e is InputEventScreenDrag:
@@ -870,7 +906,8 @@ func _talk() -> void:
 	var L: Array = info.get("talk", [])
 	if L.is_empty():
 		L = [["a", 0.4, "星星掉下來囉！按住小奏的卡片，左右滑到發光的軌道上！", 5.0], ["b", holds[0].p[0][0] - 3.6, "接下來是長長的「舞步長軌」，跟著波浪滑過去！", 4.6], ["c", holds[0].p[-1][0] + 1.4, "小奏：欸？原來跟大家一起打節拍，一點都不會怕耶！", 4.0]]
-	for e in L + [["flip_ask", song.flip_at - 2.2, "最閃亮的副歌來了！快速點兩下，看右上方的提示！", 6.0], ["z", song.end - 1.5, "太棒了！最後擺個帥氣的姿勢！", 3.0]]:
+	var ask: Array = [] if fin and fin.mode == "miracle" else [["flip_ask", song.flip_at - 2.2, "最閃亮的副歌來了！快速點兩下，看右上方的提示！", 6.0]]
+	for e in L + ask + [["z", song.end - 1.5, info.get("end_say", "太棒了！最後擺個帥氣的姿勢！"), 5.0 if info.has("end_say") else 3.0]]:
 		if not said.has(e[0]) and now >= e[1]:
 			said[e[0]] = true
 			if story or e[0] == "flip_ask":
@@ -878,7 +915,7 @@ func _talk() -> void:
 	for i in holds.size():
 		if holds[i].duo and not said.has("d%d" % i) and now >= holds[i].p[0][0] - 2.3:
 			said["d%d" % i] = true
-			say("嗶啵：雙卡共鳴！把兩張卡片一起滑到中間！", 3.4)
+			say("嗶啵：%s！把兩張卡片一起滑到中間！" % info.get("reso", "雙卡共鳴"), 3.4)
 	if story and not said.has("60") and rating() >= 60.0:
 		said["60"] = true
 		if clock > bubble_until - 0.5:
@@ -890,7 +927,7 @@ func _idol(d: float) -> void:
 	var y := 0.0
 	if hop >= 0.0:
 		hop += d
-		y -= sin(clampf(hop / 0.5, 0.0, 1.0) * PI) * 46.0
+		y -= sin(clampf(hop / 0.5, 0.0, 1.0) * PI) * (64.0 if fin and fin.mode == "run" else 46.0)
 		if hop > 0.5: hop = -1.0
 	var sx := 1.0
 	if spin >= 0.0:
@@ -903,13 +940,20 @@ func _idol(d: float) -> void:
 		y -= absf(sin(b * PI)) * 58.0          # 彩虹彈跳地板
 	for c in cast:
 		var k: Node2D = c.n
-		k.tall = 408.0 if c.main else 392.0
-		k.position = Vector2(size.x / 2 + c.x + sway * (70.0 if cast.size() == 1 else 34.0), (432.0 if c.main else 424.0) + (size.y - 720.0) * 0.4 + y)
+		var out := 1.0                        # 光翼張開時，旁邊的人讓開一點
+		if fin: out += 0.42 * fin.wing
+		k.tall = (408.0 if c.main else 392.0) * c.z
+		k.position = Vector2(size.x / 2 + c.x * out + sway * (70.0 if cast.size() == 1 else 34.0), (432.0 if c.main else 424.0) + c.dy + (size.y - 720.0) * 0.4 + y)
 		k.scale = Vector2(sx, 1.0)
 		k.rotation = sway * 0.05
 		k.busy = flipping()
 		k.energy = 0.35 if state in ["tips", "count", "pause"] else (1.35 if flipping() else 1.0)
 		k.tint = Color(1.12, 1.1, 1.06) if flipping() else Color.WHITE
+		if fin and fin.mode == "run" and now < song.flip_at and state == "play": k.energy = 1.5
+		if fin and fin.mode == "relay" and fin.now_i >= 0 and state == "play":   # 輪到誰，誰就最亮
+			var mine: bool = fin.rounds[fin.now_i].who == c.id or now > song.sky - 1.0
+			k.energy = 1.3 if mine else 0.85
+			if not mine and not flipping(): k.tint = Color(0.82, 0.82, 0.95)
 		if c.in > 0.0:                         # 中途才登場的夥伴
 			if state in ["play", "end"] and now >= c.in and not said.has("in" + c.id):
 				said["in" + c.id] = true
@@ -1014,7 +1058,7 @@ func _draw_track() -> void:
 		if r.a > now:
 			var p := pt(1.0, z0)
 			var w := 150.0 * proj(z0).y
-			c.draw_texture_rect(tex.taiko, Rect2(p.x - w, p.y - w * 1.5, w * 2, w * 2), false)
+			c.draw_texture_rect(tex.note_star if fin else tex.taiko, Rect2(p.x - w, p.y - w * 1.5, w * 2, w * 2), false)
 	for q in claps:                    # 拍手：一整排發光的長條＋小手
 		var z: float = (q.t - now) / approach
 		if q.st == 1 or z > 1.0 or z < -0.12:
@@ -1051,6 +1095,7 @@ func _draw_track() -> void:
 	if _roll().is_empty(): _draw_card()
 	_draw_fx()
 	_draw_taiko()
+	if fin: fin.draw_front(track)
 
 func _draw_hold(h: Dictionary, mir := false) -> void:
 	var a: float = maxf(h.p[0][0], now - 0.02)
@@ -1090,13 +1135,14 @@ func _draw_taiko() -> void:
 	var o := pt(1.0, 0.0) + Vector2(0, -78)
 	var w := 148.0 * (1.0 - 0.09 * k) * (1.0 + 0.02 * sin(clock * 14.0))
 	c.draw_circle(o, w * 1.16, Color(0.05, 0.02, 0.15, 0.45))
-	c.draw_texture_rect(tex.taiko, Rect2(o.x - w, o.y - w * 0.94, w * 2, w * 2), false)
+	c.draw_texture_rect(tex.note_star if fin else tex.taiko, Rect2(o.x - w, o.y - w * 0.94, w * 2, w * 2), false)
 	if k > 0.05:
 		c.draw_arc(o, w * (1.05 + 0.5 * (1.0 - k)), 0, TAU, 48, Color(1, 0.95, 0.7, k), 12.0 * k, true)
 	var f: float = clampf(float(r.hit) / r.n, 0.0, 1.0)
 	c.draw_arc(o, w * 1.10, 0, TAU, 60, Color(1, 1, 1, 0.28), 15.0, true)
 	if f > 0.0: c.draw_arc(o, w * 1.10, -PI / 2, -PI / 2 + TAU * f, 60, Color("ffd75e") if r.st == 0 else Color("7ff0c8"), 15.0, true)
-	var t := "點燃了！" if r.st == 1 else "連點！"
+	var t := "連點！" if r.st != 1 else ("點燃了！" if not fin else ("大絕招！" if fin.mode == "duel" else "照亮全城！"))
+	if fin and r.st != 1: t = "連點蓄力！" if fin.mode == "duel" else "點畫面送出流星！"
 	var s := 1.0 + 0.10 * absf(sin(clock * 9.0))
 	c.draw_set_transform(o + Vector2(0, -w * 1.28), 0.0, Vector2(s, s))
 	c.draw_string_outline(font, Vector2(-300, 0), t, HORIZONTAL_ALIGNMENT_CENTER, 600, 58, 20, Color("a5203a"))
@@ -1163,8 +1209,8 @@ func _draw_fx() -> void:
 				var s := 1.0 + 0.6 * exp(-k * 16.0)
 				track.draw_set_transform(Vector2(size.x / 2, size.y * 0.47), -0.05, Vector2(s, s))
 				var a := clampf((1.0 - k) * 4.0, 0.0, 1.0)
-				track.draw_string_outline(font, Vector2(-400, 0), "雙卡共鳴！", HORIZONTAL_ALIGNMENT_CENTER, 800, 92, 30, Color(0.42, 0.2, 0.78, a))
-				track.draw_string(font, Vector2(-400, 0), "雙卡共鳴！", HORIZONTAL_ALIGNMENT_CENTER, 800, 92, Color(1.0, 0.95, 0.7, a))
+				track.draw_string_outline(font, Vector2(-400, 0), str(info.get("reso", "雙卡共鳴")) + "！", HORIZONTAL_ALIGNMENT_CENTER, 800, 92, 30, Color(0.42, 0.2, 0.78, a))
+				track.draw_string(font, Vector2(-400, 0), str(info.get("reso", "雙卡共鳴")) + "！", HORIZONTAL_ALIGNMENT_CENTER, 800, 92, Color(1.0, 0.95, 0.7, a))
 				track.draw_set_transform(Vector2.ZERO)
 			"clap":
 				var p := pt(1.0, 0.0) + Vector2(0, -60)
@@ -1198,6 +1244,21 @@ func _draw_fx() -> void:
 				track.draw_string_outline(font, Vector2(-400, 0), "電力恢復！", HORIZONTAL_ALIGNMENT_CENTER, 800, 92, 30, Color(0.85, 0.4, 0.1, a))
 				track.draw_string(font, Vector2(-400, 0), "電力恢復！", HORIZONTAL_ALIGNMENT_CENTER, 800, 92, Color(1.0, 0.97, 0.75, a))
 				track.draw_set_transform(Vector2.ZERO)
+			"miracle":
+				var a := clampf((1.0 - k) * 3.0, 0.0, 1.0)
+				var s := 1.0 + 0.9 * exp(-k * 18.0)
+				track.draw_set_transform(Vector2(size.x / 2, size.y * 0.66), -0.05, Vector2(s, s))
+				track.draw_string_outline(font, Vector2(-500, 0), "奇蹟覺醒！", HORIZONTAL_ALIGNMENT_CENTER, 1000, 120, 38, Color(0.82, 0.42, 0.08, a))
+				track.draw_string_outline(font, Vector2(-500, 0), "奇蹟覺醒！", HORIZONTAL_ALIGNMENT_CENTER, 1000, 120, 14, Color(1, 1, 1, a))
+				track.draw_string(font, Vector2(-500, 0), "奇蹟覺醒！", HORIZONTAL_ALIGNMENT_CENTER, 1000, 120, Color(Color.from_hsv(0.12 + 0.03 * sin(clock * 9.0), 0.6, 1.0), a))
+				track.draw_set_transform(Vector2.ZERO)
+			"round":
+				var a := clampf((1.0 - k) * 4.0, 0.0, 1.0)
+				var s := 1.0 + 0.5 * exp(-k * 16.0)
+				track.draw_set_transform(Vector2(size.x / 2, size.y * 0.5), -0.04, Vector2(s, s))
+				track.draw_string_outline(font, Vector2(-400, 0), e.s, HORIZONTAL_ALIGNMENT_CENTER, 800, 78, 28, Color(e.c, a))
+				track.draw_string(font, Vector2(-400, 0), e.s, HORIZONTAL_ALIGNMENT_CENTER, 800, 78, Color(1.0, 0.97, 0.8, a))
+				track.draw_set_transform(Vector2.ZERO)
 			"flash":
 				track.draw_rect(Rect2(Vector2.ZERO, size), Color(1, 0.95, 1, minf(e.get("a", 0.7), 0.25 if StoryManager.soft_flash else 0.7) * (1.0 - k)))
 
@@ -1225,7 +1286,7 @@ func _finish() -> void:
 	state = "end"
 	StoryManager.tutorial_done = true
 	var r := rating()
-	var res := {"rating": r, "resonance": reso > 0, "flip": flip_used, "pages": page_ok, "claps": clap_ok, "fireworks": fw_ok}
+	var res := {"rating": r, "resonance": reso > 0, "flip": flip_used, "pages": page_ok, "claps": clap_ok, "fireworks": fw_ok, "miracle": fin != null and fin.ok, "won": fin.won if fin else 0}
 	StoryManager.last_live = res
 	var key: String = "%s_%s" % [args.song, args.diff]
 	var b: Dictionary = StoryManager.best.get(key, {"rating": 0.0, "combo": 0})
@@ -1261,15 +1322,17 @@ func _finish() -> void:
 	p.add_child(UI.at(UI.label("最高連擊", 28), 470, y + 4, 200, 44))
 	p.add_child(UI.at(UI.label(str(best_combo), 32), 680, y + 4, 120, 44))
 	p.add_child(UI.at(UI.label(("獲得星光 ＋%d（首次）" if first else "獲得星光 ＋%d") % gain, 28, Color("d07a10")), 470, y + 44, 330, 40))
-	if has_duo and rolls.is_empty():
+	if fin:
+		p.add_child(UI.at(UI.label(fin.result(), 28, Color("d07a10")), 50, 336, 410, 44))
+	elif has_duo and rolls.is_empty():
 		p.add_child(UI.at(UI.label("雙卡共鳴　%d 次" % reso, 30, Color("5b6ee0")), 60, 336, 380, 44))
 	if not pages.is_empty():
 		p.add_child(UI.at(UI.label("完成畫冊　%d／%d 頁" % [page_ok, pages.size()], 30, Color("5b6ee0")), 60, 336, 380, 44))
-	if not rolls.is_empty():
+	if not rolls.is_empty() and not fin:
 		p.add_child(UI.at(UI.label("點燃煙火　%d／%d 發　共鳴 %d 次" % [fw_ok, rolls.size(), reso], 30, Color("d07a10")), 60, 336, 380, 44))
 	if dark:
 		p.add_child(UI.at(UI.label("一起拍手　%d／%d 下" % [clap_ok, claps.size()], 30, Color("d07a10")), 60, 336, 380, 44))
-	if args.mode == "story":
+	if args.mode == "story" and args.get("goal", 85.0) > 0.0:
 		p.add_child(UI.at(UI.label(("達到 %d%%，隱藏花絮解鎖！" if r >= args.get("goal", 85.0) else "%d%% 可以解鎖隱藏花絮，要再挑戰嗎？") % int(args.get("goal", 85.0)), 26, Color("8d7aa8")), 40, 382, 780, 40))
 	p.add_child(UI.at(UI.button("再玩一次", func() -> void: main.go("live", args), Color("5b8def"), 32), 90, 424, 310, 92))
 	p.add_child(UI.at(UI.button("繼續" if args.mode == "story" else "回自由舞台", go_on, UI.PINK, 34), 450, 424, 320, 92))

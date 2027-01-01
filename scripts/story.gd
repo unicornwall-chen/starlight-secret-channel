@@ -2,11 +2,13 @@ extends Control
 ## 劇情播放器：讀 data/episodes/*.json（由 story/*.txt 轉出）
 
 const UI := preload("res://scripts/ui.gd")
+const Dancer := preload("res://scripts/dancer.gd")
 const Summon := preload("res://scripts/summon.gd")
 const CPS := 30.0
 # 說話的人對應的立繪開頭，用來讓說話的人變亮
 const WHO := {"小奏": "kanade", "璃音": "rion", "里歐": "rion", "嗶啵": "pipo", "莉莉絲": "lilith", "？？？": "lilith", "蜜兒": "mieru", "小凪": "nagi", "黑桃": "spade", "小萌": "moe", "小芽": "mei", "阿鈴": "suzu", "神樂鈴": "suzu", "悠悠": "yu", "紗羅": "sara", "大姊姊": "sara"}
-const NAME_COL := {"小奏": Color("d64f9b"), "璃音": Color("3f74c9"), "嗶啵": Color("e0679a"), "莉莉絲": Color("b0263d"), "蜜兒": Color("d97a14"), "小凪": Color("3c93bd"), "黑桃": Color("4a4258"), "里歐": Color("2456b8"), "小萌": Color("ee5f93"), "小芽": Color("2fa98a"), "小萌＆小芽": Color("c56bc0"), "悠悠": Color("5c8a4a"), "紗羅": Color("7a5bc0"), "阿鈴": Color("cc4a2e"), "神樂鈴": Color("cc4a2e"), "大姊姊": Color("7a5bc0"), "新聞主播": Color("5a6b8c")}
+const NAME_COL := {"小奏": Color("d64f9b"), "璃音": Color("3f74c9"), "嗶啵": Color("e0679a"), "莉莉絲": Color("b0263d"), "蜜兒": Color("d97a14"), "小凪": Color("3c93bd"), "黑桃": Color("4a4258"), "里歐": Color("2456b8"), "小萌": Color("ee5f93"), "小芽": Color("2fa98a"), "小萌＆小芽": Color("c56bc0"), "悠悠": Color("5c8a4a"), "紗羅": Color("7a5bc0"), "阿鈴": Color("cc4a2e"), "神樂鈴": Color("cc4a2e"), "大姊姊": Color("7a5bc0"), "新聞主播": Color("5a6b8c"), "全員": Color("e0679a"), "神秘總製作人": Color("3a3f6e")}
+const REAL := {"小奏": "kself", "璃音": "rself"}      # 沒有濾鏡的樣子
 
 var main: Control
 var args: Dictionary
@@ -44,6 +46,8 @@ var auto_btn: Button
 var flash: ColorRect
 var dim: ColorRect                # 停電時整個場景變暗
 var rain: Control
+var lineup: Control              # 十個人一起站在台上
+var crew: Array = []
 var tw: Tween
 var clock := 0.0
 
@@ -198,6 +202,9 @@ func run(id: String) -> void:
 			"dim": create_tween().tween_property(dim, "modulate:a", float(n.a), 0.12 if float(n.a) > dim.modulate.a else 0.8)
 			"rain": rain.visible = n.on
 			"danmaku": _danmaku(n.messages)
+			"glitch": await _glitch()
+			"lineup": _lineup(n.on)
+			"fin": await _fin(n)
 			"title": await _title(n)
 			"secret": await _secret(n)
 			"card": await _cards(n.cards)
@@ -222,14 +229,18 @@ func run(id: String) -> void:
 ## 這集的隱藏花絮要幾 % 才看得到
 func _goal(id: String) -> float:
 	while nodes.has(id):
-		if nodes[id].type == "branch":
+		if nodes[id].type == "branch" and nodes[id].has("min_rating"):
 			return float(nodes[id].min_rating)
+		if nodes[id].type in ["branch", "live"]:
+			return 0.0                 # 這首歌沒有花絮門檻
 		id = str(nodes[id].get("next", ""))
 	return 85.0
 
 func _branch(n: Dictionary) -> String:
 	if n.rule == "s1_ending":
-		return n.route_a_next if StoryManager.evaluate_season1_ending() == "A" else n.route_b_next
+		var e := StoryManager.evaluate_season1_ending()
+		StoryManager.saw_ending(e)
+		return n.route_a_next if e == "A" else n.route_b_next
 	var L := StoryManager.last_live
 	var ok: bool = float(L.get("rating", 0)) >= float(n.min_rating) and (n.need == "" or bool(L.get(n.need, false)))
 	return n.true_next if ok else n.false_next
@@ -263,7 +274,7 @@ func _skip() -> void:
 	var id: String = nodes[cur].get("next", "")
 	while nodes.has(id):
 		var n: Dictionary = nodes[id]
-		if n.type in ["choice", "live", "card", "secret", "end", "title"]:
+		if n.type in ["choice", "live", "card", "secret", "end", "title", "fin"]:
 			break
 		match str(n.type):
 			"bg": _bg("bg/" + n.bg_id)
@@ -271,6 +282,7 @@ func _skip() -> void:
 			"char": _char(n, true)
 			"transform": _set_art(slots[n.slot], n.slot, n.art, true)
 			"place": place_label.text = n.text
+			"lineup": _lineup(n.on)
 			"flag": StoryManager.flags[n.key] = n.value
 			"dim": dim.modulate.a = float(n.a)
 			"rain": rain.visible = n.on
@@ -335,6 +347,8 @@ func _process(d: float) -> void:
 	for s in slots:
 		_pose(s, slots[s], d)
 	if rain.visible: rain.queue_redraw()
+	for i in crew.size():
+		crew[i].dance(Au.beat() + (i * 3) % 4, d)
 
 # ---------- 對話 ----------
 func _fill(t: String) -> String:
@@ -354,6 +368,8 @@ func _say(n: Dictionary) -> void:
 	text.text = _fill(n.text)
 	text.add_theme_color_override("default_color", UI.ink(UI.INK) if who != "" else (Color("c3c9f2") if UI.WALL else Color("6c5a8c")))
 	var keys: Array = Array(who.split("＆")).map(func(x: String) -> String: return WHO.get(x, "-"))
+	for x in who.split("＆"):
+		if REAL.has(x): keys.append(REAL[x])
 	var mine := func(a: String) -> bool: return keys.any(func(x: String) -> bool: return a.begins_with(x))
 	var found := false
 	for s in slots.values():
@@ -394,7 +410,7 @@ func _choice(n: Dictionary) -> void:
 		var o: Dictionary = n.options[i]
 		var b := UI.button(o.label, func() -> void: _pick(o), [Color("ff6fae"), Color("5b8def"), Color("35b59b")][i], 32)
 		b.custom_minimum_size = Vector2(940, 96)
-		b.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY   # 長選項自動換成兩行
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # 長選項自動換成兩行
 		choices.add_child(b)
 		b.modulate.a = 0.0
 		create_tween().tween_property(b, "modulate:a", 1.0, 0.25).set_delay(0.12 * i + 0.1)
@@ -592,6 +608,101 @@ func _danmaku(m: Array) -> void:
 		t.tween_callback(l.queue_free)
 	Au.sfx("pop")
 
+## 濾鏡跳電：畫面像壞掉的電視一樣閃幾下
+func _glitch() -> void:
+	hold = true
+	var c := UI.full(Control.new())
+	c.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(c)
+	var soft: float = 0.45 if StoryManager.soft_flash else 1.0
+	c.draw.connect(func() -> void:
+		for i in 26:
+			var y := randf() * c.size.y
+			var h := randf_range(3, 46)
+			c.draw_rect(Rect2(randf_range(-60, 60), y, c.size.x, h), Color([Color("ff3fa0"), Color("3fe0ff"), Color.WHITE, Color("1a0a30")][i % 4], randf_range(0.10, 0.5) * soft))
+		for i in 260:
+			c.draw_rect(Rect2(randf() * c.size.x, randf() * c.size.y, randf_range(4, 26), 3), Color(1, 1, 1, randf() * 0.7 * soft)))
+	for i in 9:
+		c.queue_redraw()
+		c.visible = i % 4 != 3
+		world.position = Vector2(randf_range(-16, 16), 0)
+		await get_tree().create_timer(0.08).timeout
+	world.position = Vector2.ZERO
+	c.queue_free()
+	hold = false
+
+## 十位偶像一起站在台上
+func _lineup(on: bool) -> void:
+	if not on:
+		if lineup:
+			var l := lineup
+			lineup = null
+			crew = []
+			var t := create_tween()
+			t.tween_property(l, "modulate:a", 0.0, 0.3)
+			t.tween_callback(l.queue_free)
+		return
+	if lineup:
+		return
+	for c in danmaku.get_children():
+		c.queue_free()
+	lineup = UI.full(Control.new())
+	lineup.mouse_filter = MOUSE_FILTER_IGNORE
+	world.add_child(lineup)
+	var W := minf(size.x, 1500.0)
+	for e in [["moe", -0.415, 0], ["mei", 0.415, 0], ["yu", -0.27, 0], ["suzu", 0.27, 0], ["mieru", -0.09, 0], ["nagi", 0.09, 0], ["lilith", -0.345, 1], ["sara", 0.345, 1], ["rself", 0.115, 1], ["kself", -0.115, 1]]:
+		var k := Dancer.new()
+		k.setup(Dancer.SETS[e[0]])
+		k.tall = 430.0 if e[2] else 372.0
+		k.energy = 0.9
+		k.position = Vector2(size.x / 2 + W * e[1], size.y - (196.0 if e[2] else 262.0))
+		if not e[2]: k.tint = Color(0.9, 0.9, 1.0)
+		lineup.add_child(k)
+		crew.append(k)
+	create_tween().tween_property(lineup, "modulate:a", 1.0, 0.4).from(0.0)
+	_burst(Vector2(size.x / 2, 300), 30)
+
+## 結局與「第一季 完」的大字
+func _fin(n: Dictionary) -> void:
+	hold = true
+	if tw: tw.kill()
+	create_tween().tween_property(dbox, "modulate:a", 0.0, 0.3)
+	place.modulate.a = 0.0
+	var c := UI.full(Control.new())
+	add_child(c)
+	var sh := ColorRect.new()
+	sh.color = Color(0.03, 0.02, 0.12, 0.34)
+	sh.mouse_filter = MOUSE_FILTER_IGNORE
+	c.add_child(UI.full(sh))
+	var band := Panel.new()
+	band.mouse_filter = MOUSE_FILTER_IGNORE
+	band.add_theme_stylebox_override("panel", UI.box(Color(0.05, 0.04, 0.17, 0.80), 0, 0))
+	band.set_anchors_and_offsets_preset(PRESET_HCENTER_WIDE)
+	band.offset_top = 10; band.offset_bottom = 232
+	c.add_child(band)
+	var a := UI.label(n.text, 78, Color("fff0b8"), 20, Color("7a3fc0"))
+	a.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
+	a.offset_top = 24; a.offset_bottom = 134
+	band.add_child(a)
+	var b := UI.label(n.sub, 36, Color.WHITE)
+	b.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
+	b.offset_top = 140; b.offset_bottom = 200
+	band.add_child(b)
+	if n.text.begins_with("第一季") and str(StoryManager.flags.get("endings", "")).length() == 1:
+		var h := UI.label("再看一次第 10 集，就能看到另一個結局喔！", 27, Color("ffe066"), 9, Color("3a2a70"))
+		h.set_anchors_and_offsets_preset(PRESET_HCENTER_WIDE)
+		h.offset_top = 240; h.offset_bottom = 288
+		c.add_child(h)
+	band.modulate.a = 0.0
+	create_tween().tween_property(band, "modulate:a", 1.0, 0.8)
+	Au.sfx("harp", 0.8)
+	_burst(Vector2(size.x / 2, 260), 40)
+	await _tap_wait(c, 2.2)
+	create_tween().tween_property(c, "modulate:a", 0.0, 0.5)
+	await get_tree().create_timer(0.5).timeout
+	c.queue_free()
+	hold = false
+
 # ---------- 大畫面演出 ----------
 func _tap_wait(c: Control, least := 0.8) -> void:
 	await get_tree().create_timer(least).timeout
@@ -658,9 +769,9 @@ func _secret(n: Dictionary) -> void:
 	hold = true
 	secret_seen = true
 	var d := UI.dialog(self, 760, 300)
-	d[1].add_child(UI.at(UI.label("隱藏花絮解鎖！", 38, UI.PINK), 30, 40, 700, 60))
+	d[1].add_child(UI.at(UI.label("隱藏花絮解鎖！" if args.ep != "e10" else "還沒結束喔！", 38, UI.PINK), 30, 40, 700, 60))
 	d[1].add_child(UI.at(UI.label(n.text, 46), 30, 112, 700, 70))
-	d[1].add_child(UI.at(UI.label("收視率達到目標才看得到喔", 25, Color("8d7aa8")), 30, 196, 700, 50))
+	d[1].add_child(UI.at(UI.label(n.get("sub", "") if n.get("sub", "") != "" else "收視率達到目標才看得到喔", 25, Color("8d7aa8")), 30, 196, 700, 50))
 	Au.sfx("get")
 	_burst(size / 2, 20)
 	await _tap_wait(d[0], 0.8)

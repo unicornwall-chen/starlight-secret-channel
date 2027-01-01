@@ -1,0 +1,229 @@
+# 第 10 集（最終話）　照亮全城的星光感謝祭！
+@id e10
+@name 照亮全城的星光感謝祭！
+@bgm theme 0.9
+@title 10
+
+# ── 場景一：水晶巨蛋後台 ──
+@bgm overture 0.8
+@bg stage_dome
+@place 漂浮在銀河中央的水晶巨蛋・傍晚 5:45
+> 今天的攝影棚，升格成了漂浮在銀河中央的透明水晶巨蛋！
+@bg backstage
+@bgm backstage 0.9
+@place 水晶巨蛋・後台
+@char left pipo_daifuku
+@char right spade_idle
+@prop daifuku
+嗶啵：嗯……這顆草莓大福，一半給你。
+黑桃：……喵。今天就先休戰喵。好吃喵。
+@prop
+> 嗶啵和黑桃，破天荒地坐在一起吃點心。
+@hideall
+@char left kself_d4 shiver
+小奏：怎、怎麼辦，我的手一直抖……璃音，我的蝴蝶結有沒有歪掉？
+@char right rself_d4 bounce
+璃音：沒有歪。歪掉的是妳的鞋子——妳左右腳穿反了啦，搭檔。
+@char left kself_d2 jump
+小奏：欸欸欸？！……啊，真的！噗、哈哈哈哈！
+@hideall
+@char left moe_wave bounce
+@char right mei_idea bounce
+小萌＆小芽：小奏——！等一下要一起把泡泡噴到天花板上喔！
+@hideall
+@char left yu_idle
+@char right suzu_jump jump
+悠悠：緊張的時候，就想像台下坐著一群小鹿……
+阿鈴：然後用力——嘿咻！就不緊張啦！
+@hideall
+@char left mieru_idle
+@char center lilith_idle
+@char right nagi_idle
+莉莉絲：星野奏。今晚，我們會用百分之兩百的力氣打敗妳們。
+@char center lilith_d1
+莉莉絲：所以……別給我手下留情。
+@hideall
+@char left kself_d4 bounce
+小奏：……嗯！一言為定！
+@hideall
+@sfx harp
+@bg stage_dome
+@char center sara_open
+紗羅：「星光秘密頻道・第一季星光感謝祭」，正式開幕！
+@sfx applause
+@flash
+
+# ── 場景二：夢幻開場接力 ──
+@hideall
+@bgm candy
+@bg stage_candy
+@place 第一棒・泡泡遊樂園
+@char left moe_jump jump
+@char right mei_jump jump
+小萌＆小芽：第一棒！泡泡遊樂園，開門囉——！
+@hideall
+@bgm storybook
+@bg stage_forest
+@place 第二棒・星光小鹿繪本圓舞曲
+@char center yu_step bounce
+悠悠：第二棒……翻開這一頁，小鹿們就會跳到你家的窗前。
+@hideall
+@bgm overture
+@bg stage_shrine
+@place 第三棒・浮空大太鼓
+@sfx don
+@char center suzu_beat bounce
+@shake
+阿鈴：第三棒！咚！咚！咚咚咚——紅金煙火，升空！！
+@sfx fw_boom
+@flash
+@hideall
+@char center pipo_idle fly
+嗶啵：暖場結束！收視率……直衝 96%！！
+
+# ── 場景三：巔峰對決 ──
+@hideall
+@bgm crown
+@bg stage_dome
+@place 中央舞台・皇冠高台 對 星光高台
+@char left mieru_sing
+@char center lilith_d4 bounce
+@char right nagi_d1
+> 左邊，是黑金緋紅的「皇冠高台」。莉莉絲、蜜兒、小凪，三人完全體降臨！
+@hideall
+@char left kself_d1 bounce
+@char right rself_d2 bounce
+> 右邊，是藍粉交織的「星光高台」。小奏和璃音，肩並著肩。
+@hide right
+? 輪到小奏說話了。她握緊麥克風——
+- genki+3 | 「謝謝大家一直陪著愛結巴的我！今晚，我要把最棒的元氣傳到全城每個角落！」
+  @flag final genki
+  @char left kself_d3 jump
+- sync+3 | 「不管對手有多強，只要跟最棒的搭檔在一起，就能唱出超越想像的奇蹟！」
+  @flag final sync
+  @char left kself_d4 bounce
+- surprise+3 | 「莉莉絲前輩，我們可是準備了連妳都會嚇一跳的超級大絕招喔！接招吧！」
+  @flag final surprise
+  @char left kself_d1 jump
+?end
+@sfx applause
+@char right lilith_d3 bounce
+莉莉絲：……很好。那就讓全城都看看，誰才是今晚最亮的那顆星！
+@sfx count_go
+@live song_10 stage_dome NORMAL
+
+# ── 場景四：十道光芒 ──
+@hideall
+@bgm backstage
+@bg stage_dome
+@place 中央舞台・收視率 ∞ MAX
+@char center pipo_idle fly
+嗶啵：∞ MAX！！兩邊同時爆表！！史上最華麗的平手！！
+@danmaku ∞ MAX！！|彩虹橋太美了|兩隊都是第一名！|我把全家都叫來看了|不要結束啊|星光秘密頻道最棒！
+@hideall
+@char left kself_d2
+@char right lilith_d1
+> 莉莉絲走過彩虹橋，主動伸出了手。
+莉莉絲：我承認了，星野奏。妳們確實是配得上「星光秘密頻道」的頂尖偶像。
+@char left kself_d3 jump
+@sfx clap
+小奏：莉莉絲前輩……！謝謝妳！！
+@hideall
+@lineup on
+@sfx harp
+紗羅：十位偶像，十道光芒，一起唱響我們的壓軸大合唱吧！
+全員：好——！！
+@lineup off
+@sfx count_go
+@live song_11 stage_dome NORMAL
+@hideall
+@bgm
+@bg stage_dome
+@place 水晶巨蛋・星空下
+@lineup on
+> 巨蛋的屋頂完全打開了。十道不同顏色的星光衝上小鎮的夜空，化作全城都看得見的流星雨。
+@sfx applause
+全員：照亮全城的星光，永遠不會落幕——謝謝大家！！
+@lineup off
+@card card_twin_ssr card_all_ssr
+@ending enda endb
+
+# ── 結局 A ──
+@label enda
+@hideall
+@bgm ending_a 0.9
+@bg street_sunset
+@place 隔天傍晚・夕陽商店街
+> 隔天傍晚，兩個人拿著草莓冰淇淋，走在夕陽下的商店街。
+@char left kanade_day bounce
+小奏：璃音璃音！今天早自習唸課文，我——
+@char right rion_day_smile
+璃音：一次都沒有結巴。我有聽到喔，從第一個字到最後一個字。
+@char left kanade_day_brave jump
+小奏：嘿嘿……因為我想像台下都是螢光棒！
+> 走著走著，她們停在一個轉角。那是小奏第一次撿到卡片的地方。
+@prop star_card
+@sfx ding
+> 兩張卡片舉起來，輕輕碰在一起。叮——
+@prop
+小奏：不管以後還會遇到什麼挑戰，我們都要一直當「星光雙星」喔！
+@char right rion_day_blush bounce
+璃音：當然囉，我的大明星。明天放學後，舞台上見！
+@hideall
+@cg cg_e10_twin
+@fin 結局Ａ　雙星閃耀|放學後的下一個約定
+@goto egg
+
+# ── 結局 B ──
+@label endb
+@hideall
+@bgm ending_b 0.9
+@bg stage_symphony
+@place 散場後的星空交響大廳
+@char center sara_idle
+紗羅：小奏、璃音。最後，我想告訴妳們一個秘密。
+紗羅：幾年前，有一個不敢開口唱歌的害羞女孩。有一天晚上，她對著電視機許了願望……
+@char pet pipo_idle fly
+紗羅：然後，她得到了第一張星光卡，還有一隻圓滾滾的小搭檔。
+@char left kself_d4
+小奏：那個女孩……就是紗羅前輩？！
+@char right rself_d1
+璃音：所以嗶啵，你從一開始就知道……！
+嗶啵：嘿嘿……因為要保密嘛！
+@prop brooch
+@sfx crystal
+> 紗羅取下胸前的「金色星辰胸針」。胸針化作一道光芒，輕輕印在兩個人的卡片上。
+@prop
+@hideall
+@flash long
+@cg cg_e10_heritage
+紗羅：這座舞台的魔法，已經正式傳承到妳們手上了。
+紗羅：今後，就換妳們去認識更多世界各地熱愛音樂的朋友吧！
+@fin 結局Ｂ　星光傳承|第一代守護者的秘密
+@goto egg
+
+# ── 片尾彩蛋 ──
+@label egg
+@secret 片尾彩蛋|深夜的星野家，電視機又自己亮了……
+@hideall
+@bgm
+@cg cg_e10_invite
+@place 深夜・星野家的客廳
+@sfx tv_buzz
+> 滋啦——！已經關掉的電視機，自己亮了起來！
+@sfx s2_alert
+@prop invite
+> 一封印著「全國電視台聯播網」徽章的立體邀請函，從螢幕裡彈了出來！
+@prop
+@bgm neon 0.9
+> 螢幕裡，戴著水晶耳機的神秘總製作人打了個響指，兩個大企劃浮現在半空中——
+神秘總製作人：《全國星光盃・頂尖偶像選秀大賽》！還有——《黃金檔收視率保衛戰・奇蹟主題大企劃》！
+神秘總製作人：「星光秘密頻道」的各位，妳們……敢來挑戰嗎？
+@hideall
+@bgm theme 0.9
+@bg stage_dome
+@char left kself_d3 jump
+@char right rself_d3 jump
+小奏：好耶！！不管是全國大賽還是超級企劃，我們十個人一定會一起闖過去的！
+@fin 第一季　完|謝謝你，每天放學後都來陪我們
+@end

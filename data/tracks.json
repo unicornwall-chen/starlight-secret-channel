@@ -81,45 +81,45 @@
    "id": "song_08",
    "kind": "song",
    "title": "星辰交響・奇蹟覺醒之夜",
-   "sub": "",
+   "sub": "交響電音 × 奇蹟覺醒",
    "ep": "e08",
-   "art": "card_crown_01",
-   "stage": "stage_dome",
-   "ready": false,
-   "len": 0
+   "art": "card_kanade_ssr",
+   "stage": "stage_symphony",
+   "ready": true,
+   "len": 181.71
   },
   {
    "id": "song_09",
    "kind": "song",
    "title": "奔跑吧！真實的我們",
-   "sub": "",
+   "sub": "青春奔跑搖滾",
    "ep": "e09",
    "art": "card_reveal_01",
-   "stage": "stage_dome",
-   "ready": false,
-   "len": 0
+   "stage": "stage_studio",
+   "ready": true,
+   "len": 179.64
   },
   {
    "id": "song_10",
    "kind": "song",
    "title": "皇冠與星光・全力交鋒！",
-   "sub": "",
+   "sub": "皇冠 × 星光 決戰搖滾",
    "ep": "e10",
    "art": "card_twin_ssr",
    "stage": "stage_dome",
-   "ready": false,
-   "len": 0
+   "ready": true,
+   "len": 181.89
   },
   {
    "id": "song_11",
    "kind": "song",
    "title": "照亮全城的星光！",
-   "sub": "",
+   "sub": "十人大合唱",
    "ep": "e10",
-   "art": "card_twin_ssr",
+   "art": "card_all_ssr",
    "stage": "stage_dome",
-   "ready": false,
-   "len": 0
+   "ready": true,
+   "len": 171.91
   },
   {
    "id": "theme",
@@ -230,6 +230,28 @@
    "stage": "stage_forest",
    "ready": true,
    "len": 64.0
+  },
+  {
+   "id": "ending_a",
+   "kind": "bgm",
+   "title": "放學後的下一個約定",
+   "sub": "結局Ａ",
+   "ep": "e10",
+   "art": "card_twin_ssr",
+   "stage": "street_sunset",
+   "ready": true,
+   "len": 178.0
+  },
+  {
+   "id": "ending_b",
+   "kind": "bgm",
+   "title": "星光傳承",
+   "sub": "結局Ｂ",
+   "ep": "e10",
+   "art": "card_all_ssr",
+   "stage": "stage_symphony",
+   "ready": true,
+   "len": 178.4
   }
  ]
 }

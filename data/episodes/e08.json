@@ -1,0 +1,884 @@
+{
+ "episode_id": "e08",
+ "title": "紗羅前輩的閃耀考驗",
+ "start_node": "n001",
+ "nodes": {
+  "n001": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "theme",
+   "vol": 0.8,
+   "next": "n002"
+  },
+  "n002": {
+   "type": "title",
+   "no": 8,
+   "text": "紗羅前輩的閃耀考驗",
+   "next": "n003"
+  },
+  "n003": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "crown",
+   "vol": 1.0,
+   "next": "n004"
+  },
+  "n004": {
+   "type": "bg",
+   "bg_id": "stage_rose",
+   "next": "n005"
+  },
+  "n005": {
+   "type": "place",
+   "text": "雲端星光攝影棚・中央主舞台・傍晚 5:20",
+   "next": "n006"
+  },
+  "n006": {
+   "type": "char",
+   "slot": "left",
+   "art": "mieru_sing",
+   "anim": "",
+   "next": "n007"
+  },
+  "n007": {
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_d4",
+   "anim": "bounce",
+   "next": "n008"
+  },
+  "n008": {
+   "type": "char",
+   "slot": "right",
+   "art": "nagi_d1",
+   "anim": "",
+   "next": "n009"
+  },
+  "n009": {
+   "type": "say",
+   "speaker": "",
+   "text": "皇冠薔薇三人完全體的壓軸彩排，開始了。",
+   "next": "n010"
+  },
+  "n010": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "resonance",
+   "next": "n011"
+  },
+  "n011": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n012"
+  },
+  "n012": {
+   "type": "say",
+   "speaker": "",
+   "text": "三重共鳴啟動——測試收視率一路往上衝，直衝 99.9%！",
+   "next": "n013"
+  },
+  "n013": {
+   "type": "char",
+   "slot": "pet",
+   "art": "spade_smug",
+   "anim": "fly",
+   "next": "n014"
+  },
+  "n014": {
+   "type": "say",
+   "speaker": "黑桃",
+   "text": "喵哈哈哈哈！99.9%！你們一百年也追不上喵！",
+   "next": "n015"
+  },
+  "n015": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n016"
+  },
+  "n016": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e1",
+   "anim": "shiver",
+   "next": "n017"
+  },
+  "n017": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "好……好厲害……好像連空氣都在聽她們的話一樣……",
+   "next": "n018"
+  },
+  "n018": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_idle",
+   "anim": "",
+   "next": "n019"
+  },
+  "n019": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "單靠我們原本的「雙卡共鳴」，最高也只能衝到 95% 左右。",
+   "next": "n020"
+  },
+  "n020": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "那、那剩下的 4.9%……要怎麼辦？",
+   "next": "n021"
+  },
+  "n021": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "harp",
+   "next": "n022"
+  },
+  "n022": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_idle",
+   "anim": "",
+   "next": "n023"
+  },
+  "n023": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "我就猜到，妳們會站在這裡煩惱。",
+   "next": "n024"
+  },
+  "n024": {
+   "type": "prop",
+   "prop_id": "star_card",
+   "next": "n025"
+  },
+  "n025": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "crystal",
+   "next": "n026"
+  },
+  "n026": {
+   "type": "say",
+   "speaker": "",
+   "text": "紗羅前輩的手上，拿著一張散發七彩微光的透明卡片。",
+   "next": "n027"
+  },
+  "n027": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "要翻過 99.9% 這道高牆，必須喚醒星光放送卡的最終秘密——「星光翻面・奇蹟覺醒」。",
+   "next": "n028"
+  },
+  "n028": {
+   "type": "prop",
+   "hide": true,
+   "next": "n029"
+  },
+  "n029": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "今晚六點由我親自擔任考官。如果能讓卡片覺醒，感謝祭主舞台的挑戰權就交給你們。",
+   "next": "n030"
+  },
+  "n030": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e3",
+   "anim": "bounce",
+   "next": "n031"
+  },
+  "n031": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "奇蹟覺醒……！我、我要試試看！",
+   "next": "n032"
+  },
+  "n032": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n033"
+  },
+  "n033": {
+   "type": "choice",
+   "prompt": "距離開播，只剩最後三十分鐘——",
+   "options": [
+    {
+     "label": "「我要跟里歐一起去排練室特訓！把我們的『雙卡共鳴』練到連閉著眼睛都能合拍！」",
+     "effects": {
+      "sync": 2
+     },
+     "next": "n034"
+    },
+    {
+     "label": "「我想找嗶啵一起研究卡片的秘密！搞清楚卡片為什麼會選中我！」",
+     "effects": {
+      "surprise": 2
+     },
+     "next": "n044"
+    }
+   ]
+  },
+  "n034": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n035"
+  },
+  "n035": {
+   "type": "bg",
+   "bg_id": "rehearsal_room",
+   "next": "n036"
+  },
+  "n036": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "funk",
+   "vol": 0.8,
+   "next": "n037"
+  },
+  "n037": {
+   "type": "place",
+   "text": "排練室",
+   "next": "n038"
+  },
+  "n038": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d2",
+   "anim": "bounce",
+   "next": "n039"
+  },
+  "n039": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d2",
+   "anim": "",
+   "next": "n040"
+  },
+  "n040": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "左、右、轉圈——停！……喝一口吧，妳的腳步快半拍了。",
+   "next": "n041"
+  },
+  "n041": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e2",
+   "anim": "",
+   "next": "n042"
+  },
+  "n042": {
+   "type": "say",
+   "speaker": "",
+   "text": "里歐遞過來一瓶運動飲料。兩個人一遍又一遍地練習，直到卡片微微發熱。",
+   "next": "n043"
+  },
+  "n043": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "里歐，你看！卡片……變得暖暖的！",
+   "next": "n054"
+  },
+  "n044": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n045"
+  },
+  "n045": {
+   "type": "bg",
+   "bg_id": "backstage",
+   "next": "n046"
+  },
+  "n046": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "storybook",
+   "vol": 0.8,
+   "next": "n047"
+  },
+  "n047": {
+   "type": "place",
+   "text": "後台休息室",
+   "next": "n048"
+  },
+  "n048": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e1",
+   "anim": "",
+   "next": "n049"
+  },
+  "n049": {
+   "type": "char",
+   "slot": "right",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n050"
+  },
+  "n050": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "嗶啵，那天傍晚……卡片為什麼會飛到我面前呢？",
+   "next": "n051"
+  },
+  "n051": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "卡片只會飛向明明很害羞、心裡卻藏著最想讓人微笑的歌聲的孩子！",
+   "next": "n052"
+  },
+  "n052": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e4",
+   "anim": "bounce",
+   "next": "n053"
+  },
+  "n053": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "想讓人微笑的……歌聲……",
+   "next": "n054"
+  },
+  "n054": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n055"
+  },
+  "n055": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "transport",
+   "next": "n056"
+  },
+  "n056": {
+   "type": "fx",
+   "fx": "flash",
+   "long": false,
+   "next": "n057"
+  },
+  "n057": {
+   "type": "bg",
+   "bg_id": "stage_symphony",
+   "next": "n058"
+  },
+  "n058": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "overture",
+   "vol": 0.7,
+   "next": "n059"
+  },
+  "n059": {
+   "type": "place",
+   "text": "星空交響大廳・傍晚 6:00",
+   "next": "n060"
+  },
+  "n060": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_open",
+   "anim": "",
+   "next": "n061"
+  },
+  "n061": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "小奏、里歐，準備好把你們心裡最真實的光芒，唱給我聽了嗎？",
+   "next": "n062"
+  },
+  "n062": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n063"
+  },
+  "n063": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e3",
+   "anim": "",
+   "next": "n064"
+  },
+  "n064": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d1",
+   "anim": "",
+   "next": "n065"
+  },
+  "n065": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "隨時可以。",
+   "next": "n066"
+  },
+  "n066": {
+   "type": "prop",
+   "prop_id": "star_card",
+   "next": "n067"
+  },
+  "n067": {
+   "type": "choice",
+   "prompt": "小奏把卡片貼在胸口，輕輕許下願望——",
+   "options": [
+    {
+     "label": "「拜託了卡片！我想跟大家一起站上感謝祭的舞台，把元氣傳給全城的小朋友！」",
+     "effects": {
+      "genki": 2
+     },
+     "next": "n068"
+    },
+    {
+     "label": "「我不怕輸，也不怕出糗了！我只想在這裡，跟最好的搭檔痛快唱完這首歌！」",
+     "effects": {
+      "sync": 2
+     },
+     "next": "n072"
+    }
+   ]
+  },
+  "n068": {
+   "type": "prop",
+   "hide": true,
+   "next": "n069"
+  },
+  "n069": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d1",
+   "anim": "jump",
+   "next": "n070"
+  },
+  "n070": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "ding",
+   "next": "n071"
+  },
+  "n071": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "……很像妳會許的願望。那就一起送出去吧。",
+   "next": "n076"
+  },
+  "n072": {
+   "type": "prop",
+   "hide": true,
+   "next": "n073"
+  },
+  "n073": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d4",
+   "anim": "bounce",
+   "next": "n074"
+  },
+  "n074": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "ding",
+   "next": "n075"
+  },
+  "n075": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "……最好的搭檔，是嗎。好，我接下了。",
+   "next": "n076"
+  },
+  "n076": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n077"
+  },
+  "n077": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count",
+   "next": "n078"
+  },
+  "n078": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "考驗直播，倒數！五、四、三、二、一！",
+   "next": "n079"
+  },
+  "n079": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "count_go",
+   "next": "n080"
+  },
+  "n080": {
+   "type": "live",
+   "song_id": "song_08",
+   "stage_id": "stage_symphony",
+   "difficulty": "NORMAL",
+   "next": "n081"
+  },
+  "n081": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n082"
+  },
+  "n082": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "backstage",
+   "vol": 1.0,
+   "next": "n083"
+  },
+  "n083": {
+   "type": "bg",
+   "bg_id": "stage_symphony",
+   "next": "n084"
+  },
+  "n084": {
+   "type": "place",
+   "text": "星空交響大廳・考驗通過",
+   "next": "n085"
+  },
+  "n085": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_e4",
+   "anim": "",
+   "next": "n086"
+  },
+  "n086": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d4",
+   "anim": "",
+   "next": "n087"
+  },
+  "n087": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_idle",
+   "anim": "fly",
+   "next": "n088"
+  },
+  "n088": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "{rating}%！！收視率爆表啦！！奇蹟覺醒成功了！！",
+   "next": "n089"
+  },
+  "n089": {
+   "type": "danmaku",
+   "messages": [
+    "翅膀！！小奏長翅膀了！！",
+    "我起雞皮疙瘩了",
+    "最漂亮的光！",
+    "哭了啦",
+    "奇蹟覺醒！！",
+    "里歐也好帥！"
+   ],
+   "next": "n090"
+  },
+  "n090": {
+   "type": "char",
+   "slot": "left",
+   "art": "kanade_d3",
+   "anim": "jump",
+   "next": "n091"
+  },
+  "n091": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "剛剛那個光……是我的聲音嗎……？",
+   "next": "n092"
+  },
+  "n092": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_d1",
+   "anim": "bounce",
+   "next": "n093"
+  },
+  "n093": {
+   "type": "say",
+   "speaker": "里歐",
+   "text": "是妳的。從頭到尾，都是妳自己的光。",
+   "next": "n094"
+  },
+  "n094": {
+   "type": "card",
+   "cards": [
+    "card_crown_01",
+    "card_kanade_ssr"
+   ],
+   "next": "n095"
+  },
+  "n095": {
+   "type": "char",
+   "slot": "pet",
+   "hide": true,
+   "next": "n096"
+  },
+  "n096": {
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_idle",
+   "anim": "",
+   "next": "n097"
+  },
+  "n097": {
+   "type": "say",
+   "speaker": "莉莉絲",
+   "text": "……好吧，我承認妳有資格在「星光感謝祭」上，當我們皇冠薔薇的正式對手。",
+   "next": "n098"
+  },
+  "n098": {
+   "type": "char",
+   "slot": "center",
+   "art": "lilith_d2",
+   "anim": "",
+   "next": "n099"
+  },
+  "n099": {
+   "type": "say",
+   "speaker": "莉莉絲",
+   "text": "明天就是總彩排，等著瞧吧！",
+   "next": "n100"
+  },
+  "n100": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n101"
+  },
+  "n101": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "",
+   "vol": 1.0,
+   "next": "n102"
+  },
+  "n102": {
+   "type": "say",
+   "speaker": "",
+   "text": "誰也沒有注意到——",
+   "next": "n103"
+  },
+  "n103": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "tv_buzz",
+   "next": "n104"
+  },
+  "n104": {
+   "type": "glitch",
+   "next": "n105"
+  },
+  "n105": {
+   "type": "dim",
+   "a": 0.45,
+   "next": "n106"
+  },
+  "n106": {
+   "type": "say",
+   "speaker": "",
+   "text": "攝影棚最上方的「星光濾鏡核心裝置」，因為巨大的能量衝擊，閃了一下紫紅色的警告微光……",
+   "next": "n107"
+  },
+  "n107": {
+   "type": "dim",
+   "a": 0.0,
+   "next": "n108"
+  },
+  "n108": {
+   "type": "branch",
+   "rule": "backstage_check",
+   "min_rating": 95.0,
+   "need": "miracle",
+   "true_next": "n109",
+   "false_next": "n122"
+  },
+  "n109": {
+   "type": "label",
+   "name": "secret",
+   "next": "n110"
+  },
+  "n110": {
+   "type": "secret",
+   "text": "紗羅前輩的神秘簡訊",
+   "sub": "要奇蹟覺醒，而且收視率 95% 以上才看得到",
+   "next": "n111"
+  },
+  "n111": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n112"
+  },
+  "n112": {
+   "type": "bg",
+   "bg_id": "backstage_corridor",
+   "next": "n113"
+  },
+  "n113": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "storybook",
+   "vol": 0.7,
+   "next": "n114"
+  },
+  "n114": {
+   "type": "place",
+   "text": "深夜的後台走廊",
+   "next": "n115"
+  },
+  "n115": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_idle",
+   "anim": "",
+   "next": "n116"
+  },
+  "n116": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "s2_alert",
+   "next": "n117"
+  },
+  "n117": {
+   "type": "prop",
+   "prop_id": "invite",
+   "next": "n118"
+  },
+  "n118": {
+   "type": "say",
+   "speaker": "",
+   "text": "紗羅的手機亮了起來。「全國星光選秀大賽」，還有「電視台聯播特輯」……兩封加密的邀請函。",
+   "next": "n119"
+  },
+  "n119": {
+   "type": "char",
+   "slot": "center",
+   "art": "sara_open",
+   "anim": "",
+   "next": "n120"
+  },
+  "n120": {
+   "type": "prop",
+   "hide": true,
+   "next": "n121"
+  },
+  "n121": {
+   "type": "say",
+   "speaker": "紗羅",
+   "text": "等感謝祭結束後，再把這個大驚喜告訴大家吧。",
+   "next": "n122"
+  },
+  "n122": {
+   "type": "label",
+   "name": "after",
+   "next": "n123"
+  },
+  "n123": {
+   "type": "char",
+   "slot": "all",
+   "hide": true,
+   "next": "n124"
+  },
+  "n124": {
+   "type": "audio",
+   "channel": "bgm",
+   "audio_id": "crown",
+   "vol": 1.0,
+   "next": "n125"
+  },
+  "n125": {
+   "type": "bg",
+   "bg_id": "stage_studio",
+   "next": "n126"
+  },
+  "n126": {
+   "type": "place",
+   "text": "下集預告",
+   "next": "n127"
+  },
+  "n127": {
+   "type": "char",
+   "slot": "center",
+   "art": "pipo_panic",
+   "anim": "fly",
+   "next": "n128"
+  },
+  "n128": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "大事不妙啦！舞台上的「星光濾鏡」突然接觸不良，閃了一下！",
+   "next": "n129"
+  },
+  "n129": {
+   "type": "audio",
+   "channel": "sfx",
+   "audio_id": "tv_buzz",
+   "next": "n130"
+  },
+  "n130": {
+   "type": "glitch",
+   "next": "n131"
+  },
+  "n131": {
+   "type": "char",
+   "slot": "center",
+   "hide": true,
+   "next": "n132"
+  },
+  "n132": {
+   "type": "char",
+   "slot": "left",
+   "art": "kself_d1",
+   "anim": "shiver",
+   "next": "n133"
+  },
+  "n133": {
+   "type": "char",
+   "slot": "right",
+   "art": "rion_self",
+   "anim": "shiver",
+   "next": "n134"
+  },
+  "n134": {
+   "type": "say",
+   "speaker": "小奏",
+   "text": "欸？！里歐你的墨鏡消失了……白、白鳥班長？！！",
+   "next": "n135"
+  },
+  "n135": {
+   "type": "say",
+   "speaker": "璃音",
+   "text": "星、星野奏？！！",
+   "next": "n136"
+  },
+  "n136": {
+   "type": "char",
+   "slot": "pet",
+   "art": "pipo_panic",
+   "anim": "fly",
+   "next": "n137"
+  },
+  "n137": {
+   "type": "say",
+   "speaker": "嗶啵",
+   "text": "下集第 9 集——《濾鏡失靈？！你的聲音好耳熟！》，第一季最大秘密，全面曝光！",
+   "next": "n138"
+  },
+  "n138": {
+   "type": "end"
+  }
+ }
+}

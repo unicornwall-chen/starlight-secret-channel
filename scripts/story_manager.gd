@@ -46,10 +46,17 @@ func secrets() -> int:
 		n += 1 if c.get("secret", false) else 0
 	return n
 
-## 結局 B：驚喜度最高，或十集隱藏花絮全部解鎖；其他是結局 A
+## 結局 B：驚喜度最高，或前九集的隱藏花絮全部解鎖；其他是結局 A
+## 已經看過其中一個結局，重看第 10 集就會播另一個
 func evaluate_season1_ending() -> String:
 	var s := stats()
-	return "B" if s.surprise > maxi(s.genki, s.sync) or secrets() >= 10 else "A"
+	var e := "B" if s.surprise > maxi(s.genki, s.sync) or secrets() - (1 if cleared.get("e10", {}).get("secret", false) else 0) >= 9 else "A"
+	var seen: String = flags.get("endings", "")
+	return seen.replace("A", "-").replace("B", "A").replace("-", "B") if seen.length() == 1 and seen == e else e
+
+func saw_ending(e: String) -> void:
+	var seen: String = flags.get("endings", "")
+	if not e in seen: flags["endings"] = seen + e
 
 func add_card(id: String) -> bool:
 	var is_new := not owned.has(id)
