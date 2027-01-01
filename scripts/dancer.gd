@@ -38,9 +38,20 @@ var _mat: ShaderMaterial
 var _step := -1
 var _since := 9.0
 var _last := 0.0
+# 連續動畫（從跳舞影片做的，見 tools/film.py）：照拍子決定播到第幾格
+static var _films: Dictionary = {}
+var film: Dictionary = {}
+var _fs: Sprite2D
+var _ghost: Sprite2D             # 換段時上一格淡出
+var _fi := -1
+var _fk := ""
+var _fade := 9.0
+var _hold := 0.0
+var shift := 0.0                 # 第幾拍是副歌的第一拍，舞步從這裡對齊
 
 ## arts：立繪檔名；依序是 站、唱、跳（只有一張也可以）；8 張以上就當成完整舞步輪流跳
-func setup(arts: Array) -> void:
+func setup(arts: Array, film_id := "") -> void:
+	_film(film_id)
 	if _m == null:
 		_m = MeshInstance2D.new()
 		_mat = ShaderMaterial.new()
@@ -73,6 +84,63 @@ func setup(arts: Array) -> void:
 		_hot = _seq
 	_step = -1
 	_pick(_seq[0])
+
+func _film(id: String) -> void:
+	if _films.is_empty(): _films = StoryManager.json("res://data/films.json")
+	film = _films.get(id, {})
+	if film.is_empty():
+		if _fs:
+			_fs.visible = false
+			_ghost.visible = false
+			_m.visible = true
+		return
+	if not film.has("tex"):
+		film.tex = []
+		for i in film.pages: film.tex.append(load("res://assets/films/%s_%d.webp" % [id, i]))
+	if _fs == null:
+		_ghost = Sprite2D.new()
+		_fs = Sprite2D.new()
+		for q in [_fs, _ghost]:
+			q.centered = false
+			q.region_enabled = true
+			q.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			add_child(q)
+	_fs.visible = true
+
+func _film_dance(b: float, d: float) -> void:
+	var T: Array = film.hot if busy else film.verse
+	var len: float = T[-1][0]
+	var lap := int(floorf(b / len))
+	var p := b - lap * len
+	var i := T.size() - 2
+	while i > 0 and T[i][0] > p: i -= 1
+	var u := clampf((p - T[i][0]) / maxf(0.001, T[i + 1][0] - T[i][0]), 0.0, 1.0)
+	var at: float = lerpf(T[i][1], T[i + 1][1], u)
+	var rate := absf(T[i + 1][1] - T[i][1]) / maxf(0.001, T[i + 1][0] - T[i][0])
+	_hold = move_toward(_hold, 1.0 if i < T.size() - 2 and rate < 26.0 and rate > 0.0 and at > 90.0 and not (at > 113.0 and at < 157.0) else 0.0, d * 5.0)
+	var flip: int = int(T[i][2]) ^ (lap & 1 if busy else 0)      # 副歌每輪左右交換
+	var F: Array = film.frames
+	var n := 0
+	for j in F.size():
+		if absf(F[j][0] - at) <= absf(F[n][0] - at): n = j
+	_fade += d
+	var key := "%s%d%d" % [busy, lap, flip]
+	if _fi >= 0 and key != _fk and not (absf(F[n][0] - 139.0) < 2.0 and absf(F[_fi][0] - 127.0) < 2.0):   # 轉圈中間的翻面不用淡接
+		for k in ["texture", "region_rect", "offset", "scale", "skew"]: _ghost.set(k, _fs.get(k))
+		_fade = 0.0
+	_fk = key
+	_fi = n
+	var f: Array = F[n]
+	var k: float = tall / film.tall
+	_fs.texture = film.tex[f[1]]
+	_fs.region_rect = Rect2(f[2], f[3], f[4], f[5])
+	_fs.offset = Vector2(f[6] - film.foot[0], f[7] - film.foot[1])
+	# 停住的姿勢也跟著拍子律動：膝蓋輕壓、身體左右搖
+	_fs.scale = Vector2(-k if flip else k, k * (1.0 + 0.006 * sin(b * TAU) - 0.022 * _hold * (0.5 + 0.5 * cos(b * TAU))))
+	_fs.skew = 0.045 * _hold * sin(b * PI)
+	_fs.self_modulate = tint
+	_ghost.visible = _fade < 0.09
+	_ghost.self_modulate = Color(tint, 1.0 - _fade / 0.09)
 
 func _pick(q: Array) -> void:
 	var p: Dictionary = _poses[q[0]]
@@ -107,6 +175,10 @@ static func _grid(ratio: float) -> ArrayMesh:
 ## 每一格呼叫：b＝第幾拍（可以是小數）
 func dance(b: float, d: float) -> void:
 	if _m == null:
+		return
+	if not film.is_empty():
+		_m.visible = false
+		_film_dance(b - shift, d)
 		return
 	var every := 1.0 if busy and _poses.size() > 1 else 2.0
 	var i := int(floorf(b / every))

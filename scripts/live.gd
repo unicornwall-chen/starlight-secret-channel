@@ -200,7 +200,8 @@ func _build() -> void:
 		add_child(sky)
 	for c in info.get("cast", [["kanade", 0]]):
 		var k := Dancer.new()
-		k.setup(Dancer.SETS[c[0]])
+		k.setup(Dancer.SETS[c[0]], c[0] if info.get("film", false) else "")
+		k.shift = roundf((song.flip_at - song.get("phase", 0.0)) * song.get("bpm", 120.0) / 60.0)
 		add_child(k)
 		if c.size() > 2 and c[2] > 0.0: k.modulate.a = 0.0
 		var lead: bool = c[0] in ["kanade", "kself"]
