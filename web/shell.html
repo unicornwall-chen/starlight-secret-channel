@@ -55,6 +55,20 @@ if(AC)ctx();
 return{load(n){load(n).catch(()=>{})},ready(n){return bufs.has(n)&&c.state==='running'},play(n,a,b,on,v,from){want={n,a,b,on,v,from};go()},stop(d){want=null;off(Math.max(.02,d))},
 vol(v){if(want)want.v=v;if(now){const g=now.g.gain;g.cancelScheduledValues(c.currentTime);g.setTargetAtTime(v,c.currentTime,.08)}},
 pos(){return now?Math.max(-1,c.currentTime-now.t-(c.outputLatency||0)-(c.baseLatency||0)):-1},get now(){return now&&now.n},get state(){return c.state}}})();
+// 跳舞影片：整首歌一支影片，瀏覽器用硬體解碼，每一格直接貼進遊戲的貼圖；放不出來時遊戲會自動改用圖片版
+window.DANCE=(()=>{let v=null,gl=null,tex=null,W=0,H=0,arm=false,seen=-1,ok=false,bad=0,id='',ur='',fix=0;
+const P=window.WebGL2RenderingContext&&WebGL2RenderingContext.prototype;
+if(P){const o=P.texImage2D;P.texImage2D=function(...a){const r=o.apply(this,a);if(arm&&a[1]===0&&a[3]===W&&a[4]===H){gl=this;tex=this.getParameter(this.TEXTURE_BINDING_2D);arm=false}return r}}
+const close=()=>{if(v){v.pause();v.removeAttribute('src');v.load();v.remove();v=null}if(ur)URL.revokeObjectURL(ur);ur='';id='';tex=null;arm=ok=false;seen=-1;bad=0};
+const play=()=>{if(v.paused)v.play().catch(e=>{if(e.name!=='AbortError'&&++bad>2)console.warn('DANCE',e.name)})};
+return{open(n,ver,w,h){close();if(!P)return;id=n;W=w;H=h;arm=true;const my=document.createElement('video');my.muted=true;my.playsInline=true;my.setAttribute('playsinline','');my.preload='auto';my.disableRemotePlayback=true;
+my.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+fetch('dance/'+n+'.mp4?v='+ver).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>{if(id!==n)return;ur=URL.createObjectURL(b);my.src=ur;document.body.appendChild(my);v=my;my.load();my.play().then(()=>{if(v===my&&seen<0)my.pause()}).catch(()=>{})}).catch(e=>console.warn('DANCE',n,e))},
+tick(t,go){if(!v||!tex||bad>2||v.readyState<2)return false;if(t<0){if(!v.paused)v.pause();if(v.currentTime>.05&&!v.seeking)v.currentTime=0;return false}
+if(t<v.duration-.1){const d=v.currentTime-t;
+if(go){play();if(Math.abs(d)>.3){const n=performance.now();if(!v.seeking&&n-fix>700){fix=n;v.currentTime=t+.05;v.playbackRate=1}}else{const r=d>.05?.94:d<-.05?1.06:Math.abs(d)<.02?1:v.playbackRate;if(r!==v.playbackRate)v.playbackRate=r}}else if(!v.paused)v.pause()}
+if(v.currentTime!==seen&&!v.seeking){seen=v.currentTime;const a=gl.getParameter(gl.ACTIVE_TEXTURE),p=gl.getParameter(gl.TEXTURE_BINDING_2D);gl.bindTexture(gl.TEXTURE_2D,tex);try{gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,v);ok=true}catch(e){bad=9;console.warn('DANCE',e)}gl.bindTexture(gl.TEXTURE_2D,p);gl.activeTexture(a)}
+return ok&&Math.abs(v.currentTime-t)<.6||ok&&t>=v.duration-.1},close,get info(){return v?[v.currentTime.toFixed(2),v.readyState,v.paused,ok,!!tex,bad].join():'none'}}})();
 // 音樂播放器：完整版歌曲用 <audio> 邊下載邊播（不佔記憶體，鎖定畫面也能繼續聽）
 window.JUKE=(()=>{const e=new Audio();e.preload='none';e.playsInline=true;let L=[],i=-1,one=false,mix=false,err=0,ok=false;
 const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';

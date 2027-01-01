@@ -203,6 +203,7 @@ func _build() -> void:
 		k.setup(Dancer.SETS[c[0]], c[0] if info.get("film", false) else "")
 		k.shift = roundf((song.flip_at - song.get("phase", 0.0)) * song.get("bpm", 120.0) / 60.0)
 		add_child(k)
+		k.use_video(str(info.id), c[0])
 		if c.size() > 2 and c[2] > 0.0: k.modulate.a = 0.0
 		var lead: bool = c[0] in ["kanade", "kself"]
 		cast.append({"n": k, "x": float(c[1]), "main": lead, "id": c[0], "in": float(c[2]) if c.size() > 2 else -99.0, "z": float(c[3]) if c.size() > 3 else 1.0, "dy": float(c[4]) if c.size() > 4 else 0.0})
@@ -962,6 +963,7 @@ func _idol(d: float) -> void:
 				fx.append({"k": "join", "x": k.position.x, "y": k.position.y - 210.0, "t": 0.0, "d": 1.1})
 			k.modulate.a = move_toward(k.modulate.a, 1.0 if said.has("in" + c.id) else 0.0, d * 2.5)
 			k.position.y -= (1.0 - k.modulate.a) * 90.0
+		k.song_t = now if state in ["play", "pause", "end"] else -1.0
 		k.dance(b + (0.0 if c.main else 2.0 * signf(c.x)), d)
 	if flair == "bubble" and flipping():
 		bub_t -= d

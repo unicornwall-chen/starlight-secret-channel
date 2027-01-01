@@ -15,7 +15,7 @@ rm -f check.log
 test -f build/web/index.pck
 touch build/web/.nojekyll
 cp web/*.png web/*.jpg web/manifest.json build/web/
-cp -r web/music web/full build/web/
+cp -r web/music web/full web/dance build/web/
 # 手機會快取舊檔：每次發佈換一個新網址
 sed -i "s/\"executable\":\"index\"/\"executable\":\"index\",\"mainPack\":\"index.pck?v=$V\"/; s/?v=\$V/?v=$V/" build/web/index.html
 grep -q "index.pck?v=$V" build/web/index.html

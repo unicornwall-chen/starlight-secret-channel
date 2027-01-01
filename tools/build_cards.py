@@ -1,10 +1,10 @@
-# 全季 80 張卡片：文字與卡面都在這裡。python3 tools/build_cards.py [只重做這些卡片...]
-# 特別卡有專屬插圖時，把直式圖放到 art/special/<卡片代號>.jpg 再執行，就會蓋掉暫代的組合圖
+# 全季 80 張卡片：文字與卡面都在這裡。python3 tools/build_cards.py [只重做這些卡片... 或星數 2 3 4 5]
+# 卡面排版在 build_foil.py；4、5 星的人物去背圖放 art/foil/<卡片代號>.webp
 import sys,os,json,math,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import build_foil
 from PIL import Image,ImageDraw,ImageFilter,ImageChops,ImageEnhance
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');OUT=R+'/assets';W,H=480,640
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');OUT=R+'/assets';W,H,Z=900,1200,900/480
 L=lambda n,crop=.6,dx=0,s=1.0,dy=0,flip=0,rot=0:(n,crop,dx,s,dy,flip,rot)
 # 代號, 集, 來源, 星, 類別, 名稱, 角色, 文字, 背景, 圖層, 其他(tone 色調/fx 光效/dx 大圖位移/new 需要專屬插圖)
 S,G='story','gacha';K2,K3,KS,K4,K5='練習卡','舞台卡','場景卡','特輯卡','奇蹟卡'
@@ -100,19 +100,17 @@ def im(n):
             if os.path.exists(p): A[n]=Image.open(p).convert('RGBA');break
         A[n]=A[n].crop(A[n].getchannel('A').point(lambda v:255 if v>16 else 0).getbbox())
     return A[n]
-def rr(ins,rad):
-    m=Image.new('L',(W*2,H*2));ImageDraw.Draw(m).rounded_rectangle((ins*2,ins*2,(W-ins)*2-1,(H-ins)*2-1),rad*2,fill=255);return m.resize((W,H),Image.LANCZOS)
 def cover(b,dx=0):
     s=max(H/b.height,W/b.width);b=b.resize((math.ceil(b.width*s),math.ceil(b.height*s)),Image.LANCZOS);x=min(max((b.width-W)//2+dx,0),b.width-W);return b.crop((x,0,x+W,H))
 TONE={'night':((.40,.42,.66),(12,12,38)),'blue':((.72,.88,1.08),(0,14,40))}
-def picture(cid,bg,layers,o):
+def picture(cid,bg,layers,o):      # 場景＋人物（2、3 星用），Z＝和原本 480 寬的比例
     sp=f'{R}/art/special/{cid}.jpg'
     if os.path.exists(sp): return cover(Image.open(sp).convert('RGB')).convert('RGBA')
     cg=bg.startswith('cg_');b=Image.open(f'{OUT}/{"cg" if cg else "bg"}/{bg}.webp').convert('RGB')
     if o.get('fit'):   # 橫式大圖要看到左右兩個人：上下補模糊底
-        c=cover(b).filter(ImageFilter.GaussianBlur(14));w=b.resize((W*132//100,int(b.height*W*1.32/b.width)),Image.LANCZOS);w=w.crop(((w.width-W)//2,0,(w.width+W)//2,w.height));m=Image.new('L',w.size,255);d=np.asarray(m).copy();n=40;d[:n]=np.linspace(0,255,n)[:,None];d[-n:]=np.linspace(255,0,n)[:,None];c.paste(w,(0,120),Image.fromarray(d));return c.convert('RGBA')
-    b=cover(b,o.get('dx',0))
-    if not cg:b=b.filter(ImageFilter.GaussianBlur(1.6))
+        c=cover(b).filter(ImageFilter.GaussianBlur(14));w=b.resize((W*132//100,int(b.height*W*1.32/b.width)),Image.LANCZOS);w=w.crop(((w.width-W)//2,0,(w.width+W)//2,w.height));m=Image.new('L',w.size,255);d=np.asarray(m).copy();n=40;d[:n]=np.linspace(0,255,n)[:,None];d[-n:]=np.linspace(255,0,n)[:,None];c.paste(w,(0,int(120*Z)),Image.fromarray(d));return c.convert('RGBA')
+    b=cover(b,int(o.get('dx',0)*Z))
+    if not cg:b=b.filter(ImageFilter.GaussianBlur(1.6*Z))
     if 'tone' in o:
         k,a=TONE[o['tone']];b=Image.fromarray(np.clip(np.asarray(b,float)*np.array(k)+np.array(a),0,255).astype(np.uint8))
     b=b.convert('RGBA')
@@ -124,56 +122,30 @@ def picture(cid,bg,layers,o):
     rg=np.random.default_rng(sum(map(ord,cid)))
     def stars(n,lo,hi,al):
         for _ in range(n):
-            p=im(['ico_star','note_star','note_heart'][rg.integers(3)]);z=int(rg.integers(lo,hi));q=p.resize((z,max(1,int(z*p.height/p.width))),Image.LANCZOS).rotate(int(rg.integers(-30,30)),expand=True,resample=Image.BICUBIC);q.putalpha(q.getchannel('A').point(lambda v:int(v*al)));side=rg.random()<.5
-            x=int(rg.integers(14,110) if side else rg.integers(W-150,W-60));b.alpha_composite(q,(x,int(rg.integers(20,H-190))))
+            p=im(['ico_star','note_star','note_heart'][rg.integers(3)]);z=int(rg.integers(lo,hi)*Z);q=p.resize((z,max(1,int(z*p.height/p.width))),Image.LANCZOS).rotate(int(rg.integers(-30,30)),expand=True,resample=Image.BICUBIC);q.putalpha(q.getchannel('A').point(lambda v:int(v*al)));side=rg.random()<.5
+            x=int(rg.integers(14,int(110*Z)) if side else rg.integers(W-int(150*Z),W-int(60*Z)));b.alpha_composite(q,(x,int(rg.integers(int(90*Z),H-int(220*Z)))))
     if fx:stars(4+fx*3,22,40,.75)
     for n,crop,dx,s,dy,flip,rot in layers:
-        c=im(n);c=c.crop((0,0,c.width,int(c.height*crop)));k=min((H-96)/c.height,W*1.02/c.width)*s;c=c.resize((int(c.width*k),int(c.height*k)),Image.LANCZOS)
+        c=im(n);c=c.crop((0,0,c.width,int(c.height*crop)));k=min((H-110*Z)/c.height,W*1.02/c.width)*s;c=c.resize((int(c.width*k),int(c.height*k)),Image.LANCZOS)
         if flip:c=c.transpose(Image.FLIP_LEFT_RIGHT)
         if rot:c=c.rotate(rot,expand=True,resample=Image.BICUBIC)
         if o.get('tone')=='night' and n not in('star_card','burst'):
             q=np.asarray(c).astype(float);q[...,:3]=q[...,:3]*np.array([.84,.84,1.0]);c=Image.fromarray(q.astype(np.uint8),'RGBA')
-        px=(W-c.width)//2+dx;py=H-24-c.height+dy;sh=Image.new('RGBA',c.size,(60,20,90,255));sh.putalpha(c.getchannel('A').point(lambda v:v*3//5))
+        px=int((W-c.width)//2+dx*Z);py=int(H-44*Z-c.height+dy*Z);sh=Image.new('RGBA',c.size,(60,20,90,255));sh.putalpha(c.getchannel('A').point(lambda v:v*3//5))
         if n!='burst':
-            q=Image.new('RGBA',(W,H));q.paste(sh,(px+6,py+8),sh);b.alpha_composite(q.filter(ImageFilter.GaussianBlur(9)))
+            q=Image.new('RGBA',(W,H));q.paste(sh,(px+int(6*Z),py+int(8*Z)),sh);b.alpha_composite(q.filter(ImageFilter.GaussianBlur(9*Z)))
         q=Image.new('RGBA',(W,H));q.paste(c,(px,py),c);b.alpha_composite(q)
     if fx>1:stars(fx,34,56,.95)
     return b
-def glitter(o,stars,cid):      # 5 星金粉、4 星銀粉：越靠近邊緣越多，臉的位置留乾淨
-    rg=np.random.default_rng(sum(map(ord,cid))+7);gold=stars==5;pal=[(255,214,92),(255,238,170),(255,190,60),(255,250,220)] if gold else [(226,236,250),(255,255,255),(196,214,240),(232,226,250)]
-    K=3;g=Image.new('RGBA',(W*K,H*K),(0,0,0,0));d=ImageDraw.Draw(g);n=0
-    while n<2600:
-        x,y=rg.random(2);q=((x-.5)/.5)**2*1.0+((y-.40)/.60)**2*.9;w=np.clip((q-.42)/.75,0,1)**1.4+.02
-        if rg.random()>w:continue
-        n+=1;z=rg.choice([1.0,1.4,1.9,2.6],p=[.45,.32,.17,.06])*K/2*1.15;c=pal[rg.integers(4)];X,Y=x*W*K,y*H*K;d.ellipse([X-z,Y-z,X+z,Y+z],fill=(*c,int(rg.integers(120,250))))
-    m=0
-    while m<36:
-        x,y=rg.random(2);q=((x-.5)/.5)**2+((y-.40)/.60)**2*.9
-        if q<.75 or rg.random()>.8:continue
-        m+=1;z=rg.uniform(5,15)*K*(1.25 if gold else 1);X,Y=x*W*K,y*H*K;t=z*.13;c=pal[3 if m%2 else 1];d.polygon([(X,Y-z),(X+t,Y-t),(X+z,Y),(X+t,Y+t),(X,Y+z),(X-t,Y+t),(X-z,Y),(X-t,Y-t)],fill=(*c,240))
-    g=g.resize((W,H),Image.LANCZOS);gl=g.filter(ImageFilter.GaussianBlur(3));o.alpha_composite(gl);o.alpha_composite(g)
-def card(cid,stars,o):
-    y=np.linspace(0,1,H)[:,None];al=np.clip((y-.72)/.28,0,1)*205;o.alpha_composite(Image.fromarray(np.dstack([np.full((H,W),70),np.full((H,W),30),np.full((H,W),110),np.repeat(al,W,1)]).astype(np.uint8),'RGBA'))
-    if stars>3:glitter(o,stars,cid)
-    cc=np.array({2:[(214,226,240),(150,170,200)],3:[(255,236,170),(222,160,70)],4:[(236,242,252),(170,186,222),(250,250,255),(214,170,236)],5:[(255,206,84),(255,244,190),(255,176,190),(255,226,130),(186,170,255),(255,240,170)]}[stars],float)
-    t=np.linspace(0,1,W+H);p=(np.sin(t*9)*.5+.5)*(len(cc)-1);i=np.minimum(p.astype(int),len(cc)-2);r=cc[i]*(1-(p-i))[:,None]+cc[i+1]*(p-i)[:,None];gx,gy=np.meshgrid(np.arange(W),np.arange(H))
-    o.alpha_composite(Image.fromarray(np.dstack([r[gx+gy],np.asarray(ImageChops.subtract(rr(0,30),rr(13,20)))]).astype(np.uint8),'RGBA'))
-    for a,bb,c2 in((2,29,(255,255,255,170)),(12,20,(120,70,60,150))):
-        z=ImageChops.subtract(rr(a,bb),rr(a+2,bb-1));q=Image.new('RGBA',(W,H),c2);q.putalpha(z.point(lambda v:v*c2[3]//255));o.alpha_composite(q)
-    st=im('ico_star');st=st.resize((46,int(46*st.height/st.width)),Image.LANCZOS)
-    for i in range(stars): o.alpha_composite(st,(int(W/2-stars*23+i*46),H-76))
-    o.putalpha(ImageChops.multiply(o.getchannel('A'),rr(0,30)));o.save(f'{OUT}/cards/{cid}.webp',quality=86,method=4)
 if __name__=='__main__':
-    only=sys.argv[1:];only=[c[0] for c in D if c[3]==4] if only==['4'] else only;ids=[c[0] for c in D];assert len(ids)==len(set(ids))==80,len(ids)
+    only=sys.argv[1:];only=[c[0] for c in D if str(c[3]) in only] if only and len(only[0])==1 else only;ids=[c[0] for c in D];assert len(ids)==len(set(ids))==80,len(ids)
     for e in range(1,11):
         g=sorted(c[3] for c in D if c[1]==f'e{e:02}' and c[2]==G);assert g==[2,2,2,3,3,4],(e,g)
     for c in D:
         if only and c[0] not in only:continue
-        if c[3]==4:      # 4 星：閃箔卡
-            def big(ins):
-                m=Image.new('L',(1200,1600));ImageDraw.Draw(m).rounded_rectangle((ins*2,ins*2,1199-ins*2,1599-ins*2),(36-ins)*2,fill=255);return m
-            build_foil.build(c[0],ids.index(c[0])+1,c[5],c[6],c[9],im,big)
-        else:card(c[0],c[3],picture(c[0],c[8],c[9],c[10]))
+        def big(ins):
+            m=Image.new('L',(1200,1600));ImageDraw.Draw(m).rounded_rectangle((ins*2,ins*2,1199-ins*2,1599-ins*2),(36-ins)*2,fill=255);return m
+        build_foil.build(c[0],c[3],ids.index(c[0])+1,c[5],c[6],c[9],im,big,picture(c[0],c[8],c[9],c[10]) if c[3]<4 else None)
     with open(R+'/data/cards_db.json','w',encoding='utf-8') as f:
         f.write('{"cards":[\n'+',\n'.join(json.dumps(dict(zip(('id','ep','src','stars','kind','name','who','text'),c)),ensure_ascii=False) for c in D)+'\n]}\n')
     print(len(D),'張；等專屬插圖：',[c[0] for c in D if c[10].get('new') and not os.path.exists(f'{R}/art/special/{c[0]}.jpg')])

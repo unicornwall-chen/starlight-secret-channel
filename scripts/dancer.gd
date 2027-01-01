@@ -49,6 +49,72 @@ var _fade := 9.0
 var _hold := 0.0
 var shift := 0.0                 # 第幾拍是副歌的第一拍，舞步從這裡對齊
 
+# 整首歌的跳舞影片（網頁版，見 tools/dance_video.py 和 web/shell.html 的 DANCE）；還沒下載好或放不出來時用上面的圖片版
+const VIDEO := "shader_type canvas_item;
+uniform vec3 tone = vec3(1.0);
+void fragment() {
+	vec2 u = UV;
+	float a = smoothstep(0.06, 0.94, texture(TEXTURE, u + vec2(0.0, 0.5)).r);
+	COLOR = vec4(texture(TEXTURE, u).rgb * tone, a * COLOR.a);
+}"
+static var _vmeta: Dictionary = {}
+static var _vjs: JavaScriptObject
+static var _vtex: ImageTexture
+static var _vsong := ""
+var song_t := -1.0               # 歌曲播到第幾秒（還沒開始＝-1）
+var _vs: Sprite2D
+var _vt := -2.0
+var _still := 0.0
+var _lead := false               # 同一支影片有好幾個角色時，只由第一個負責更新
+
+## 這首歌有影片、影片裡有這個角色才會用
+func use_video(sid: String, id: String) -> void:
+	if not OS.has_feature("web"): return
+	if _vmeta.is_empty(): _vmeta = StoryManager.json("res://data/dance_video.json")
+	var m: Dictionary = _vmeta.get(sid, {})
+	if m.is_empty() or not id in m.chars: return
+	if _vsong != sid:
+		_vjs = JavaScriptBridge.get_interface("DANCE")
+		if _vjs == null: return
+		_vsong = sid
+		_lead = true
+		_vjs.open(sid, int(m.v), int(m.w), int(m.h))
+		_vtex = ImageTexture.create_from_image(Image.create_empty(int(m.w), int(m.h), false, Image.FORMAT_RGBA8))
+	_vs = Sprite2D.new()
+	_vs.texture = _vtex
+	_vs.centered = false
+	_vs.region_enabled = true
+	_vs.region_rect = Rect2(m.chars.find(id) * m.cell[0], 0, m.cell[0], m.cell[1])
+	_vs.offset = Vector2(-m.cell[0] * 0.5, -m.foot)
+	_vs.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var sh := Shader.new()
+	sh.code = VIDEO                # 要先填好程式再掛到材質上，不然透明度不會生效
+	var mt := ShaderMaterial.new()
+	mt.shader = sh
+	_vs.material = mt
+	_vs.visible = false
+	_vs.set_meta("tall", float(m.tall))
+	add_child(_vs)
+
+static var _vok := false
+func _video(d: float) -> bool:
+	if _lead:
+		_still = 0.0 if absf(song_t - _vt) > 0.0001 else _still + d
+		_vt = song_t
+		_vok = bool(_vjs.tick(song_t, _still < 0.12))
+	_vs.visible = _vok
+	if _vok:
+		_vs.scale = Vector2.ONE * tall / float(_vs.get_meta("tall"))
+		_vs.material.set_shader_parameter("tone", Vector3(tint.r, tint.g, tint.b))
+	return _vok
+
+func _exit_tree() -> void:
+	if _lead and _vjs:
+		_vjs.close()
+		_vsong = ""
+		_vtex = null
+		_vok = false
+
 ## arts：立繪檔名；依序是 站、唱、跳（只有一張也可以）；8 張以上就當成完整舞步輪流跳
 func setup(arts: Array, film_id := "") -> void:
 	_film(film_id)
@@ -176,6 +242,14 @@ static func _grid(ratio: float) -> ArrayMesh:
 func dance(b: float, d: float) -> void:
 	if _m == null:
 		return
+	if _vs and _video(d):
+		_m.visible = false
+		if _fs:
+			_fs.visible = false
+			_ghost.visible = false
+		return
+	if _fs and not film.is_empty(): _fs.visible = true
+	elif film.is_empty(): _m.visible = true
 	if not film.is_empty():
 		_m.visible = false
 		_film_dance(b - shift, d)

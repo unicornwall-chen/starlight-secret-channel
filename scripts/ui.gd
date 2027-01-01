@@ -54,7 +54,7 @@ void fragment() {
 	float band = exp(-b * b * 90.0);
 	COLOR = vec4(t.rgb + hi * s * w * 1.1 + col * band * (0.22 + 0.5 * w), t.a);
 }"
-## 4 星閃箔卡：遮罩紅＝亮片、綠＝燙金（assets/cards/foil，由 tools/build_foil.py 產生）
+## 4、5 星閃箔卡：遮罩紅＝亮片、綠＝燙金（assets/cards/foil，由 tools/build_foil.py 產生）
 const SEQUIN := "shader_type canvas_item;
 uniform sampler2D mask : hint_default_black, filter_linear;
 float h(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
@@ -87,7 +87,7 @@ static func card(id: String) -> TextureRect:
 static func foil(stars: int, id := "") -> ShaderMaterial:
 	if stars < 4:
 		return null
-	if stars == 4 and id != "":
+	if id != "":
 		if not _mats.has(id):
 			var q := ShaderMaterial.new()
 			if not _mats.has("sequin"):
