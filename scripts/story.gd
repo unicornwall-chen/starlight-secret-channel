@@ -351,9 +351,12 @@ func _process(d: float) -> void:
 		crew[i].dance(Au.beat() + (i * 3) % 4, d)
 
 # ---------- 對話 ----------
+# 網頁版會在「中文 空格 數字」的空格硬換行，長句會因此擠出對話框，所以顯示時拿掉這種空格
+static var _gap: RegEx
 func _fill(t: String) -> String:
 	var L := StoryManager.last_live
-	return t.replace("{rating}", str(int(round(float(L.get("rating", 88)))))).replace("{team}", str(StoryManager.flags.get("team", "星光閃電")))
+	if _gap == null: _gap = RegEx.create_from_string("(?<=[\\x{3000}-\\x{9fff}\\x{ff00}-\\x{ffef}]) (?=[0-9A-Za-z])|(?<=[0-9A-Za-z%]) (?=[\\x{3000}-\\x{9fff}])")
+	return _gap.sub(t.replace("{rating}", str(int(round(float(L.get("rating", 88)))))).replace("{team}", str(StoryManager.flags.get("team", "星光閃電"))), "", true)
 
 func _say(n: Dictionary) -> void:
 	var who: String = n.speaker
@@ -402,7 +405,7 @@ func _choice(n: Dictionary) -> void:
 	accent = Color("ffd27a")
 	if frame: frame.queue_redraw()
 	text.visible_ratio = 1.0
-	text.text = n.prompt
+	text.text = _fill(n.prompt)
 	Au.sfx("ding", 0.6)
 	for c in choices.get_children():
 		c.queue_free()
