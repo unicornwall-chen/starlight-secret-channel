@@ -44,10 +44,7 @@ var film: Dictionary = {}
 var _fs: Sprite2D
 var _ghost: Sprite2D             # 換段時上一格淡出
 var _fi := -1
-var _flip := 0
-var _id := ""
-var _tex: Array = []
-var _tick := 0
+var _fk := ""
 var _fade := 9.0
 var _hold := 0.0
 var shift := 0.0                 # 第幾拍是副歌的第一拍，舞步從這裡對齊
@@ -64,7 +61,6 @@ func setup(arts: Array, film_id := "") -> void:
 		add_child(_m)
 	_poses.clear()
 	_hot = []
-	if not film.is_empty(): return            # 有連續動畫就不載入定格姿勢，省記憶體
 	if _info.is_empty():
 		_info = StoryManager.json("res://data/dance.json")
 	for a in arts:
@@ -98,8 +94,9 @@ func _film(id: String) -> void:
 			_ghost.visible = false
 			_m.visible = true
 		return
-	_id = id
-	_tex.resize(int(film.pages))
+	if not film.has("tex"):
+		film.tex = []
+		for i in film.pages: film.tex.append(load("res://assets/films/%s_%d.webp" % [id, i]))
 	if _fs == null:
 		_ghost = Sprite2D.new()
 		_fs = Sprite2D.new()
@@ -110,59 +107,40 @@ func _film(id: String) -> void:
 			add_child(q)
 	_fs.visible = true
 
-## 大圖分次載入（開場說明、倒數時每隔幾格載一張），離開 LIVE 後跟著角色一起釋放
-func _page(i: int) -> Texture2D:
-	if _tex[i] == null: _tex[i] = load("res://assets/films/%s_%d.webp" % [_id, i])
-	return _tex[i]
-
-## b＝離副歌第一拍幾拍。副歌前照 pre 倒著排、副歌後照 post 往後排，每個舞步 8 拍；歌前踏步、跳完擺結束姿勢
 func _film_dance(b: float, d: float) -> void:
-	_tick += 1
-	if _tick % 5 == 0:
-		var miss := _tex.find(null)
-		if miss >= 0: _page(miss)
-	var pre: Array = film.pre
-	var lap := int(floorf(b / 8.0))
-	var p := b - lap * 8.0
-	var mv: Array = ["step", 0]
-	if lap >= film.post.size():
-		mv = [film.finish, 0]
-		p = b - film.post.size() * 8.0
-	elif lap >= 0: mv = film.post[lap]
-	elif lap >= -pre.size(): mv = pre[lap + pre.size()]
-	var T: Array = film.moves[mv[0]]
+	var T: Array = film.hot if busy else film.verse
+	var len: float = T[-1][0]
+	var lap := int(floorf(b / len))
+	var p := b - lap * len
 	var i := T.size() - 2
 	while i > 0 and T[i][0] > p: i -= 1
 	var u := clampf((p - T[i][0]) / maxf(0.001, T[i + 1][0] - T[i][0]), 0.0, 1.0)
 	var at: float = lerpf(T[i][1], T[i + 1][1], u)
-	var flip: int = int(T[i][2]) ^ int(mv[1])
+	var rate := absf(T[i + 1][1] - T[i][1]) / maxf(0.001, T[i + 1][0] - T[i][0])
+	_hold = move_toward(_hold, 1.0 if i < T.size() - 2 and rate < 26.0 and rate > 0.0 and at > 90.0 and not (at > 113.0 and at < 157.0) else 0.0, d * 5.0)
+	var flip: int = int(T[i][2]) ^ (lap & 1 if busy else 0)      # 副歌每輪左右交換
 	var F: Array = film.frames
 	var n := 0
 	for j in F.size():
 		if absf(F[j][0] - at) <= absf(F[n][0] - at): n = j
-	var f: Array = F[n]
-	_hold = move_toward(_hold, clampf(1.6 - f[9] * 0.8, 0.0, 1.0), d * 5.0)      # 影片裡幾乎不動的地方才加律動
 	_fade += d
-	# 接到別的舞步、或左右翻時淡接；轉圈中間的翻面（joins）不用
-	if _fi >= 0 and (flip != _flip or absf(f[0] - F[_fi][0]) > 24.0):
-		var cut := true
-		for q in film.joins:
-			if absf(F[_fi][0] - q[0]) < 6.0 and absf(f[0] - q[1]) < 6.0: cut = false
-		if cut:
-			for k in ["texture", "region_rect", "offset", "scale", "skew"]: _ghost.set(k, _fs.get(k))
-			_fade = 0.0
-	_flip = flip
+	var key := "%s%d%d" % [busy, lap, flip]
+	if _fi >= 0 and key != _fk and not (absf(F[n][0] - 139.0) < 2.0 and absf(F[_fi][0] - 127.0) < 2.0):   # 轉圈中間的翻面不用淡接
+		for k in ["texture", "region_rect", "offset", "scale", "skew"]: _ghost.set(k, _fs.get(k))
+		_fade = 0.0
+	_fk = key
 	_fi = n
-	var k: float = tall / film.tall * f[8]
-	_fs.texture = _page(int(f[1]))
+	var f: Array = F[n]
+	var k: float = tall / film.tall
+	_fs.texture = film.tex[f[1]]
 	_fs.region_rect = Rect2(f[2], f[3], f[4], f[5])
-	_fs.offset = Vector2(f[6], f[7]) * film.scale
+	_fs.offset = Vector2(f[6] - film.foot[0], f[7] - film.foot[1])
 	# 停住的姿勢也跟著拍子律動：膝蓋輕壓、身體左右搖
 	_fs.scale = Vector2(-k if flip else k, k * (1.0 + 0.006 * sin(b * TAU) - 0.022 * _hold * (0.5 + 0.5 * cos(b * TAU))))
 	_fs.skew = 0.045 * _hold * sin(b * PI)
 	_fs.self_modulate = tint
-	_ghost.visible = _fade < 0.1
-	_ghost.self_modulate = Color(tint, 1.0 - _fade / 0.1)
+	_ghost.visible = _fade < 0.09
+	_ghost.self_modulate = Color(tint, 1.0 - _fade / 0.09)
 
 func _pick(q: Array) -> void:
 	var p: Dictionary = _poses[q[0]]
