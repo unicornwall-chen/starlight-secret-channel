@@ -88,7 +88,14 @@ func run() -> void:
 	await shot("s_album1")
 	await go("wardrobe")
 	if shots != "":
-		StoryManager.cleared = {"e01": {"rating": 88.0, "secret": false}, "e02": {"rating": 88.0, "secret": false}, "e03": {"rating": 88.0, "secret": false}, "e04": {"rating": 88.0, "secret": false}, "e05": {"rating": 88.0, "secret": false}, "e06": {"rating": 88.0, "secret": false}}
+		StoryManager.cleared = {"e01": {"rating": 88.0, "secret": false}, "e02": {"rating": 88.0, "secret": false}, "e03": {"rating": 88.0, "secret": false}, "e04": {"rating": 88.0, "secret": false}, "e05": {"rating": 88.0, "secret": false}, "e06": {"rating": 88.0, "secret": false}, "e07": {"rating": 88.0, "secret": false}}
+		await go("music")
+		main.cur._play_id("song_02")
+		await w(1.5)
+		await need(main.cur.now >= 0 and main.cur.juke.playing(), "音樂播放器沒有播放")
+		main.cur.juke.step(1)
+		await w(1.0)
+		await shot("s_music")
 		await go("wardrobe")
 		await shot("s_wardrobe3")
 		for j in [0, 7, 9]:
@@ -127,6 +134,8 @@ func run() -> void:
 			await need(StoryManager.owned.has(x.id), "沒有拿到過關卡片 " + x.id)
 		if e.id == "e02":
 			await need(StoryManager.flags.candy == ["bubble", "bounce"][pick], "舞台機關沒有記住")
+		if e.id == "e07":
+			await need(skill < 1.0 or L.fireworks == 5 and L.resonance, "煙火沒有全部點燃")
 		if e.id == "e05":
 			await need(StoryManager.flags.page == ["deer", "band"][pick], "畫冊選項沒有記住")
 			await need(skill < 1.0 or L.pages == 6, "畫冊沒有全部畫完")
@@ -205,9 +214,13 @@ func play_live(c: Control) -> void:
 		c._count()
 	var fl: float = c.song.flip_at
 	var marks := [2.0, 14.0, 15.0, 19.5, 22.6, fl - 1.2, fl + 0.3, fl + 0.6, fl + 1.4, fl + 2.6, fl + 4.0, fl + 6.0, fl + 14.0]
+	if not c.rolls.is_empty(): marks.append_array([13.0, 15.7, 53.3, 54.2, 75.5]); marks.sort()
 	if not c.claps.is_empty(): marks.append_array([5.0, 6.2, 18.2, 26.5, 44.0]); marks.sort()
 	while c.state != "end":
 		await get_tree().process_frame
+		for q in c.rolls:
+			if q.st == 0 and c.now >= q.a and c.now >= q.a + q.hit * (q.b - q.a) / (q.n + 1.0) / minf(1.0, skill * 1.3):
+				c.clap()
 		for q in c.claps:
 			if q.st == 0 and c.now >= q.t and hash(int(q.t * 1000)) % 100 < skill * 100.0:
 				c.clap()

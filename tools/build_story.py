@@ -51,7 +51,7 @@ for f in sorted(glob.glob(R+'/story/*.txt')):
             elif c=='end':new({'type':'end'});pend.clear()
             else:err(f,i,'不認得的指令 '+c)
             continue
-        m=re.match(r'([^：]{1,8})：(.+)',l)
+        m=re.match(r'([^：]{1,14})：(.+)',l)
         if not m:err(f,i,'看不懂這行 '+l);continue
         new({'type':'say','speaker':m[1],'text':m[2]})
         if len(m[2])>78:err(f,i,f'台詞太長（{len(m[2])} 字）')

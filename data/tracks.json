@@ -1,0 +1,235 @@
+{
+ "tracks": [
+  {
+   "id": "song_01",
+   "kind": "song",
+   "title": "放學後的秘密星光！",
+   "sub": "元氣流行 Pop",
+   "ep": "e01",
+   "art": "card_kanade_01",
+   "stage": "stage_studio",
+   "ready": true,
+   "len": 179.2
+  },
+  {
+   "id": "song_02",
+   "kind": "song",
+   "title": "糖果泡泡大作戰！",
+   "sub": "洗腦糖果電波 Pop",
+   "ep": "e02",
+   "art": "card_moe_01",
+   "stage": "stage_candy",
+   "ready": true,
+   "len": 181.37
+  },
+  {
+   "id": "song_03",
+   "kind": "song",
+   "title": "霓虹節拍・閃電對決！",
+   "sub": "酷炫電子舞曲",
+   "ep": "e03",
+   "art": "card_rion_01",
+   "stage": "stage_studio",
+   "ready": true,
+   "len": 181.29
+  },
+  {
+   "id": "song_04",
+   "kind": "song",
+   "title": "左邊右邊・節拍大碰撞！",
+   "sub": "雙人對唱 Funk",
+   "ep": "e04",
+   "art": "card_duet_01",
+   "stage": "stage_studio",
+   "ready": true,
+   "len": 181.81
+  },
+  {
+   "id": "song_05",
+   "kind": "song",
+   "title": "星光繪本的晚安圓舞曲",
+   "sub": "童話治癒 × 星光晚安曲",
+   "ep": "e05",
+   "art": "card_sara_01",
+   "stage": "stage_forest",
+   "ready": true,
+   "len": 181.26
+  },
+  {
+   "id": "song_06",
+   "kind": "song",
+   "title": "雨夜裡的小小星火",
+   "sub": "溫暖清唱 → 熱血電音",
+   "ep": "e06",
+   "art": "card_nagi_01",
+   "stage": "stage_studio",
+   "ready": true,
+   "len": 180.79
+  },
+  {
+   "id": "song_07",
+   "kind": "song",
+   "title": "星火夏日祭・太鼓與搖滾！",
+   "sub": "祭典和風電音 × 華麗搖滾",
+   "ep": "e07",
+   "art": "card_suzu_01",
+   "stage": "stage_shrine",
+   "ready": true,
+   "len": 181.39
+  },
+  {
+   "id": "song_08",
+   "kind": "song",
+   "title": "星辰交響・奇蹟覺醒之夜",
+   "sub": "",
+   "ep": "e08",
+   "art": "card_crown_01",
+   "stage": "stage_dome",
+   "ready": false,
+   "len": 0
+  },
+  {
+   "id": "song_09",
+   "kind": "song",
+   "title": "奔跑吧！真實的我們",
+   "sub": "",
+   "ep": "e09",
+   "art": "card_reveal_01",
+   "stage": "stage_dome",
+   "ready": false,
+   "len": 0
+  },
+  {
+   "id": "song_10",
+   "kind": "song",
+   "title": "皇冠與星光・全力交鋒！",
+   "sub": "",
+   "ep": "e10",
+   "art": "card_twin_ssr",
+   "stage": "stage_dome",
+   "ready": false,
+   "len": 0
+  },
+  {
+   "id": "song_11",
+   "kind": "song",
+   "title": "照亮全城的星光！",
+   "sub": "",
+   "ep": "e10",
+   "art": "card_twin_ssr",
+   "stage": "stage_dome",
+   "ready": false,
+   "len": 0
+  },
+  {
+   "id": "theme",
+   "kind": "bgm",
+   "title": "六點整的變身",
+   "sub": "主題曲",
+   "ep": "",
+   "art": "card_kanade_00",
+   "stage": "stage_dome",
+   "ready": true,
+   "len": 178.1
+  },
+  {
+   "id": "gacha",
+   "kind": "bgm",
+   "title": "幸運帷幕",
+   "sub": "抽卡音樂",
+   "ep": "",
+   "art": "g01_magic_tv",
+   "stage": "stage_candy",
+   "ready": true,
+   "len": 23.7
+  },
+  {
+   "id": "school",
+   "kind": "bgm",
+   "title": "放學十分鐘",
+   "sub": "校園日常",
+   "ep": "e01",
+   "art": "card_kanade_00",
+   "stage": "classroom",
+   "ready": true,
+   "len": 64.0
+  },
+  {
+   "id": "overture",
+   "kind": "bgm",
+   "title": "祭典前的心跳",
+   "sub": "出發的音樂",
+   "ep": "e01",
+   "art": "g01_magic_tv",
+   "stage": "festival_street",
+   "ready": true,
+   "len": 54.5
+  },
+  {
+   "id": "backstage",
+   "kind": "bgm",
+   "title": "後台的慶功宴",
+   "sub": "直播結束",
+   "ep": "e01",
+   "art": "g01_magic_tv",
+   "stage": "backstage",
+   "ready": true,
+   "len": 64.0
+  },
+  {
+   "id": "crown",
+   "kind": "bgm",
+   "title": "皇冠薔薇登場",
+   "sub": "對手的主題",
+   "ep": "e01",
+   "art": "g01_crown",
+   "stage": "stage_rose",
+   "ready": true,
+   "len": 85.3
+  },
+  {
+   "id": "candy",
+   "kind": "bgm",
+   "title": "糖果泡泡彩排中",
+   "sub": "糖果舞台伴奏",
+   "ep": "e02",
+   "art": "card_mei_01",
+   "stage": "stage_candy",
+   "ready": true,
+   "len": 23.5
+  },
+  {
+   "id": "neon",
+   "kind": "bgm",
+   "title": "霓虹彩排室",
+   "sub": "電音伴奏",
+   "ep": "e02",
+   "art": "card_rion_01",
+   "stage": "rehearsal_room",
+   "ready": true,
+   "len": 23.7
+  },
+  {
+   "id": "funk",
+   "kind": "bgm",
+   "title": "撞在一起的舞步",
+   "sub": "雙人練習伴奏",
+   "ep": "e04",
+   "art": "card_duet_01",
+   "stage": "rehearsal_room",
+   "ready": true,
+   "len": 22.0
+  },
+  {
+   "id": "storybook",
+   "kind": "bgm",
+   "title": "繪本森林",
+   "sub": "童話伴奏",
+   "ep": "e05",
+   "art": "card_yu_01",
+   "stage": "stage_forest",
+   "ready": true,
+   "len": 64.0
+  }
+ ]
+}

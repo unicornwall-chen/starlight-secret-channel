@@ -23,6 +23,7 @@ var ticker: Label
 var float_y := 566.0
 var anchor := 0.5                # 小奏站的位置（畫面寬度的比例）
 var pulse: Array = []
+var meter: Control               # 音樂播放器格子上的跳動長條
 
 func _ready() -> void:
 	Au.play("theme", 0.7)
@@ -157,10 +158,10 @@ func _wall() -> void:
 	grid.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	grid.offset_left = 30 + m; grid.offset_right = -30 - m; grid.offset_top = 162; grid.offset_bottom = -66
 	add_child(grid)
-	var big := _tile(grid, [0.0, 0.0, 0.545, 1.0], "bg/" + (nx.bg if first else "stage_dome"), _ep_no(), "ON AIR" if first else "FREE LIVE", _main, Color("ff4f6f"), 60)
+	var big := _tile(grid, [0.0, 0.0, 0.545, 0.805], "bg/" + (nx.bg if first else "stage_dome"), _ep_no(), "ON AIR" if first else "FREE LIVE", _main, Color("ff4f6f"), 60)
 	k = Dancer.new()
 	k.setup(Dancer.SETS.kanade)
-	k.tall = 640.0
+	k.tall = 560.0
 	k.energy = 0.7
 	anchor = -1.0
 	big.add_child(k)
@@ -174,6 +175,21 @@ func _wall() -> void:
 	play.offset_left = -236; play.offset_right = -22; play.offset_top = -92; play.offset_bottom = -26
 	big.add_child(play)
 	pulse.append(play)
+	var mu := _tile(grid, [0.0, 0.83, 0.545, 1.0], "bg/stage_dome", "音樂播放器", "MUSIC", func() -> void: main.go("music"), Color("ff9a5a"), 30)
+	var got := StoryManager.tracks().filter(StoryManager.has_track).size()
+	var ml := _txt("已取得 %d／%d 首" % [got, StoryManager.tracks().size()], 21, Color("dfe4ff"), UI.sans(), 8)
+	ml.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	ml.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	ml.offset_right = -150; ml.offset_top = 24
+	mu.add_child(ml)
+	var eq := UI.full(Control.new())
+	eq.mouse_filter = MOUSE_FILTER_IGNORE
+	eq.draw.connect(func() -> void:
+		for i in 9:
+			var h := 10.0 + 34.0 * absf(sin(Au.beat() * PI * 0.5 + i * 1.3)) * (0.55 + 0.45 * sin(t * 2.3 + i * 2.1))
+			eq.draw_rect(Rect2(eq.size.x - 128.0 + i * 12.0, eq.size.y - 16.0 - maxf(6.0, h), 7, maxf(6.0, h)), Color("ffb47a")))
+	mu.add_child(eq)
+	meter = eq
 	var pics := {"free": "bg/stage_symphony", "gacha": "ui/gacha", "album": "cards/card_kanade_01", "wardrobe": "bg/backstage", "episodes": "bg/stage_candy"}
 	var acc := {"free": Color("4fc3ff"), "gacha": GOLD, "album": Color("b18cff"), "wardrobe": Color("ff8fc8"), "episodes": Color("6fe0b0")}
 	var L := [["episodes", 0.56, 0.0, 0.775, 0.49], ["free", 0.785, 0.0, 1.0, 0.49], ["gacha", 0.56, 0.51, 0.775, 1.0], ["album", 0.785, 0.51, 1.0, 0.75], ["wardrobe", 0.785, 0.77, 1.0, 1.0]]
@@ -379,6 +395,7 @@ func _poke() -> void:
 
 func _process(d: float) -> void:
 	t += d
+	if meter: meter.queue_redraw()
 	var y := 0.0
 	if hop >= 0.0:
 		hop += d

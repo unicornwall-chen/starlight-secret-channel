@@ -5,8 +5,8 @@ const UI := preload("res://scripts/ui.gd")
 const Summon := preload("res://scripts/summon.gd")
 const CPS := 30.0
 # 說話的人對應的立繪開頭，用來讓說話的人變亮
-const WHO := {"小奏": "kanade", "璃音": "rion", "里歐": "rion", "嗶啵": "pipo", "莉莉絲": "lilith", "？？？": "lilith", "蜜兒": "mieru", "小凪": "nagi", "黑桃": "spade", "小萌": "moe", "小芽": "mei", "阿鈴": "suzu", "悠悠": "yu", "紗羅": "sara", "大姊姊": "sara"}
-const NAME_COL := {"小奏": Color("d64f9b"), "璃音": Color("3f74c9"), "嗶啵": Color("e0679a"), "莉莉絲": Color("b0263d"), "蜜兒": Color("d97a14"), "小凪": Color("3c93bd"), "黑桃": Color("4a4258"), "里歐": Color("2456b8"), "小萌": Color("ee5f93"), "小芽": Color("2fa98a"), "小萌＆小芽": Color("c56bc0"), "悠悠": Color("5c8a4a"), "紗羅": Color("7a5bc0"), "阿鈴": Color("cc4a2e"), "大姊姊": Color("7a5bc0"), "新聞主播": Color("5a6b8c")}
+const WHO := {"小奏": "kanade", "璃音": "rion", "里歐": "rion", "嗶啵": "pipo", "莉莉絲": "lilith", "？？？": "lilith", "蜜兒": "mieru", "小凪": "nagi", "黑桃": "spade", "小萌": "moe", "小芽": "mei", "阿鈴": "suzu", "神樂鈴": "suzu", "悠悠": "yu", "紗羅": "sara", "大姊姊": "sara"}
+const NAME_COL := {"小奏": Color("d64f9b"), "璃音": Color("3f74c9"), "嗶啵": Color("e0679a"), "莉莉絲": Color("b0263d"), "蜜兒": Color("d97a14"), "小凪": Color("3c93bd"), "黑桃": Color("4a4258"), "里歐": Color("2456b8"), "小萌": Color("ee5f93"), "小芽": Color("2fa98a"), "小萌＆小芽": Color("c56bc0"), "悠悠": Color("5c8a4a"), "紗羅": Color("7a5bc0"), "阿鈴": Color("cc4a2e"), "神樂鈴": Color("cc4a2e"), "大姊姊": Color("7a5bc0"), "新聞主播": Color("5a6b8c")}
 
 var main: Control
 var args: Dictionary
@@ -394,6 +394,7 @@ func _choice(n: Dictionary) -> void:
 		var o: Dictionary = n.options[i]
 		var b := UI.button(o.label, func() -> void: _pick(o), [Color("ff6fae"), Color("5b8def"), Color("35b59b")][i], 32)
 		b.custom_minimum_size = Vector2(940, 96)
+		b.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY   # 長選項自動換成兩行
 		choices.add_child(b)
 		b.modulate.a = 0.0
 		create_tween().tween_property(b, "modulate:a", 1.0, 0.25).set_delay(0.12 * i + 0.1)

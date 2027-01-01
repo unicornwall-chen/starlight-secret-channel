@@ -40,7 +40,8 @@
   {
    "id": "e07",
    "title": "校慶彩排與秘密約定",
-   "bg": "festival_street"
+   "bg": "festival_street",
+   "ready": true
   },
   {
    "id": "e08",

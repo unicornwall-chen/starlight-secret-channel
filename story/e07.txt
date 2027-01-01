@@ -1,0 +1,190 @@
+# 第 7 集　校慶彩排與秘密約定
+@id e07
+@name 校慶彩排與秘密約定
+@bgm theme 0.8
+@title 7
+@bgm school
+
+# ── 場景一：五年二班教室 ──
+@bg classroom
+@place 五年二班教室・放學後・校慶前兩天
+@char left kanade_day_worry
+> 這個禮拜的小奏，白天要趕校慶「星空撈金魚攤位」的海報，晚上又要準備秘密頻道的「夏日祭典特輯」。
+> 累到連臉頰沾到了顏料，都沒有發現。
+@char right rion_day
+璃音：星野同學，海報後天就要貼出去了喔。……還有，妳的臉上有一條藍色的。
+@char left kanade_day_shy shiver
+小奏：欸？！啊、謝謝班長……嘿嘿，我剛剛在畫星空啦！
+@prop star_card
+@sfx ding
+> 就在她彎腰拿橡皮擦的時候——閃閃發光的星光卡片，從書包裡滑了出來！
+@prop
+@sfx bump
+@shake
+@char left kanade_day_panic jump
+小奏：哇啊啊啊——！
+@char right rion_day_scold
+璃音：妳、妳為什麼突然飛撲到地板上？！
+@char left kanade_day_shy
+小奏：沒、沒事！我只是……突然很想跟地板打招呼！我去一下洗手間——！
+@hideall
+@bg hallway
+@place 樓梯間
+@char left kanade_day_worry
+> 小奏緊緊抱著書包，溜進了沒有人的樓梯間。
+@char right pipo_panic fly
+嗶啵：小奏！今晚六點的「夏日祭典特輯」要提早半小時彩排，可是妳班上的海報還沒畫完對不對？怎麼辦啊！
+? 校慶海報跟祭典彩排撞在一起了！小奏決定——
+- sync+2 | 「不行！答應班上同學的事一定要做到，我先用最快速度畫完海報再衝去攝影棚！」
+  @hideall
+  @bg classroom
+  @place 五年二班教室
+  @char left kanade_day_brave jump
+  @sfx transform
+  小奏：啟動——「星光超級畫圖模式」！金魚、星星、金魚、星星，咚咚咚——完成！
+  @sfx ding
+  > 才過了十分鐘，海報就漂漂亮亮地收尾了！
+  @char right rion_day_smile
+  璃音：好快……而且每一筆都像在打拍子。星野同學畫畫的節奏感，超好的呢。
+- genki+2 | 「我先請班長幫我收尾，等一下買她最愛的草莓牛奶賠罪，先去把祭典新舞步練熟！」
+  @hideall
+  @bg classroom
+  @place 五年二班教室
+  @char left kanade_day_worry bounce
+  小奏：班長——！拜託拜託！最後的收尾，可以請妳幫我嗎？我一定會用草莓牛奶報答妳的！
+  @char right rion_day_sigh
+  璃音：唉……真是拿妳沒辦法。要兩盒喔。快去忙妳的吧。
+  @char left kanade_day jump
+  小奏：謝謝班長！！妳最好了——！
+?end
+
+# ── 場景二：夏日祭典屋台街 ──
+@hideall
+@sfx transport
+@flash
+@bg festival_street
+@bgm overture 0.7
+@place 雲端星光攝影棚・夏日祭典屋台街・傍晚 5:40
+@char left kanade_d4 bounce
+小奏：哇啊——！燈籠、撈金魚、章魚燒！整個攝影棚都變成夏日祭典了！
+@sfx don
+> 咚！
+@sfx don
+@shake
+> 咚！咚咚咚——
+@sfx ka
+@char right suzu_jump jump
+> ——咔！
+神樂鈴：本小姐叫做神樂鈴，大家都叫我阿鈴！家裡是開神社的，平常最喜歡敲太鼓跟吃章魚燒！
+@char right suzu_idle bounce
+阿鈴：今天請多多指教啦！
+@char left kanade_e2 jump
+小奏：好厲害的太鼓！我是小奏，請多多指教，阿鈴！
+@sfx pop
+@char left spade_smug fly
+@char center lilith_d2
+黑桃：喵哼！說到祭典之夜，怎麼能少了我們「皇冠薔薇」最華麗的煙火搖滾舞台喵！
+@char right suzu_jump
+阿鈴：哈哈哈！莉莉絲大小姐，妳嘴上說得那麼嚴格，還不是早早就打扮得漂漂亮亮來逛祭典了！
+@char center lilith_idle
+莉莉絲：今晚的祭典特輯，我們就用「最能讓全場沸騰的舞台」一決勝負！
+莉莉絲：如果妳們的太鼓敵不過我的電吉他，今年的壓軸煙火，就歸皇冠薔薇獨享了！
+@hide left
+@char left kanade_e1 shiver
+小奏：壓、壓軸煙火……？！（怎麼辦，趕了一整天，手都快抬不起來了……）
+@char right suzu_beat bounce
+@sfx don
+阿鈴：怕什麼！小奏，把所有的疲勞，都變成等一下吶喊的力氣吧！
+@hide center
+@char left kanade_e3 bounce
+小奏：把疲勞變成力氣……嗯！我知道了！
+@char right suzu_idle
+? 阿鈴問小奏：「我們的祭典開場口號，要喊什麼才夠氣勢？」
+- genki+2 | 「星火綻放！全場一起喊嘿咻——！」
+  @flag fw star
+  @sfx fw_up
+  @char left kanade_d1 jump
+  @char right suzu_jump jump
+  阿鈴：嘿咻——！就是這個氣勢！今晚的煙火，就放滿天的大星星！
+- surprise+2 | 「章魚燒、撈金魚、星光煙火大爆發！」
+  @flag fw fish
+  @sfx fw_up
+  @char left kanade_d1 jump
+  @char right suzu_jump jump
+  阿鈴：哈哈哈哈！全部都要對吧！那今晚的煙火，就讓金魚游到天上去！
+?end
+@hideall
+@bg stage_shrine
+@place 星火神社・太鼓大舞台・傍晚 5:59
+@char center pipo_idle fly
+@sfx count
+嗶啵：大太鼓、電吉他、煙火台，全部準備好了！五、四、三、二、一！
+@char left kanade_d8
+@char right suzu_beat bounce
+阿鈴＆小奏：「星火夏日祭，開演啦——！」
+@sfx count_go
+@live song_07 stage_shrine NORMAL
+
+# ── 場景三：後台 ──
+@hideall
+@bgm backstage
+@bg backstage
+@place 攝影棚後台・直播結束
+@char left kanade_e4
+@char right suzu_jump jump
+@char pet pipo_idle fly
+嗶啵：平手！！{rating}% 對 {rating}%！！這是本季第一次，有人在正面對決裡跟莉莉絲打成平手啊！！
+@danmaku 咚咚咔！咚咚咔！|煙火好漂亮！！|太鼓跟吉他好配！|莉莉絲笑了耶！|今天的煩惱飛走了|再來一次！
+@char left kanade_d3 jump
+小奏：平手……我們跟莉莉絲前輩平手了耶！阿鈴！！
+阿鈴：哈哈哈！我就說吧，疲勞全部都變成力氣了！
+@card card_suzu_01 card_kanade_fest
+@hide pet
+@char center lilith_idle
+莉莉絲：兩週後，就是第一季最大的「星光感謝祭」。下一次直播，我們皇冠薔薇將三人全員合體。
+@char center lilith_d2
+莉莉絲：想站上主舞台，就先通過紗羅前輩的終極考驗吧。
+@hide center
+@char left kanade_e1
+@sfx crystal
+@char center sara_idle
+紗羅：（螢幕語音）下一集，我將親自擔任考官。
+紗羅：只要通過考驗，就能喚醒卡片沉睡的最終力量——「星光翻面・奇蹟覺醒」。
+@char left kanade_e3 bounce
+小奏：奇蹟……覺醒……？
+@check 90 secret after
+
+# ── 隱藏花絮 ──
+@label secret
+@secret 校慶園遊會的秘密加油
+@hideall
+@bg classroom
+@bgm school 0.8
+@place 五年二班教室・校慶園遊會
+@char right rion_day_smile bounce
+璃音：星野，我們班的海報，拿到全校「最佳設計獎」第一名了喔！
+@char left kanade_day jump
+小奏：耶——！這兩盒草莓牛奶給妳，謝謝妳幫我好多忙！
+@char right rion_day
+璃音：……對了，我昨晚又「不小心路過客廳」，看到夏日祭典特輯了。
+@char right rion_day_blush
+璃音：那個小奏……好像越來越耀眼了呢。
+@char left kanade_day_shy shiver
+小奏：（嗚哇哇……班長在稱讚我！可是不能說出來——！）
+
+# ── 下集預告 ──
+@label after
+@hideall
+@bgm crown
+@bg stage_symphony
+@place 下集預告
+@char left mieru_sing
+@char center lilith_d4 bounce
+@char right nagi_d1
+莉莉絲＆蜜兒＆小凪：皇冠薔薇，三人完全體——降臨！
+@hideall
+@char center sara_open
+紗羅：喚醒真正的「奇蹟覺醒」吧！
+@char pet pipo_idle fly
+嗶啵：下集第 8 集——《紗羅前輩的閃耀考驗》！
+@end

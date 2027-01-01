@@ -219,3 +219,15 @@ func reset_all() -> void:
 static func json(path: String) -> Dictionary:
 	var d = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
 	return d if typeof(d) == TYPE_DICTIONARY else {}
+
+# ---------- 音樂收藏 ----------
+var _tracks: Array = []
+
+func tracks() -> Array:
+	if _tracks.is_empty():
+		_tracks = json("res://data/tracks.json").tracks
+	return _tracks
+
+## 看完那一集才算取得；沒寫集數的（主題曲、抽卡音樂）一開始就有
+func has_track(t: Dictionary) -> bool:
+	return t.ready and (t.ep == "" or cleared.has(t.ep))

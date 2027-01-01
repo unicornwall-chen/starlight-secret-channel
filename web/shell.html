@@ -55,6 +55,20 @@ if(AC)ctx();
 return{load(n){load(n).catch(()=>{})},ready(n){return bufs.has(n)&&c.state==='running'},play(n,a,b,on,v,from){want={n,a,b,on,v,from};go()},stop(d){want=null;off(Math.max(.02,d))},
 vol(v){if(want)want.v=v;if(now){const g=now.g.gain;g.cancelScheduledValues(c.currentTime);g.setTargetAtTime(v,c.currentTime,.08)}},
 pos(){return now?Math.max(-1,c.currentTime-now.t-(c.outputLatency||0)-(c.baseLatency||0)):-1},get now(){return now&&now.n},get state(){return c.state}}})();
+// 音樂播放器：完整版歌曲用 <audio> 邊下載邊播（不佔記憶體，鎖定畫面也能繼續聽）
+window.JUKE=(()=>{const e=new Audio();e.preload='none';e.playsInline=true;let L=[],i=-1,one=false,mix=false,err=0,ok=false;
+const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+const un=()=>{if(ok||i>=0)return;e.src=SIL;e.play().then(()=>{ok=true;if(i<0)e.pause()}).catch(()=>{})};addEventListener('touchend',un);addEventListener('click',un);
+const go=()=>{err=0;e.play().catch(x=>{if(x.name!=='AbortError'){err=1;console.warn('JUKE',x.name)}})};
+const play=k=>{if(!L.length)return;i=(k+L.length)%L.length;const t=L[i];e.src=t.u+'?v=$V';if(t.a)e.addEventListener('loadedmetadata',()=>{e.currentTime=t.a},{once:true});go();
+if('mediaSession'in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:t.t,artist:t.s,album:'放學後的星光約定',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(_){}};
+const step=d=>{if(mix&&L.length>2){let k;do k=Math.floor(Math.random()*L.length);while(k===i);play(k)}else play(i+d)};
+const end=()=>{if(i<0)return;if(one){e.currentTime=L[i].a||0;go()}else step(1)};
+e.addEventListener('ended',end);e.addEventListener('timeupdate',()=>{const t=L[i];if(t&&t.b&&e.currentTime>=t.b)end()});
+if('mediaSession'in navigator)try{const m=navigator.mediaSession;m.setActionHandler('play',go);m.setActionHandler('pause',()=>e.pause());m.setActionHandler('nexttrack',()=>step(1));m.setActionHandler('previoustrack',()=>step(-1))}catch(_){}
+return{list(s){L=JSON.parse(s)},play,next(){step(1)},prev(){if(i>=0&&e.currentTime-(L[i].a||0)>4)e.currentTime=L[i].a||0;else step(-1)},toggle(){if(i<0)play(0);else if(e.paused)go();else e.pause()},
+seek(t){if(i>=0)e.currentTime=t+(L[i].a||0)},vol(v){e.volume=Math.max(0,Math.min(1,v))},one(v){one=v},mix(v){mix=v},stop(){i=-1;e.pause();e.removeAttribute('src')},
+get idx(){return i},get pos(){return i<0?0:Math.max(0,e.currentTime-(L[i].a||0))},get on(){return i>=0&&!e.paused},get wait(){return i>=0&&!e.paused&&e.readyState<3},get err(){return err}}})();
 const miss=Engine.getMissingFeatures({threads:M});
 if(miss.length)fail('這台裝置缺少：'+miss.join('、'));
 else new Engine(C).startGame({onProgress:(a,b)=>{if(b>0){const p=Math.min(100,a/b*100);bar.style.width=p+'%';$('tx').textContent=p<99?`載入中 ${Math.floor(p)}%`:'快好了，準備開播'}}}).then(()=>{$('ld').remove()},fail);

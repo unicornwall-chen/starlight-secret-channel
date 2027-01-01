@@ -3,7 +3,7 @@ extends Control
 
 const SCREENS := {"title": preload("res://scripts/title.gd"), "menu": preload("res://scripts/menu.gd"), "episodes": preload("res://scripts/episodes.gd"), "story": preload("res://scripts/story.gd"),
 	"live": preload("res://scripts/live.gd"), "free": preload("res://scripts/free.gd"), "gacha": preload("res://scripts/gacha.gd"), "album": preload("res://scripts/album.gd"),
-	"wardrobe": preload("res://scripts/wardrobe.gd"), "settings": preload("res://scripts/settings.gd")}
+	"wardrobe": preload("res://scripts/wardrobe.gd"), "settings": preload("res://scripts/settings.gd"), "music": preload("res://scripts/music.gd")}
 const UI := preload("res://scripts/ui.gd")
 const FreeWall := preload("res://scripts/free_wall.gd")
 const Splash := preload("res://scripts/walldy_splash.gd")
