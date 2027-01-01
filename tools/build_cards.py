@@ -1,6 +1,8 @@
 # 全季 80 張卡片：文字與卡面都在這裡。python3 tools/build_cards.py [只重做這些卡片...]
 # 特別卡有專屬插圖時，把直式圖放到 art/special/<卡片代號>.jpg 再執行，就會蓋掉暫代的組合圖
 import sys,os,json,math,numpy as np
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import build_foil
 from PIL import Image,ImageDraw,ImageFilter,ImageChops,ImageEnhance
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');OUT=R+'/assets';W,H=480,640
 L=lambda n,crop=.6,dx=0,s=1.0,dy=0,flip=0,rot=0:(n,crop,dx,s,dy,flip,rot)
@@ -162,11 +164,16 @@ def card(cid,stars,o):
     for i in range(stars): o.alpha_composite(st,(int(W/2-stars*23+i*46),H-76))
     o.putalpha(ImageChops.multiply(o.getchannel('A'),rr(0,30)));o.save(f'{OUT}/cards/{cid}.webp',quality=86,method=4)
 if __name__=='__main__':
-    only=sys.argv[1:];ids=[c[0] for c in D];assert len(ids)==len(set(ids))==80,len(ids)
+    only=sys.argv[1:];only=[c[0] for c in D if c[3]==4] if only==['4'] else only;ids=[c[0] for c in D];assert len(ids)==len(set(ids))==80,len(ids)
     for e in range(1,11):
         g=sorted(c[3] for c in D if c[1]==f'e{e:02}' and c[2]==G);assert g==[2,2,2,3,3,4],(e,g)
     for c in D:
-        if not only or c[0] in only: card(c[0],c[3],picture(c[0],c[8],c[9],c[10]))
+        if only and c[0] not in only:continue
+        if c[3]==4:      # 4 星：閃箔卡
+            def big(ins):
+                m=Image.new('L',(1200,1600));ImageDraw.Draw(m).rounded_rectangle((ins*2,ins*2,1199-ins*2,1599-ins*2),(36-ins)*2,fill=255);return m
+            build_foil.build(c[0],ids.index(c[0])+1,c[5],c[6],c[9],im,big)
+        else:card(c[0],c[3],picture(c[0],c[8],c[9],c[10]))
     with open(R+'/data/cards_db.json','w',encoding='utf-8') as f:
         f.write('{"cards":[\n'+',\n'.join(json.dumps(dict(zip(('id','ep','src','stars','kind','name','who','text'),c)),ensure_ascii=False) for c in D)+'\n]}\n')
     print(len(D),'張；等專屬插圖：',[c[0] for c in D if c[10].get('new') and not os.path.exists(f'{R}/art/special/{c[0]}.jpg')])

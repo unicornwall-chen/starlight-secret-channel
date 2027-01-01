@@ -33,7 +33,7 @@ static func pic(p: String, cover := false) -> TextureRect:
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return t
 
-## 卡面：5 星有金粉、4 星有銀粉，會閃動；back＝卡背
+## 卡面：5 星有金粉，會閃動；back＝卡背
 const GLITTER := "shader_type canvas_item;
 uniform vec3 col; uniform vec3 hi;
 float h(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
@@ -54,16 +54,49 @@ void fragment() {
 	float band = exp(-b * b * 90.0);
 	COLOR = vec4(t.rgb + hi * s * w * 1.1 + col * band * (0.22 + 0.5 * w), t.a);
 }"
+## 4 星閃箔卡：遮罩紅＝亮片、綠＝燙金（assets/cards/foil，由 tools/build_foil.py 產生）
+const SEQUIN := "shader_type canvas_item;
+uniform sampler2D mask : hint_default_black, filter_linear;
+float h(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+vec3 flake(vec2 uv, vec2 n, float seed) {
+	vec2 g = uv * n; g.x += 0.5 * mod(floor(g.y), 2.0);
+	vec2 c = floor(g); vec2 f = fract(g) - 0.5;
+	float r = h(c + seed); float q = h(c + seed + 7.3);
+	float on = pow(max(0.0, cos(r * 6.283 + TIME * (0.5 + q * 0.5) + (uv.x + uv.y) * 5.0)), 14.0);
+	vec3 hue = 0.62 + 0.38 * cos(6.283 * (q + vec3(0.0, 0.33, 0.67)));
+	return hue * on * smoothstep(0.5, 0.36, length(f)) * step(0.35, h(c + seed + 2.1));
+}
+void fragment() {
+	vec4 t = texture(TEXTURE, UV);
+	vec3 m = texture(mask, UV).rgb;
+	float b = UV.x + UV.y * 0.55 - fract(TIME * 0.2) * 3.2 + 0.5;
+	float band = exp(-b * b * 46.0);
+	vec3 s = flake(UV, vec2(44.0, 66.0), 1.0) * 0.75 + flake(UV, vec2(23.0, 34.5), 9.0) * 0.45;
+	vec3 rain = 0.5 + 0.5 * cos(6.283 * (UV.x * 1.3 + UV.y * 0.9 - TIME * 0.12 + vec3(0.0, 0.33, 0.67)));
+	vec3 o = t.rgb + m.r * (s * (0.75 + 1.1 * band) + rain * (0.05 + 0.22 * band));
+	o += m.g * vec3(1.0, 0.86, 0.5) * (0.10 + 0.10 * sin(TIME * 1.4 + UV.x * 9.0 - UV.y * 6.0) + 0.75 * band);
+	COLOR = vec4(o + vec3(0.10) * band * (1.0 - m.r) * (1.0 - m.g), t.a);
+}"
 static var _mats: Dictionary = {}
 
 static func card(id: String) -> TextureRect:
 	var t := pic("cards/" + id)
-	t.material = foil(int(StoryManager.card(id).get("stars", 0)))
+	t.material = foil(int(StoryManager.card(id).get("stars", 0)), id)
 	return t
 
-static func foil(stars: int) -> ShaderMaterial:
+static func foil(stars: int, id := "") -> ShaderMaterial:
 	if stars < 4:
 		return null
+	if stars == 4 and id != "":
+		if not _mats.has(id):
+			var q := ShaderMaterial.new()
+			if not _mats.has("sequin"):
+				_mats.sequin = Shader.new()
+				_mats.sequin.code = SEQUIN
+			q.shader = _mats.sequin
+			q.set_shader_parameter("mask", load("res://assets/cards/foil/%s.webp" % id))
+			_mats[id] = q
+		return _mats[id]
 	if not _mats.has(stars):
 		var m := ShaderMaterial.new()
 		m.shader = Shader.new()

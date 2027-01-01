@@ -826,7 +826,7 @@ func show_card(parent: Control, c: Dictionary, is_new: bool) -> void:
 	t.tween_property(k, "scale", Vector2(0.02, 1.06), 0.13)
 	t.tween_callback(func() -> void:
 		k.texture = UI.tex("cards/" + c.id)
-		k.material = UI.foil(st)
+		k.material = UI.foil(st, c.id)
 		Au.sfx("get")
 		if st >= 4: _dust(dim, Vector2(W / 2, 284), st))
 	t.tween_property(k, "scale", Vector2(1.08, 1.08), 0.2).set_ease(Tween.EASE_OUT)

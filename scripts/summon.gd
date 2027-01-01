@@ -259,7 +259,7 @@ func special(c: Dictionary, is_new: bool) -> void:
 	shown = true
 	face.texture = UI.tex("cards/" + c.id)
 	face.modulate = Color.WHITE
-	face.material = UI.foil(best)
+	face.material = UI.foil(best, c.id)
 	face.rotation = 0.0
 	Au.sfx("flash%d" % best)
 	Input.vibrate_handheld(160 if best == 5 else 80)

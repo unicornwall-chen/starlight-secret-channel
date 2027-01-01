@@ -62,7 +62,7 @@ func show_ten(parent: Control, got: Array) -> void:
 		t.tween_property(k, "scale", Vector2(0.02, 1.06), 0.09)
 		t.tween_callback(func() -> void:
 			k.texture = UI.tex("cards/" + c.id)
-			k.material = UI.foil(st)
+			k.material = UI.foil(st, c.id)
 			Au.sfx("hit%d" % (i % 6) if st < 4 else "get")
 			if st >= 4: _dust(dim, k.position + k.size / 2, st)
 			if got[i][1]:
