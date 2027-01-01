@@ -33,7 +33,7 @@ func _ready() -> void:
 		StoryManager.soft_flash = not StoryManager.soft_flash
 		fl.text = "閃光：柔和" if StoryManager.soft_flash else "閃光：一般", Color("e08a3c"), 24)
 	p.add_child(UI.at(fl, 289, 420, 222, 66))
-	p.add_child(UI.at(UI.label("WALLDY STUDIO　v1.6.1", 21, Color("a594bd")), 0, 516, 800, 40))
+	p.add_child(UI.at(UI.label("WALLDY STUDIO　v1.6.2", 21, Color("a594bd")), 0, 516, 800, 40))
 
 func _row(p: Control, y: float, t: String, a: float, b: float, v: float, cb: Callable) -> void:
 	p.add_child(UI.at(UI.label(t, 30), 40, y, 170, 60))
