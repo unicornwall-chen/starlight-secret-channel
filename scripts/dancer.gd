@@ -20,7 +20,7 @@ void vertex() {
 	VERTEX.x += sin(beat * PI - 1.1) * box.x * 0.04 * e * smoothstep(0.15, 0.6, h) * energy;
 }"
 const SETS := {"kanade": ["kanade_d1", "kanade_d2", "kanade_d3", "kanade_d4", "kanade_d5", "kanade_d6", "kanade_d7", "kanade_d8"], "rion": ["rion_d1", "rion_d2", "rion_d3", "rion_d4"],
-	"moe": ["moe_idle", "moe_wave", "moe_jump"], "mei": ["mei_idle", "mei_idea", "mei_jump"], "lilith": ["lilith_d1", "lilith_d2", "lilith_d4", "lilith_d3"], "mieru": ["mieru_idle", "mieru_sing", "mieru_jump"], "nagi": ["nagi_d1", "nagi_d2", "nagi_d3", "nagi_d4"], "suzu": ["suzu_idle", "suzu_beat", "suzu_jump"], "yu": ["yu_idle", "yu_read", "yu_step"], "sara": ["sara_idle", "sara_open", "sara_float"], "kself": ["kself_d1", "kself_d2", "kself_d3", "kself_d4"], "rself": ["rself_d1", "rself_d2", "rself_d3", "rself_d4"]}
+	"moe": ["moe_idle", "moe_wave", "moe_jump"], "mei": ["mei_idle", "mei_idea", "mei_jump"], "lilith": ["lilith_d1", "lilith_d2", "lilith_d4", "lilith_d3"], "lilith_fes": ["lilith_k3", "lilith_k2", "lilith_k1", "lilith_k4"], "mieru": ["mieru_idle", "mieru_sing", "mieru_jump"], "nagi": ["nagi_d1", "nagi_d2", "nagi_d3", "nagi_d4"], "suzu": ["suzu_idle", "suzu_beat", "suzu_jump"], "yu": ["yu_idle", "yu_read", "yu_step"], "sara": ["sara_idle", "sara_open", "sara_float"], "kself": ["kself_d1", "kself_d2", "kself_d3", "kself_d4"], "rself": ["rself_d1", "rself_d2", "rself_d3", "rself_d4"]}
 const NX := 16
 const NY := 26
 

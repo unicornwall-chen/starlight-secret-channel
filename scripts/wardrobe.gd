@@ -6,10 +6,10 @@ const DANCE := {"星野奏": "kanade", "紅蓮莉莉絲": "lilith", "琥珀蜜�
 const L := [["星野奏", "元氣流行 Pop", "五年二班的迷糊女孩。唸課文會結巴，唱歌卻清澈又響亮。最愛焦糖布丁。", [["日常服", "kanade_day"], ["星光打歌服", "kanade_d4"]], ""],
 	["白鳥璃音", "五年二班班長", "眼睛比雷達還準的認真班長。放學後總說要去上鋼琴課……", [["制服", "rion_day"]], ""],
 	["嗶啵", "王牌導播", "從電視裡彈出來的導播。堅持自己是流線型身材，不是草莓大福。", [["開心", "pipo_idle"], ["生氣", "pipo_angry"], ["慌張", "pipo_panic"], ["吃大福", "pipo_daifuku"]], ""],
-	["紅蓮莉莉絲", "華麗搖滾", "皇冠薔薇的隊長。對舞台的要求永遠是滿分。", [["舞台服", "lilith_idle"]], "e01"],
+	["紅蓮莉莉絲", "華麗搖滾", "皇冠薔薇的隊長。對舞台的要求永遠是滿分。", [["舞台服", "lilith_idle"], ["祭典和服", "lilith_k1", "e07", "lilith_fes"]], "e01"],
 	["琥珀蜜兒", "高速節奏舞曲", "皇冠薔薇的小惡魔，笑嘻嘻地踩出最快的節拍。", [["舞台服", "mieru_idle"]], "e01"],
 	["冰室凪", "未來感電音", "話很少，喜歡草莓牛奶和可愛的松鼠。", [["舞台服", "nagi_idle"]], "e01"],
-	["黑桃", "皇冠薔薇導播", "戴著皇冠的小黑貓，嘴巴很壞，心其實很軟。", [["端坐", "spade_idle"], ["得意", "spade_smug"]], "e01"],
+	["黑桃", "皇冠薔薇導播", "戴著皇冠的小黑貓，嘴巴很壞，心其實很軟。", [["端坐", "spade_idle"], ["得意", "spade_smug"], ["祭典頭巾", "spade_f2", "e07"], ["吃章魚燒", "spade_f3", "e07"]], "e01"],
 	["桃井萌", "糖果雙子・姊姊", "草莓色的開心果，最愛偷偷改造舞台機關。", [["舞台服", "moe_idle"]], "e02"],
 	["桃井芽", "糖果雙子・妹妹", "會寫舞台程式的薄荷少女，永遠幫姊姊踩煞車。", [["舞台服", "mei_idle"]], "e02"],
 	["里歐", "電音節奏", "頻道的電音王牌。講話有點冷，拉住別人的手卻很穩。", [["舞台服", "rion_idle"], ["唱歌", "rion_d1"]], "e03"],
@@ -82,13 +82,16 @@ func show_who(i: int) -> void:
 	d.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	p.add_child(UI.at(d, 34, 130, 372, 140))
 	for j in e[3].size():
+		if e[3][j].size() > 2 and not StoryManager.cleared.has(e[3][j][2]):      # 造型：[名稱, 圖, 看完哪一集, 跳舞用的那組]
+			continue
 		p.add_child(UI.at(UI.button(e[3][j][0], func() -> void: _look(j), Color("5b8def"), 24), 34 + (j % 2) * 192, 286 + (j / 2) * 78, 180, 64))
 	if DANCE.has(e[0]):
 		p.add_child(UI.at(UI.button("跳舞", _dance, UI.PINK, 28), 34, 374, 372, 66))
 	_look(0)
 
 func _dance() -> void:
-	star.setup(Dancer.SETS[DANCE[L[who][0]]])
+	var l: Array = L[who][3][look]
+	star.setup(Dancer.SETS[l[3] if l.size() > 3 else DANCE[L[who][0]]])
 	dancing = true
 	art.visible = false
 	star.visible = true

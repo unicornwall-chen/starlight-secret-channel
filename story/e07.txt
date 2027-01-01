@@ -81,13 +81,15 @@
 @char left kanade_e2 jump
 小奏：好厲害的太鼓！我是小奏，請多多指教，阿鈴！
 @sfx pop
-@char left spade_smug fly
-@char center lilith_d2
+@char left spade_f1 fly
+@char center lilith_k2
 黑桃：喵哼！說到祭典之夜，怎麼能少了我們「皇冠薔薇」最華麗的煙火搖滾舞台喵！
 @char right suzu_jump
-阿鈴：哈哈哈！莉莉絲大小姐，妳嘴上說得那麼嚴格，還不是早早就打扮得漂漂亮亮來逛祭典了！
-@char center lilith_idle
+阿鈴：哈哈哈！莉莉絲大小姐，妳嘴上說得那麼嚴格，身上還不是換了一套超漂亮的和風搖滾和服！
+@char center lilith_k1 shiver
 莉莉絲：今晚的祭典特輯，我們就用「最能讓全場沸騰的舞台」一決勝負！
+@char center lilith_k3 bounce
+@char left spade_f2 bounce
 莉莉絲：如果妳們的太鼓敵不過我的電吉他，今年的壓軸煙火，就歸皇冠薔薇獨享了！
 @hide left
 @char left kanade_e1 shiver
@@ -140,11 +142,13 @@
 阿鈴：哈哈哈！我就說吧，疲勞全部都變成力氣了！
 @card card_suzu_01 card_kanade_fest
 @hide pet
-@char center lilith_idle
+@char pet spade_f3
+@char center lilith_k1
 莉莉絲：兩週後，就是第一季最大的「星光感謝祭」。下一次直播，我們皇冠薔薇將三人全員合體。
-@char center lilith_d2
+@char center lilith_k2
 莉莉絲：想站上主舞台，就先通過紗羅前輩的終極考驗吧。
 @hide center
+@hide pet
 @char left kanade_e1
 @sfx crystal
 @char center sara_idle
