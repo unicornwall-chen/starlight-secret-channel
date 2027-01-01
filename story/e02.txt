@@ -153,7 +153,7 @@
 @char center moe_idle
 @char right mei_idle
 @char pet pipo_idle fly
-嗶啵：收視率 {rating}%！！太厲害啦！觀眾留言都在刷「糖果雙子跟小奏好搭」「我也想吃草莓泡泡」！
+嗶啵：收視率 {rating}%！！太厲害啦！留言都在刷「糖果雙子跟小奏好搭」「我也想吃草莓泡泡」！
 @danmaku 糖果雙子跟小奏好搭！|我也想吃草莓泡泡！|三個人都好可愛～|明天也要看！|甜蜜蜜！
 @char center moe_jump jump
 小萌：耶——！大成功！小奏妳今天超棒的，後半段完全跟上我們的超快節拍了耶！

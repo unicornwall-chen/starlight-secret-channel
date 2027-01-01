@@ -11,8 +11,8 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');FPS=30
 def key(path,clean=False):
     c=np.asarray(Image.open(path).convert('RGB'),np.float32);bg=np.median(np.concatenate([c[:,:60].reshape(-1,3),c[:,-60:].reshape(-1,3)]),0)
     if bg[1]<min(bg[0],bg[2]):     # 洋紅底：紅藍同時過高的部分就是背景
-        full=min(bg[0],bg[2])-bg[1];g=np.minimum(c[...,0],c[...,2])-c[...,1];a=1-np.clip((g-full*.10)/(full*.78),0,1);e=np.clip(a,.12,1)[...,None];f=np.clip((c-(1-e)*bg)/e,0,255)
-        zone=nd.distance_transform_edt(a>.5);over=np.maximum(0,np.minimum(f[...,0],f[...,2])-f[...,1]-6)*np.clip((7-zone)/3,0,1);f[...,0]-=over;f[...,2]-=over
+        full=min(bg[0],bg[2])-bg[1];g=np.minimum(c[...,0],c[...,2])-c[...,1];a=1-np.clip((g-full*.16)/(full*.66),0,1);e=np.clip(a,.12,1)[...,None];f=np.clip((c-(1-e)*bg)/e,0,255)
+        zone=nd.distance_transform_edt(a>.5);ins=zone>2.6;jx=nd.distance_transform_edt(~ins,return_distances=False,return_indices=True);f=np.where(ins[...,None],c,c[tuple(jx)]);a=np.where(zone<=1.5,a*.8,a);pk=(zone<7)&(np.minimum(f[...,0],f[...,2])-f[...,1]>42);f=np.where(pk[...,None],f[...,1:2]*np.array((1.0,.96,1.04))+8,f)      # 洋紅滲色：邊緣 2 格直接用往內一點的顏色
     else:
         bg=np.median(np.concatenate([c[:,:60].reshape(-1,3),c[:,-60:].reshape(-1,3)]),0);full=bg[1]-max(bg[0],bg[2])
         g=c[...,1]-np.maximum(c[...,0],c[...,2]);a=1-np.clip((g-full*.06)/(full*.82),0,1)
@@ -28,11 +28,13 @@ def key(path,clean=False):
     return np.dstack([f,a*255]).clip(0,255).astype(np.uint8)
 def place(a):      # 去背、校正腳底，貼進一格裡（預乘）
     path,clean,gy,sc,foot,K,cw,ch,fy=a;q=key(path,clean).astype(np.float32);q[...,:3]*=q[...,3:]/255;im=Image.fromarray(q.clip(0,255).astype(np.uint8),'RGBA').convert('RGBa') if 0 else Image.fromarray(q.clip(0,255).astype(np.uint8),'RGBA')
-    k=K/sc;return np.asarray(im.transform((cw,ch),Image.AFFINE,(1/k,0,foot-(cw/2)/k,0,1/k,gy-fy/k),Image.BICUBIC))
+    k=K/sc;o=np.asarray(im.transform((cw,ch),Image.AFFINE,(1/k,0,foot-(cw/2)/k,0,1/k,gy-fy/k),Image.BICUBIC)).astype(np.float32)
+    ex=np.clip(np.minimum(np.arange(cw),cw-1-np.arange(cw))/24,0,1);ey=np.clip(np.arange(ch)/24,0,1);return (o*(ey[:,None]*ex)[...,None]).astype(np.uint8)      # 泡泡等飛到格子邊緣時淡出
 def plan(c,song):     # 每一格影片要放哪個來源格
-    n=int(song['length']*FPS);sh=round((song['flip_at']-song['phase'])*song['bpm']/60);out=[]
+    n=int(song['length']*FPS);P=60/song['bpm'];B=song.get('beats') or [song['phase']+i*P for i in range(400)]      # 有實際拍點就照拍點
+    B=[B[0]-P*i for i in range(8,0,-1)]+B+[B[-1]+P*i for i in range(1,9)];bt=lambda t:float(np.interp(t,B,range(len(B))));sh=round(bt(song['flip_at']));out=[]
     for i in range(n):
-        b=(i/FPS-song['phase'])*song['bpm']/60-sh;b=b*c.get('speed',1);lap=int(b//8);p=b-lap*8;mv=[c['pre'][0][0],0]
+        b=bt(i/FPS)-sh;b=b*c.get('speed',1);lap=int(b//8);p=b-lap*8;mv=[c['pre'][0][0],0]
         if lap>=len(c['post']):mv=[c['finish'],0];p=b-len(c['post'])*8
         elif lap>=0:mv=c['post'][lap]
         elif lap>=-len(c['pre']):mv=c['pre'][lap+len(c['pre'])]
@@ -48,7 +50,7 @@ if __name__=='__main__':
         for ci,cl in enumerate(c['clips']):
             t=f"{tempfile.gettempdir()}/dv_{os.path.basename(cl['video'])}"
             if not glob.glob(t+'/*.png'):
-                os.makedirs(t,exist_ok=True);f=glob.glob(f"{src}/*{cl['video']}")[0];subprocess.run(['ffmpeg','-v','error','-i',f,t+'/%04d.png'],check=True)
+                os.makedirs(t,exist_ok=True);f=glob.glob(f"{src}/**/*{cl['video']}",recursive=True)[0];subprocess.run(['ffmpeg','-v','error','-i',f,t+'/%04d.png'],check=True)
             g=cl.get('ground',[[1,cl.get('foot',c['foot'])[1],1.0]]);lo,hi=cl.get('clean',[0,-1])
             for i in sorted({s%1000 for s,_ in plans[nm] if s//1000==ci}):
                 keys.append(ci*1000+i);jobs.append((f'{t}/{i:04d}.png',lo<=i<=hi,float(np.interp(i,[q[0] for q in g],[q[1] for q in g])),float(np.interp(i,[q[0] for q in g],[q[2] for q in g])),cl.get('foot',c['foot'])[0],K*566/c['tall'],CW,CH,FY))
